@@ -1,0 +1,43 @@
+# Local instructions and private planning material
+AGENTS.md
+IGNORE.md
+0temp.md
+FILTRO IMAGENS VERTICAIS.MD
+FILTRO IMAGENS VERTICAIS.md
+0BK3IGNORE.MD
+0BKIGNORE.zip
+0BACKUPttoopp.php
+BACKUP Instrucoes/
+dev-instructions/
+texts/
+
+# Internal planning and prompt files
+ETAPA *.MD
+ETAPA *.md
+MAIN DESIGN DETAILS.MD
+PROMPT DE PERMISSION.MD
+QUALITY FOR IMAGES.MD
+GENERAL ICON DETAILS.txt
+EFEITOS.txt
+FORCE BETTER DESIGN.txt
+LOGO.MD
+ZZZ REGRAS IGNORADAS.MD
+refs.txt
+downloads/
+referencias/
+images/
+top.php
+exemplo-de-botao-com-distancias-internas-incorretas.png
+exemplo-icons-complexos.png
+espacamento-incorreto-acima-e-abaixo-de-um-title.png
+
+# Temporary and visual-QA output
+tmp/
+references/
+*.log
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
