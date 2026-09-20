@@ -25,4 +25,159 @@
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
+
+  const testimonialTrack = document.querySelector(".village-testimonials__track");
+  const testimonialButtons = document.querySelectorAll("[data-testimonial-direction]");
+
+  if (testimonialTrack && testimonialButtons.length) {
+    let activeTestimonial = 0;
+    const testimonialCards = Array.from(testimonialTrack.children);
+
+    function updateTestimonialPosition() {
+      const card = testimonialCards[activeTestimonial];
+      testimonialTrack.style.transform = `translateX(-${card.offsetLeft}px)`;
+    }
+
+    testimonialButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const direction = button.dataset.testimonialDirection === "next" ? 1 : -1;
+        activeTestimonial = (activeTestimonial + direction + testimonialCards.length) % testimonialCards.length;
+        updateTestimonialPosition();
+      });
+    });
+
+    window.addEventListener("resize", updateTestimonialPosition);
+  }
+
+  const familyStories = [
+    {
+      quote: "“Kinderwoo is a little oasis for Aarav to flourish, discover new interests, and grow with confidence. He has made wonderful friends, and we are so grateful for the care our family receives.”",
+      name: "Kavita Meena"
+    },
+    {
+      quote: "“Our daughter comes home excited to share what she explored. The teachers notice the little things and make every day feel meaningful.”",
+      name: "Maya Johnson"
+    },
+    {
+      quote: "“Kinderwoo gave our son the gentle start we hoped for. He feels known, supported, and wonderfully ready for his next adventure.”",
+      name: "Daniel Ortiz"
+    },
+    {
+      quote: "“We love the balance of play, care, and thoughtful learning. It feels like a true extension of our family.”",
+      name: "Lina Park"
+    },
+    {
+      quote: "“The warmth in every classroom is unmistakable. Our child has grown in confidence, curiosity, and kindness.”",
+      name: "Elena Brooks"
+    },
+    {
+      quote: "“Kinderwoo makes communication easy and welcoming. We always know our child is spending the day in caring hands.”",
+      name: "Jordan Lee"
+    },
+    {
+      quote: "“It is a joyful place where our little one can be exactly who they are while discovering so much more.”",
+      name: "Priya Shah"
+    },
+    {
+      quote: "“From the first visit, Kinderwoo felt calm, creative, and full of possibility. We could not be happier.”",
+      name: "Morgan Reed"
+    }
+  ];
+  const storyQuote = document.querySelector("#family-story-quote");
+  const storyName = document.querySelector("#family-story-name");
+  const storyDots = Array.from(document.querySelectorAll("[data-story-index]"));
+  const storyButtons = document.querySelectorAll("[data-story-direction]");
+
+  if (storyQuote && storyName && storyDots.length) {
+    let activeStory = 0;
+
+    function showStory(index) {
+      activeStory = (index + familyStories.length) % familyStories.length;
+      storyQuote.textContent = familyStories[activeStory].quote;
+      storyName.textContent = familyStories[activeStory].name;
+      storyDots.forEach(function (dot, dotIndex) {
+        const selected = dotIndex === activeStory;
+        dot.classList.toggle("is-active", selected);
+        dot.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    storyDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        showStory(Number(dot.dataset.storyIndex));
+      });
+    });
+
+    storyButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        showStory(activeStory + (button.dataset.storyDirection === "next" ? 1 : -1));
+      });
+    });
+  }
+
+  const parentStories = [
+    { quote: "“Kinderwoo has been a beautiful place for our daughter to grow. She feels confident, creative, and always excited for the next school day.”", name: "Asha Patel", role: "Parent of Maya, Pre-K" },
+    { quote: "“The balance of play, care, and learning feels so thoughtful. Our son comes home with stories, questions, and a big smile.”", name: "Owen Brooks", role: "Parent of Theo, Preschool" },
+    { quote: "“The teachers know our child so well. We have seen such a wonderful change in her confidence and kindness.”", name: "Nina Alvarez", role: "Parent of Sofia, Kindergarten" }
+  ];
+  const parentQuote = document.querySelector("#parent-spotlight-quote");
+  const parentName = document.querySelector("#parent-spotlight-name");
+  const parentRole = document.querySelector("#parent-spotlight-role");
+  const parentDots = Array.from(document.querySelectorAll("[data-parent-story]"));
+
+  if (parentQuote && parentName && parentRole && parentDots.length) {
+    parentDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        const story = parentStories[Number(dot.dataset.parentStory)];
+        parentQuote.textContent = story.quote;
+        parentName.textContent = story.name;
+        parentRole.textContent = story.role;
+        parentDots.forEach(function (candidate) {
+          const selected = candidate === dot;
+          candidate.classList.toggle("is-active", selected);
+          candidate.setAttribute("aria-pressed", String(selected));
+        });
+      });
+    });
+  }
+
+  const contactForm = document.querySelector(".colourful-paths__form");
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const status = contactForm.querySelector(".colourful-paths__success");
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+}
+
+const enquiryForm = document.querySelector(".counselling-enquiry__form");
+if (enquiryForm) {
+  enquiryForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const status = enquiryForm.querySelector(".counselling-enquiry__success");
+    if (!enquiryForm.checkValidity()) {
+      enquiryForm.reportValidity();
+      return;
+    }
+    status.textContent = "Thank you — a Kinderwoo team member will be in touch soon.";
+    enquiryForm.reset();
+  });
+}
+
+const galleryFilters = document.querySelectorAll("[data-gallery-filter]");
+const galleryItems = document.querySelectorAll("[data-gallery-item]");
+galleryFilters.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const filter = button.dataset.galleryFilter;
+    galleryFilters.forEach(function (item) { item.classList.toggle("is-active", item === button); });
+    galleryItems.forEach(function (item) {
+      item.hidden = filter !== "all" && item.dataset.galleryItem !== filter;
+    });
+  });
+});
+      status.textContent = "Thank you — we will be in touch soon.";
+      contactForm.reset();
+    });
+  }
 })(jQuery);
