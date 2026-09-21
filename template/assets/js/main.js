@@ -33,12 +33,16 @@
     toggle.addEventListener("click", function () {
       const open = nav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
+      const activeHeader = document.querySelector(".site-header");
+      if (activeHeader) activeHeader.classList.toggle("is-menu-open", open);
     });
 
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
+        const activeHeader = document.querySelector(".site-header");
+        if (activeHeader) activeHeader.classList.remove("is-menu-open");
       });
     });
   }
