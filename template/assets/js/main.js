@@ -276,4 +276,9 @@ galleryFilters.forEach(function (button) {
       contactForm.reset();
     });
   }
+  // Retain full-width surfaces while registering every section in the shared
+  // Bootstrap layout system used by the template.
+  document.querySelectorAll("body > main > section, body > footer").forEach(function (surface) {
+    surface.classList.add("container-fluid", "row", "col-12", "kinderwoo-bootstrap-surface");
+  });
 })(jQuery);
