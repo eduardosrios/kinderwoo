@@ -10,6 +10,10 @@
     c: 'referencias/references-used/body-content/section 232/cutted-section/jcutted-44.jpg',
     o: 'referencias/references-used/body-content/section 232/cutted-section/jcutted-44.jpg'
   };
+  sourceMap[78] = {
+    c: 'referencias/references-used/body-content/section 75/cutted-section/cutted-02.jpg',
+    o: 'referencias/references-used/body-content/section 75/cutted-section/cutted-02.jpg'
+  };
 
   const localRoot = 'http://localhost/templates/childcare/';
   const selectedNumbers = [];
