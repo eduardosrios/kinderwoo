@@ -18,6 +18,14 @@
     c: 'referencias/references-used/body-content/section 208/cutted-section/jcutted-12.jpg',
     o: 'referencias/references-used/body-content/section 208/cutted-section/jcutted-12.jpg'
   };
+  sourceMap[77] = {
+    c: 'referencias/references-used/body-content/section 74/cutted-section/cutted-01.jpg',
+    o: 'referencias/references-used/body-content/section 74/cutted-section/cutted-01.jpg'
+  };
+  sourceMap[200] = {
+    c: 'referencias/references-used/body-content/section 197/cutted-section/cutted-127.jpg',
+    o: 'referencias/references-used/body-content/section 197/cutted-section/cutted-127.jpg'
+  };
 
   const localRoot = 'http://localhost/templates/childcare/';
   const selectedNumbers = [];
