@@ -17,6 +17,15 @@
     textNode = textWalker.nextNode();
   }
 
+  document.querySelectorAll('input:not([type="hidden"]), select, textarea').forEach(function (control) {
+    const associatedLabel = control.id ? document.querySelector(`label[for="${CSS.escape(control.id)}"]`) : null;
+    const hasName = control.getAttribute("aria-label") || control.getAttribute("aria-labelledby") || associatedLabel || control.closest("label");
+    if (hasName) return;
+    const rawName = control.getAttribute("placeholder") || control.getAttribute("name") || control.getAttribute("type") || "form field";
+    const readableName = rawName.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[-_]+/g, " ").replace(/\b\w/g, function (letter) { return letter.toUpperCase(); });
+    control.setAttribute("aria-label", readableName);
+  });
+
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".primary-nav");
 
