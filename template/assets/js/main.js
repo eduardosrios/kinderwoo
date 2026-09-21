@@ -18,6 +18,27 @@
     });
   }
 
+  const header = document.querySelector(".site-header");
+  const submenuItems = document.querySelectorAll(".primary-nav__item.has-submenu");
+  submenuItems.forEach(function (item) {
+    const trigger = item.querySelector(".submenu-toggle");
+    if (!trigger) return;
+    trigger.addEventListener("click", function () {
+      const open = item.classList.toggle("is-submenu-open");
+      trigger.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  if (header) {
+    let previousScrollY = window.scrollY;
+    window.addEventListener("scroll", function () {
+      const currentScrollY = window.scrollY;
+      const scrollingUp = currentScrollY < previousScrollY;
+      header.classList.toggle("is-sticky-visible", currentScrollY > 140 && scrollingUp);
+      previousScrollY = currentScrollY;
+    }, { passive: true });
+  }
+
   $(document).on("click", "a[href^='#']", function (event) {
     const target = document.querySelector(this.getAttribute("href")) || document.querySelector(".hero-section-2");
     if (target) {
