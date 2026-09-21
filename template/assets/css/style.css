@@ -1,4 +1,5 @@
 :root {
+  --bs-gutter-x: 30px;
   --ink: #172525;
   --hero-green: #306fa8;
   --accent: #172525;
