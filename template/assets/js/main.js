@@ -66,6 +66,25 @@
     if (control.tagName === "A" && window.getComputedStyle(control).display === "inline") control.classList.add("interactive-target--inline");
   });
 
+  document.querySelectorAll(".contact-note__form, .footer-section-2__form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      let status = form.querySelector(".form-status");
+      if (!status) {
+        status = document.createElement("p");
+        status.className = "form-status";
+        status.setAttribute("role", "status");
+        form.append(status);
+      }
+      status.textContent = form.classList.contains("footer-section-2__form") ? "You are on the Kinderwoo updates list." : "Thank you — a Kinderwoo guide will be in touch soon.";
+      form.reset();
+    });
+  });
+
   $(document).on("click", "a[href^='#']", function (event) {
     const target = document.querySelector(this.getAttribute("href")) || document.querySelector(".hero-section-2");
     if (target) {
