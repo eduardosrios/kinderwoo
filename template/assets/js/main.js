@@ -237,6 +237,7 @@
     });
   }
 
+  /* Legacy nested handlers are superseded by the stage-five initializers below.
   const contactForm = document.querySelector(".colourful-paths__form");
 if (contactForm) {
     contactForm.addEventListener("submit", function (event) {
@@ -276,6 +277,150 @@ galleryFilters.forEach(function (button) {
       contactForm.reset();
     });
   }
+  */
+  // Stage 05 upgrades initialize every interaction on first page load.
+  // every interactive element initializes on first page load.
+  const stageFiveGalleryFilters = document.querySelectorAll("[data-gallery-filter]");
+  const stageFiveGalleryItems = document.querySelectorAll("[data-gallery-item]");
+  stageFiveGalleryFilters.forEach(function (button) {
+    button.setAttribute("aria-pressed", String(button.classList.contains("is-active")));
+    button.addEventListener("click", function () {
+      const filter = button.dataset.galleryFilter;
+      stageFiveGalleryFilters.forEach(function (candidate) {
+        const selected = candidate === button;
+        candidate.classList.toggle("is-active", selected);
+        candidate.setAttribute("aria-pressed", String(selected));
+      });
+      stageFiveGalleryItems.forEach(function (item) {
+        item.hidden = filter !== "all" && item.dataset.galleryItem !== filter;
+      });
+    });
+  });
+
+  const stageFiveContact = document.querySelector(".colourful-paths__form");
+  if (stageFiveContact) {
+    stageFiveContact.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const status = stageFiveContact.querySelector(".colourful-paths__success");
+      if (!stageFiveContact.checkValidity()) {
+        stageFiveContact.reportValidity();
+        return;
+      }
+      status.textContent = "Thank you — we will be in touch soon.";
+      stageFiveContact.reset();
+    });
+  }
+
+  const stageFiveEnquiry = document.querySelector(".counselling-enquiry__form");
+  if (stageFiveEnquiry) {
+    stageFiveEnquiry.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const status = stageFiveEnquiry.querySelector(".counselling-enquiry__success");
+      if (!stageFiveEnquiry.checkValidity()) {
+        stageFiveEnquiry.reportValidity();
+        return;
+      }
+      status.textContent = "Thank you — a Kinderwoo team member will be in touch soon.";
+      stageFiveEnquiry.reset();
+    });
+  }
+
+  const stageFiveLightbox = document.createElement("dialog");
+  stageFiveLightbox.className = "kinderwoo-lightbox";
+  stageFiveLightbox.setAttribute("aria-labelledby", "kinderwoo-lightbox-title");
+  stageFiveLightbox.innerHTML = '<button class="kinderwoo-lightbox__close" type="button" aria-label="Close preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><div class="kinderwoo-lightbox__content"><img class="kinderwoo-lightbox__image" alt=""><div><p class="kinderwoo-lightbox__eyebrow">Kinderwoo moment</p><h2 id="kinderwoo-lightbox-title">A closer look at the day</h2><p class="kinderwoo-lightbox__copy">A small moment of curiosity, connection, and confident learning.</p></div></div>';
+  document.body.append(stageFiveLightbox);
+  const stageFiveImage = stageFiveLightbox.querySelector(".kinderwoo-lightbox__image");
+  const stageFiveTitle = stageFiveLightbox.querySelector("#kinderwoo-lightbox-title");
+  const stageFiveCopy = stageFiveLightbox.querySelector(".kinderwoo-lightbox__copy");
+  const closeStageFiveLightbox = function () { if (stageFiveLightbox.open) stageFiveLightbox.close(); };
+  stageFiveLightbox.querySelector(".kinderwoo-lightbox__close").addEventListener("click", closeStageFiveLightbox);
+  stageFiveLightbox.addEventListener("click", function (event) { if (event.target === stageFiveLightbox) closeStageFiveLightbox(); });
+  const openStageFiveLightbox = function (image, title, description) {
+    stageFiveImage.src = image.currentSrc || image.src;
+    stageFiveImage.alt = image.alt;
+    stageFiveTitle.textContent = title;
+    stageFiveCopy.textContent = description;
+    stageFiveLightbox.showModal();
+  };
+  stageFiveGalleryItems.forEach(function (image) {
+    image.tabIndex = 0;
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-haspopup", "dialog");
+    image.addEventListener("click", function () { openStageFiveLightbox(image, "A closer look at Kinderwoo", image.alt); });
+    image.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openStageFiveLightbox(image, "A closer look at Kinderwoo", image.alt);
+      }
+    });
+  });
+  document.querySelectorAll(".family-stories__video").forEach(function (story) {
+    story.addEventListener("click", function (event) {
+      event.preventDefault();
+      const image = story.querySelector("img");
+      if (image) openStageFiveLightbox(image, "A Kinderwoo family story", "A family moment from our joyful, play-led day.");
+    });
+  });
+
+  const stageFiveCountdown = document.querySelector(".school-countdown__timer");
+  if (stageFiveCountdown) {
+    const parts = Array.from(stageFiveCountdown.querySelectorAll("strong"));
+    const updateCountdown = function () {
+      let remaining = Math.max(0, new Date("2026-12-12T09:00:00").getTime() - Date.now());
+      const units = [86400000, 3600000, 60000, 1000];
+      parts.forEach(function (part, index) {
+        const value = Math.floor(remaining / units[index]);
+        part.textContent = String(index === 0 ? value : value % (index === 1 ? 24 : 60)).padStart(2, "0");
+      });
+    };
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  }
+
+  const rotateChildren = function (container, direction) {
+    if (!container || container.children.length < 2) return;
+    if (direction === "next") container.append(container.firstElementChild);
+    else container.prepend(container.lastElementChild);
+  };
+  const wireRotator = function (root, items, buttons) {
+    const container = document.querySelector(root);
+    const controls = document.querySelectorAll(buttons);
+    controls.forEach(function (button, index) {
+      button.addEventListener("click", function () {
+        rotateChildren(container, index === 0 ? "previous" : "next");
+      });
+    });
+  };
+  wireRotator(".party-moments__services", ".party-moments__services article", ".party-moments__actions button");
+  wireRotator(".party-moments__gallery>div", ".party-moments__gallery img", ".party-moments__gallery nav button");
+  wireRotator(".trainer-circle__carousel>div", ".trainer-circle__carousel article", ".trainer-circle__carousel>button");
+  wireRotator(".story-testimonials__grid", ".story-testimonial", ".story-testimonials__nav");
+
+  const parentVoice = document.querySelector(".parent-voice__story");
+  if (parentVoice) {
+    const parentVoiceStories = [
+      { quote: "Kinderwoo has made our family routine feel calmer and more connected. The teachers share the right moments, answer questions kindly, and help our child feel excited to learn every day.", name: "Amelia, Kinderwoo parent" },
+      { quote: "We appreciate how the team makes every handoff feel personal, clear, and full of care. Our child cannot wait to tell us about the day.", name: "Noah, Kinderwoo parent" },
+      { quote: "The mix of play, patient guidance, and family updates gives us real confidence in every school day.", name: "Sofia, Kinderwoo parent" }
+    ];
+    const quote = parentVoice.querySelector("blockquote");
+    const caption = parentVoice.querySelector("figcaption");
+    const indicators = Array.from(parentVoice.querySelectorAll(".parent-voice__controls span i"));
+    let currentParentVoice = 0;
+    const showParentVoice = function (index) {
+      currentParentVoice = (index + parentVoiceStories.length) % parentVoiceStories.length;
+      quote.textContent = `“${parentVoiceStories[currentParentVoice].quote}”`;
+      caption.textContent = parentVoiceStories[currentParentVoice].name;
+      indicators.forEach(function (indicator, indicatorIndex) {
+        indicator.classList.toggle("is-active", indicatorIndex === currentParentVoice);
+      });
+    };
+    parentVoice.querySelectorAll(".parent-voice__controls button").forEach(function (button, index) {
+      button.addEventListener("click", function () { showParentVoice(currentParentVoice + (index === 0 ? -1 : 1)); });
+    });
+  }
+
   // Retain full-width surfaces while registering every section in the shared
   // Bootstrap layout system used by the template.
   document.querySelectorAll("body > main > section, body > footer").forEach(function (surface) {
