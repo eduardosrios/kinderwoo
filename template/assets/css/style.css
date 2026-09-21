@@ -1,7 +1,7 @@
 :root {
   --ink: #172525;
-  --hero-green: #08745e;
-  --accent: #ff572f;
+  --hero-green: #306fa8;
+  --accent: #172525;
   --sun: #f6ce24;
   --paper: #f7f8f3;
   --blue: #306fa8;
@@ -60,7 +60,7 @@ a { color: inherit; text-decoration: none; }
 .hero-actions { display: flex; justify-content: center; gap: 22px; margin-top: 32px; }
 .button { min-width: 218px; min-height: 57px; padding: 0 27px; font-size: 1rem; }
 .button-primary { background: var(--accent); color: #fff; }
-.button-secondary { border: 1px solid rgba(255, 103, 67, .8); color: #fff; }
+.button-secondary { border: 1px solid var(--sun); color: #fff; }
 .button-secondary:hover { background: rgba(255,255,255,.1); }
 
 .hero-photo-stack { position: absolute; z-index: 1; bottom: -10px; left: 50%; width: min(770px, 82vw); height: 484px; transform: translateX(-50%); }
