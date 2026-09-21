@@ -20,6 +20,13 @@
 
   const header = document.querySelector(".site-header");
   const submenuItems = document.querySelectorAll(".primary-nav__item.has-submenu");
+  const closeSubmenus = function () {
+    submenuItems.forEach(function (item) {
+      item.classList.remove("is-submenu-open");
+      const trigger = item.querySelector(".submenu-toggle");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    });
+  };
   submenuItems.forEach(function (item) {
     const trigger = item.querySelector(".submenu-toggle");
     if (!trigger) return;
@@ -28,6 +35,12 @@
       trigger.setAttribute("aria-expanded", String(open));
     });
   });
+  if (nav) {
+    nav.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", closeSubmenus); });
+    nav.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeSubmenus();
+    });
+  }
 
   if (header) {
     let previousScrollY = window.scrollY;
