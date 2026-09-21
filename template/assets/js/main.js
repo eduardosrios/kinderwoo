@@ -39,6 +39,14 @@
     }, { passive: true });
   }
 
+  document.querySelectorAll("select").forEach(function (select) {
+    if (select.parentElement && select.parentElement.classList.contains("select-enhancement")) return;
+    const wrapper = document.createElement("span");
+    wrapper.className = "select-enhancement";
+    select.parentNode.insertBefore(wrapper, select);
+    wrapper.appendChild(select);
+  });
+
   $(document).on("click", "a[href^='#']", function (event) {
     const target = document.querySelector(this.getAttribute("href")) || document.querySelector(".hero-section-2");
     if (target) {
