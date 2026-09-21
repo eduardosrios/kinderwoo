@@ -1,6 +1,22 @@
 (function ($) {
   "use strict";
 
+  const cleanMojibake = function (value) {
+    return value
+      .replaceAll("â€™", "’")
+      .replaceAll("â€œ", "“")
+      .replaceAll("â€", "”")
+      .replaceAll("â€”", "—")
+      .replaceAll("Â©", "©")
+      .replaceAll("Â·", "·");
+  };
+  const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let textNode = textWalker.nextNode();
+  while (textNode) {
+    if (!textNode.parentElement.closest("script, style")) textNode.nodeValue = cleanMojibake(textNode.nodeValue);
+    textNode = textWalker.nextNode();
+  }
+
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".primary-nav");
 
@@ -160,7 +176,7 @@
 
     function showStory(index) {
       activeStory = (index + familyStories.length) % familyStories.length;
-      storyQuote.textContent = familyStories[activeStory].quote;
+      storyQuote.textContent = cleanMojibake(familyStories[activeStory].quote);
       storyName.textContent = familyStories[activeStory].name;
       storyDots.forEach(function (dot, dotIndex) {
         const selected = dotIndex === activeStory;
@@ -196,7 +212,7 @@
     parentDots.forEach(function (dot) {
       dot.addEventListener("click", function () {
         const story = parentStories[Number(dot.dataset.parentStory)];
-        parentQuote.textContent = story.quote;
+        parentQuote.textContent = cleanMojibake(story.quote);
         parentName.textContent = story.name;
         parentRole.textContent = story.role;
         parentDots.forEach(function (candidate) {
