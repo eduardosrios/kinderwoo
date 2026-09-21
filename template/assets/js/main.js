@@ -47,6 +47,12 @@
     wrapper.appendChild(select);
   });
 
+  document.querySelectorAll("a[href], button, input[type='submit'], input[type='reset'], input[type='button']").forEach(function (control) {
+    if (control.closest(".reference-controls") || control.querySelector("img")) return;
+    control.classList.add("interactive-target");
+    if (control.tagName === "A" && window.getComputedStyle(control).display === "inline") control.classList.add("interactive-target--inline");
+  });
+
   $(document).on("click", "a[href^='#']", function (event) {
     const target = document.querySelector(this.getAttribute("href")) || document.querySelector(".hero-section-2");
     if (target) {
