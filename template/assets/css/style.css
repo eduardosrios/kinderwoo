@@ -1,3 +1,76 @@
+/* Keep section tools independent of each surface's card and link styles. */
+[data-reference-section].has-reference-controls {
+  min-height: 114px;
+}
+[data-reference-section].has-reference-controls > .reference-controls {
+  align-items: stretch !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  gap: 6px !important;
+  grid-template-columns: repeat(2, 48px) !important;
+  grid-template-rows: repeat(2, 48px) !important;
+  height: 102px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  width: 102px !important;
+  z-index: 10010 !important;
+}
+[data-reference-section].has-reference-controls > .reference-controls > .reference-control {
+  align-items: center !important;
+  background: #172525 !important;
+  border: 3px solid #fff !important;
+  border-radius: 50% !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .28) !important;
+  box-sizing: border-box !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  display: flex !important;
+  font-family: "Manrope", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  height: 48px !important;
+  justify-content: center !important;
+  letter-spacing: normal !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  min-height: 48px !important;
+  min-width: 48px !important;
+  padding: 0 !important;
+  position: relative !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  transform: none !important;
+  width: 48px !important;
+}
+[data-reference-section].has-reference-controls > .reference-controls > .reference-control::before,
+[data-reference-section].has-reference-controls > .reference-controls > .reference-control::after {
+  content: none !important;
+}
+[data-reference-section].has-reference-controls > .reference-controls > .reference-control--number {
+  background: #fff !important;
+  color: #172525 !important;
+}
+[data-reference-section].has-reference-controls > .reference-controls > .reference-control--number.is-copied,
+[data-reference-section].has-reference-controls > .reference-controls > .reference-control--multi.is-active {
+  background: #168449 !important;
+  color: #fff !important;
+}
+[data-reference-section].has-reference-controls > .reference-controls > .reference-control:hover,
+[data-reference-section].has-reference-controls > .reference-controls > .reference-control:focus-visible {
+  outline: 3px solid #f6ce24 !important;
+  outline-offset: 2px !important;
+}
+.playground-reference > .playground-pricing,
+.playground-reference > .playground-quote {
+  padding-left: 0;
+  padding-right: 0;
+}
 :root {
   --bs-gutter-x: 30px;
   --ink: #172525;
