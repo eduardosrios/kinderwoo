@@ -90,7 +90,7 @@
   });
 
   document.querySelectorAll("a[href], button, input[type='submit'], input[type='reset'], input[type='button']").forEach(function (control) {
-    if (control.closest(".reference-controls") || control.querySelector("img")) return;
+    if (control.closest(".reference-controls, .fidelity-section") || control.querySelector("img")) return;
     control.classList.add("interactive-target");
     if (control.tagName === "A" && window.getComputedStyle(control).display === "inline") control.classList.add("interactive-target--inline");
   });
@@ -177,6 +177,10 @@
     {
       quote: "“From the first visit, Kinderwoo felt calm, creative, and full of possibility. We could not be happier.”",
       name: "Morgan Reed"
+    },
+    {
+      quote: "Our child feels welcome every morning. The kindness, playful learning, and thoughtful updates mean so much to our family.",
+      name: "Avery Miller"
     }
   ];
   const storyQuote = document.querySelector("#family-story-quote");
@@ -185,7 +189,9 @@
   const storyButtons = document.querySelectorAll("[data-story-direction]");
 
   if (storyQuote && storyName && storyDots.length) {
-    let activeStory = 0;
+    const initialDot = storyDots.find(function (dot) { return dot.classList.contains("is-active"); });
+    let activeStory = initialDot ? Number(initialDot.dataset.storyIndex) : 0;
+    familyStories[activeStory] = { quote: storyQuote.textContent, name: storyName.textContent };
 
     function showStory(index) {
       activeStory = (index + familyStories.length) % familyStories.length;
@@ -366,8 +372,10 @@ galleryFilters.forEach(function (button) {
   const stageFiveCountdown = document.querySelector(".school-countdown__timer");
   if (stageFiveCountdown) {
     const parts = Array.from(stageFiveCountdown.querySelectorAll("strong"));
+    const eventDate = stageFiveCountdown.closest(".school-countdown").querySelector("time[datetime]");
+    const countdownDate = eventDate ? `${eventDate.dateTime}T09:00:00` : "2026-12-12T09:00:00";
     const updateCountdown = function () {
-      let remaining = Math.max(0, new Date("2026-12-12T09:00:00").getTime() - Date.now());
+      let remaining = Math.max(0, new Date(countdownDate).getTime() - Date.now());
       const units = [86400000, 3600000, 60000, 1000];
       parts.forEach(function (part, index) {
         const value = Math.floor(remaining / units[index]);
@@ -421,9 +429,8 @@ galleryFilters.forEach(function (button) {
     });
   }
 
-  // Retain full-width surfaces while registering every section in the shared
-  // Bootstrap layout system used by the template.
-  document.querySelectorAll("body > main > section, body > footer").forEach(function (surface) {
+  // Register shared surfaces without overriding sections with their own layout.
+  document.querySelectorAll("body > main > section:not(.fidelity-section), body > footer:not(.fidelity-section)").forEach(function (surface) {
     surface.classList.add("container-fluid", "row", "col-12", "kinderwoo-bootstrap-surface");
   });
 })(jQuery);

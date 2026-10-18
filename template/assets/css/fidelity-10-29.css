@@ -1,0 +1,167 @@
+[data-reference-section="10"].dream-team { min-height:750px; padding:180px 28px 50px; color:#102b2c; font-family:Nunito,sans-serif; }
+[data-reference-section="10"] header { max-width:620px; }
+[data-reference-section="10"] h2 { font-size:40px; letter-spacing:-.025em; font-weight:700; }
+[data-reference-section="10"] header p { max-width:460px; margin:16px auto 0; color:#71817f; font-size:16px !important; }
+[data-reference-section="10"] .dream-team__grid { max-width:1090px; grid-template-columns:repeat(3,280px); justify-content:space-between; gap:30px; margin-top:30px; }
+[data-reference-section="10"] .dream-team__grid img { height:308px; }
+[data-reference-section="10"] .dream-team__grid h3 { margin:13px 0; font-size:22px; letter-spacing:-.02em; }
+[data-reference-section="10"] .dream-team__grid p { min-height:32px; padding:0 23px; font-size:14px !important; font-weight:500; background:#cdf3fc; }
+[data-reference-section="10"] .dream-team__grid article:nth-child(2) p { background:#fdf7bc; }
+[data-reference-section="10"] .dream-team__grid article:nth-child(3) p { background:#fac6e1; }
+
+[data-reference-section="11"].programs-showcase { min-height:570px; padding:41px 28px 58px; color:#242424; background-size:36px 36px; }
+[data-reference-section="11"] h2 { font-family:Poppins,sans-serif; font-size:52px; letter-spacing:-.04em; }
+[data-reference-section="11"] .programs-showcase__grid { width:min(1010px,100%); max-width:1010px; margin-top:43px; gap:40px; }
+[data-reference-section="11"] .programs-showcase__card { min-height:302px; border-radius:20px; box-shadow:none; grid-template-rows:164px 1fr; }
+[data-reference-section="11"] .programs-showcase__card img { height:164px; }
+[data-reference-section="11"] .programs-showcase__card strong { font-size:32px !important; line-height:1.1 !important; letter-spacing:-.035em; }
+[data-reference-section="11"] .programs-showcase__card small { max-width:none; font-size:19px !important; line-height:1.25 !important; }
+[data-reference-section="11"] .programs-showcase__card--orange span { background:#f16432; }
+[data-reference-section="11"] .programs-showcase__card--red span { background:#f02622; }
+[data-reference-section="11"] .programs-showcase__card--blue span { background:#04569e; }
+[data-reference-section="11"] .programs-showcase__button { width:188px; max-width:100%; min-width:176px; min-height:60px; margin:46px auto 0; background:#f79415; box-shadow:none; font-size:24px !important; }
+[data-reference-section="11"] .programs-showcase__sun { color:#df726d; }
+[data-reference-section="11"] .programs-showcase__pencil { color:#9775b1; }
+
+[data-reference-section="12"].family-match { display:grid; grid-template-columns:50% 50%; background:#eda0a5 !important; color:#fff9e9; }
+[data-reference-section="12"] .family-match__panel { min-height:43.6vw; }
+[data-reference-section="12"] .family-match__panel--copy { padding:5.7vw 3.8vw; }
+[data-reference-section="12"] .family-match__content { max-width:none; }
+[data-reference-section="12"] h2 { font-size:clamp(32px,2.65vw,76px); line-height:1.16; letter-spacing:-.025em; color:#fff9e9; }
+[data-reference-section="12"] p { margin-top:1.25vw; font-size:clamp(16px,1.25vw,36px) !important; line-height:1.45 !important; color:#fff5e7; }
+[data-reference-section="12"] p + p { margin-top:1.1vw; }
+[data-reference-section="12"] .family-match__button { margin-top:2.8vw; min-height:3.95vw; min-width:15.3vw; background:#fb7e28; color:#fff7e6; font-size:clamp(18px,1.25vw,36px) !important; }
+[data-reference-section="12"] .family-match__checker { height:8.4vw; background-color:#f6f5eb; background-image:conic-gradient(from 90deg at 50% 50%,#c7cb58 25%,#f6f5eb 0 50%,#c7cb58 0 75%,#f6f5eb 0) !important; background-size:5.2vw 5.2vw; }
+
+[data-reference-section="13"].upcoming-calendar { padding:7vw 28px 6.2vw; background:#50345a !important; }
+[data-reference-section="13"] .upcoming-calendar__inner { max-width:1035px; width:70.2vw; }
+[data-reference-section="13"] h2 { font-family:Nunito,sans-serif; font-weight:900; font-size:clamp(28px,3.05vw,46px); letter-spacing:-.025em; line-height:1.25; }
+[data-reference-section="13"] .upcoming-calendar__header p { max-width:250px; color:#fff; font-size:14px !important; }
+[data-reference-section="13"] .upcoming-calendar__countdown span { width:112px; height:112px; color:#ff603c; }
+[data-reference-section="13"] .upcoming-calendar__countdown b { font-size:44px !important; line-height:1.1 !important; }
+[data-reference-section="13"] .upcoming-calendar__countdown small { color:#333; font-size:13px !important; line-height:1.1 !important; }
+[data-reference-section="13"] .upcoming-calendar__event { color:#57345f; grid-template-columns:37% minmax(0,1fr) 16%; gap:24px; padding:8px 36px 8px 8px; }
+[data-reference-section="13"] .upcoming-calendar__event img { width:100%; height:255px; }
+[data-reference-section="13"] .upcoming-calendar__event > div { align-self:start; padding-top:27px; }
+[data-reference-section="13"] .upcoming-calendar__event h3 { font-family:Nunito,sans-serif; font-size:26px; line-height:1.2; margin-bottom:18px; }
+[data-reference-section="13"] .upcoming-calendar__event p i { margin-right:16px; }
+[data-reference-section="13"] .upcoming-calendar__event p { font-size:14px !important; }
+[data-reference-section="13"] .upcoming-calendar__event small { font-size:14px !important; }
+[data-reference-section="13"] .upcoming-calendar__event > a { background:#ffdfd4; color:#ff7155; font-size:14px !important; }
+[data-reference-section="13"] .upcoming-calendar__list { gap:32px; margin-top:66px; }
+[data-reference-section="13"] .upcoming-calendar__button { width:190px; min-height:52px; margin-top:63px; background:#ff6038; color:#fff; }
+
+[data-reference-section="14"].careers-cta { padding:31px max(28px,7vw) 3px; }
+[data-reference-section="14"] .careers-cta__panel { width:100%; max-width:1194px; height:606px; margin-left:0; margin-right:auto; overflow:visible; grid-template-columns:53% 47%; background:#800954; }
+[data-reference-section="14"] .careers-cta__copy { padding:80px 50px; }
+[data-reference-section="14"] h2 { font-family:Nunito,sans-serif; font-size:42px; line-height:1.2; letter-spacing:0; font-weight:900; }
+[data-reference-section="14"] p { font-size:17px !important; line-height:1.5 !important; }
+[data-reference-section="14"] a { min-width:270px; height:83px; background:#f6ba2e; color:#183c79; font-size:20px !important; }
+[data-reference-section="14"] img { width:calc(100% + 48px); height:572px; margin-top:-31px; border-radius:0 0 30px 30px; }
+
+[data-reference-section="22"].staff-family-events { color:#902d9b; }
+[data-reference-section="22"] .restored-staff { padding:5.2083vw max(28px,20.3vw) 2.9514vw; }
+[data-reference-section="22"] .restored-staff header { margin-bottom:4.6875vw; }
+[data-reference-section="22"] .restored-staff h2, [data-reference-section="22"] .restored-events h2 { font-family:Nunito,sans-serif; font-size:2.0833vw; font-weight:500; letter-spacing:-.02em; }
+[data-reference-section="22"] header p { color:#b9b9b9; font-size:1.1458vw !important; }
+[data-reference-section="22"] .restored-staff__grid { gap:30px; }
+[data-reference-section="22"] .restored-staff__grid h3 { color:#902d9b; font-size:1.1979vw; font-weight:500; }
+[data-reference-section="22"] .restored-staff__grid article p { color:#666; font-size:.8333vw !important; }
+[data-reference-section="22"] .restored-staff__social { margin-top:8px; color:#999; }
+[data-reference-section="22"] .restored-staff__social a { display:inline-block; min-height:0 !important; padding:0; margin:0 4.5px; font-size:10.5px; line-height:1; vertical-align:middle; }
+[data-reference-section="22"] .family-band { display:flex; min-height:29.6875vw; padding:5.2083vw 25%; flex-direction:column; align-items:center; background:#80b92c !important; color:#fff; }
+[data-reference-section="22"] .family-band img { position:static; width:75px; height:75px; border:4px solid #fff; border-radius:50%; }
+[data-reference-section="22"] .family-band p { max-width:850px; margin:1.4583vw auto 0; font-size:.9375vw !important; line-height:1.5 !important; order:5; text-align:center; font-style:italic; }
+[data-reference-section="22"] .family-band strong { margin-top:16px; font-size:13.5px; }
+[data-reference-section="22"] .family-band small { font-size:11.25px; }
+[data-reference-section="22"] .family-band > div { order:6; margin-top:35px; }
+[data-reference-section="22"] .restored-events { padding:5.2083vw max(28px,20.3vw) 5.7292vw; }
+[data-reference-section="22"] .restored-events header { margin-bottom:4.6875vw; }
+[data-reference-section="22"] .restored-events__grid { gap:30px; }
+[data-reference-section="22"] .restored-events__grid img { height:9.1146vw; }
+[data-reference-section="22"] .restored-events__grid h3 { color:#5f5f5f; margin-top:3.0208vw; font-size:.8854vw; font-weight:500; }
+[data-reference-section="22"] .restored-events__grid p { color:#666; font-size:16px !important; }
+[data-reference-section="22"] .restored-events__grid dl { color:#888; }
+[data-reference-section="22"] .restored-events__grid dl { font-size:.6771vw; line-height:1.5; }
+[data-reference-section="22"] .restored-events__grid dl > div { margin-bottom:0; }
+[data-reference-section="22"] .restored-events__grid dl :is(dt,dd) { font-size:.6771vw !important; font-weight:400; }
+[data-reference-section="22"] .restored-events__grid time { min-width:35px; min-height:40px; padding:3px 5px; font-size:14px; line-height:1.1; background:#05699d; }
+[data-reference-section="22"] .restored-events__grid time small { font-size:10.5px; line-height:1.1; }
+[data-reference-section="22"] .restored-events__grid article:nth-child(2) time { background:#ef5617; }
+[data-reference-section="22"] .restored-events__grid article:nth-child(3) time { background:#87b92e; }
+[data-reference-section="22"] .restored-events__grid article:nth-child(4) time { background:#8a278d; }
+
+[data-reference-section="25"].montessori-philosophy { padding:2.7vw 28px 0; color:#222; font-family:'Lora',serif; }
+[data-reference-section="25"] header { max-width:44vw; margin-bottom:4.8vw; }
+[data-reference-section="25"] h2 { font-family:Pacifico,cursive; font-size:2vw; font-weight:400; color:#282828; }
+[data-reference-section="25"] header > p:last-child { margin-top:1.75vw; font-family:'Lora',serif; font-size:.9vw !important; line-height:1.6 !important; font-weight:300; color:#999; }
+[data-reference-section="25"] .montessori-philosophy__paths { max-width:58.5vw; }
+[data-reference-section="25"] .montessori-philosophy__paths article { min-height:5.3vw; margin-bottom:4.9vw; border-top:1px solid #f3f3f3; border-bottom:1px solid #f3f3f3; grid-template-columns:1fr 6.5vw 6.5vw 1fr; }
+[data-reference-section="25"] .montessori-philosophy__paths article:last-child { margin-bottom:0; }
+[data-reference-section="25"] .montessori-philosophy__paths h3 { font-family:'Lora',serif; font-size:1.1vw; font-weight:400; }
+[data-reference-section="25"] .montessori-philosophy__paths p { max-width:390px; font-family:'Lora',serif; color:#999; font-size:.9vw !important; font-weight:300; }
+[data-reference-section="25"]::after { content:""; display:block; height:5.5vw; margin:4.8vw -28px 0; background:#ff3346; }
+[data-reference-section="25"] .montessori-philosophy__icon { width:6vw; height:5.3vw; color:#ff3346; font-size:6vw !important; }
+[data-reference-section="25"] .montessori-philosophy__icon i { width:100%; line-height:1; }
+[data-reference-section="25"] .montessori-philosophy__icon b { width:100%; font-size:2vw !important; }
+
+[data-reference-section="29"].program-ages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:#f5f5f5 !important; padding:3vw 6vw 0; gap:2vw; }
+[data-reference-section="29"] > article { width:auto; max-width:none; padding:0; border-radius:38px; }
+[data-reference-section="29"] > article img { height:18.2vw; }
+[data-reference-section="29"] > article > div { padding:2.1vw; min-height:12vw; }
+[data-reference-section="29"] > article h2 { font-size:clamp(25px,1.8vw,40px); letter-spacing:-.03em; }
+[data-reference-section="29"] > article p { font-size:clamp(16px,1.25vw,27px) !important; line-height:1.65 !important; }
+[data-reference-section="29"] .program-ages__gallery-heading { grid-column:1/-1; text-align:center; margin:13.8vw 0 1.2vw; }
+[data-reference-section="29"] .program-ages__gallery-heading h2 { font-size:clamp(34px,3.5vw,76px); letter-spacing:-.02em; }
+[data-reference-section="29"] .program-ages__gallery-heading h2 span { color:#e6ac00; }
+[data-reference-section="29"] .program-ages__gallery-heading p { margin-top:2vw; font-size:clamp(16px,1.25vw,27px) !important; }
+[data-reference-section="29"] .program-ages__gallery { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,1fr); gap:2vw; height:4.5vw; overflow:hidden; margin-top:2vw; }
+[data-reference-section="29"] .program-ages__gallery img { width:100%; height:240px; border-radius:36px 36px 0 0; object-fit:cover; }
+
+@media(max-width:800px) {
+ [data-reference-section="10"].dream-team { padding:65px 22px; }
+ [data-reference-section="10"] .dream-team__grid { grid-template-columns:1fr; max-width:350px; }
+ [data-reference-section="11"] .programs-showcase__grid { grid-template-columns:1fr; max-width:400px; }
+ [data-reference-section="12"].family-match { grid-template-columns:1fr; }
+ [data-reference-section="12"] .family-match__panel--copy { padding:50px 25px; }
+ [data-reference-section="12"] .family-match__button { min-width:180px; min-height:58px; margin-top:30px; }
+ [data-reference-section="12"] p { margin-top:24px; }
+ [data-reference-section="13"] .upcoming-calendar__inner { width:100%; }
+ [data-reference-section="13"] .upcoming-calendar__header { display:grid; }
+ [data-reference-section="13"] .upcoming-calendar__countdown span { width:64px; height:72px; }
+ [data-reference-section="13"] .upcoming-calendar__countdown b { font-size:28px !important; }
+ [data-reference-section="13"] .upcoming-calendar__event { grid-template-columns:100px 1fr; padding:8px; gap:16px; }
+ [data-reference-section="13"] .upcoming-calendar__event img { height:150px; }
+ [data-reference-section="14"].careers-cta { padding:40px 22px; }
+ [data-reference-section="14"] .careers-cta__panel { height:auto; grid-template-columns:1fr; overflow:hidden; }
+ [data-reference-section="14"] .careers-cta__copy { padding:48px 25px; }
+ [data-reference-section="14"] h2 { font-size:34px; }
+ [data-reference-section="14"] img { width:100%; margin-top:0; height:320px; }
+ [data-reference-section="22"] .restored-staff, [data-reference-section="22"] .restored-events { padding:60px 22px; }
+ [data-reference-section="22"] .restored-staff__grid, [data-reference-section="22"] .restored-events__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 18px; }
+ [data-reference-section="22"] .family-band { padding:65px 25px; }
+ [data-reference-section="22"] .restored-staff h2, [data-reference-section="22"] .restored-events h2 { font-size:32px; }
+ [data-reference-section="22"] header p { font-size:17px !important; }
+ [data-reference-section="22"] .restored-staff__grid h3 { font-size:19px; }
+ [data-reference-section="22"] .restored-staff__grid article p, [data-reference-section="22"] .family-band p { font-size:14px !important; }
+ [data-reference-section="22"] .restored-staff__social a { display:inline-flex; align-items:center; min-height:44px !important; font-size:14px; }
+ [data-reference-section="22"] .restored-events__grid img { height:160px; }
+ [data-reference-section="22"] .restored-events__grid h3 { margin-top:45px; font-size:16px; }
+ [data-reference-section="22"] .restored-events__grid dl :is(dt,dd) { font-size:12px !important; }
+ [data-reference-section="22"] .restored-events__grid dl { font-size:12px; line-height:1.5; }
+ [data-reference-section="25"].montessori-philosophy { padding:50px 22px; }
+ [data-reference-section="25"]::after { margin:45px -22px -50px; height:55px; }
+ [data-reference-section="25"] header { max-width:100%; margin-bottom:45px; }
+ [data-reference-section="25"] h2 { font-size:30px; }
+ [data-reference-section="25"] header > p:last-child { margin-top:25px; font-size:16px !important; }
+ [data-reference-section="25"] .montessori-philosophy__paths { max-width:100%; }
+ [data-reference-section="25"] .montessori-philosophy__paths h3 { font-size:22px; }
+ [data-reference-section="25"] .montessori-philosophy__paths p { font-size:15px !important; }
+ [data-reference-section="25"] .montessori-philosophy__paths article { grid-template-columns:1fr 76px; margin-bottom:35px; gap:20px; }
+ [data-reference-section="25"] .montessori-philosophy__icon { font-size:75px !important; width:76px; height:76px; }
+ [data-reference-section="25"] .montessori-philosophy__icon b { font-size:26px !important; }
+ [data-reference-section="29"].program-ages { padding:40px 22px 0; grid-template-columns:1fr; gap:26px; }
+ [data-reference-section="29"] > article img { height:260px; }
+ [data-reference-section="29"] > article > div { padding:28px; }
+ [data-reference-section="29"] .program-ages__gallery { grid-template-columns:repeat(2,1fr); height:100px; }
+}
