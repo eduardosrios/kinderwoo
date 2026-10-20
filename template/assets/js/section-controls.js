@@ -361,6 +361,14 @@
     });
     multiButton.addEventListener('click', () => setMultiState(!multiCopyEnabled));
     controls.append(numberButton, multiButton);
+    if (target.dataset.comparisonGroup) {
+      const group = document.createElement('span');
+      group.className = 'reference-control reference-control--group';
+      group.textContent = target.dataset.comparisonGroup;
+      group.setAttribute('aria-label', `Similarity group ${target.dataset.comparisonGroup}`);
+      group.title = target.dataset.comparisonLabel || `Similarity group ${target.dataset.comparisonGroup}`;
+      controls.append(group);
+    }
     target.classList.add('has-reference-controls');
     target.append(controls);
   });
@@ -375,12 +383,84 @@
     minimumPriority: target.style.getPropertyPriority('min-height')
   }));
 
+  const placeGroupedControls = (target, controls) => {
+    const bounds = target.getBoundingClientRect();
+    const borderRight = target.offsetWidth - target.clientWidth - target.clientLeft;
+    const borderBottom = target.offsetHeight - target.clientHeight - target.clientTop;
+    const interactive = [...target.querySelectorAll('a,button,input,select,textarea,summary,[role="button"],video[controls],audio[controls]')]
+      .filter((element) => !controls.contains(element) && getComputedStyle(element).visibility !== 'hidden')
+      .map((element) => element.getBoundingClientRect()).filter((rect) => rect.width && rect.height);
+    const text = [];
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.textContent.trim() || controls.contains(node) || node.parentElement.closest('script,style')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      text.push(...range.getClientRects());
+    }
+    target.querySelectorAll('i,svg').forEach((element) => {
+      if (!controls.contains(element)) text.push(element.getBoundingClientRect());
+    });
+    const profiles = bounds.height < 260
+      ? [[5,48],[2,48],[3,48],[2,36],[3,36],[5,36],[2,32],[5,32]]
+      : [[2,48],[3,48],[5,48],[2,36],[3,36],[5,36],[2,32],[5,32]];
+    const overlaps = (x, y, width, height, rects) => rects.some((rect) =>
+      bounds.left + x < rect.right + 5 && bounds.left + x + width > rect.left - 5 &&
+      bounds.top + y < rect.bottom + 5 && bounds.top + y + height > rect.top - 5);
+    for (const [columns, size] of profiles) {
+      const rows = Math.ceil(controls.children.length / columns);
+      const gap = size === 32 ? 4 : 6;
+      const inset = size === 32 ? 0 : 4;
+      const width = columns * size + (columns - 1) * gap;
+      const height = rows * size + (rows - 1) * gap;
+      const left = Math.max(bounds.left + target.clientLeft, 0) - bounds.left + inset;
+      const right = Math.min(bounds.right - borderRight, window.innerWidth) - bounds.left - width - inset;
+      const top = target.clientTop + inset;
+      const bottom = bounds.height - borderBottom - height - inset;
+      if (right < left || bottom < top) continue;
+      const middle = (top + bottom) / 2;
+      const center = (left + right) / 2;
+      const positions = [[right,middle],[right,top],[right,bottom],[left,top],[left,middle],[left,bottom],[center,top],[center,bottom]];
+      for (let y = top; y <= bottom; y += 24) positions.push([right,y],[left,y],[center,y]);
+      if (bounds.height < 400) {
+        for (let y = top; y <= bottom; y += 12) {
+          for (let x = left; x <= right; x += 12) positions.push([x,y]);
+        }
+      }
+      const position = positions.find(([x,y]) => !overlaps(x,y,width,height,interactive) && !overlaps(x,y,width,height,text));
+      if (!position) continue;
+      controls.style.setProperty('display', 'grid', 'important');
+      controls.style.setProperty('gap', `${gap}px`, 'important');
+      controls.style.setProperty('grid-template-columns', `repeat(${columns},${size}px)`, 'important');
+      controls.style.setProperty('grid-template-rows', `repeat(${rows},${size}px)`, 'important');
+      controls.style.setProperty('width', `${width}px`, 'important');
+      controls.style.setProperty('height', `${height}px`, 'important');
+      [...controls.children].forEach((control) => {
+        ['width','height','min-width','min-height'].forEach((property) => control.style.setProperty(property, `${size}px`, 'important'));
+        control.style.setProperty('padding', '0', 'important');
+        control.style.setProperty('font-size', size < 48 ? '11px' : '14px', 'important');
+      });
+      controls.style.setProperty('position', 'absolute', 'important');
+      controls.style.setProperty('top', `${position[1] - target.clientTop}px`, 'important');
+      controls.style.setProperty('left', `${position[0] - target.clientLeft}px`, 'important');
+      controls.style.setProperty('right', 'auto', 'important');
+      controls.style.setProperty('bottom', 'auto', 'important');
+      controls.style.setProperty('transform', 'none', 'important');
+      controls.dataset.groupPlacement = 'clear';
+      return true;
+    }
+    controls.dataset.groupPlacement = 'fallback';
+    return false;
+  };
+
   const placeControls = (target) => {
     const controls = target.querySelector(':scope > .reference-controls');
     if (!controls) return;
     const spacing = originalSpacing.get(target);
     target.style.setProperty('padding-bottom', spacing.padding, spacing.paddingPriority);
     target.style.setProperty('min-height', spacing.minimum, spacing.minimumPriority);
+    if (target.dataset.comparisonGroup && placeGroupedControls(target, controls)) return;
     const bounds = target.getBoundingClientRect();
     const obstacles = [...target.querySelectorAll('a,button,input,select,textarea')]
       .filter((element) => !controls.contains(element) && getComputedStyle(element).visibility !== 'hidden')
