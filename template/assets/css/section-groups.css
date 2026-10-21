@@ -1,4 +1,4 @@
-[data-comparison-group].has-reference-controls > .reference-controls > .reference-control {
+:is([data-comparison-group], [data-controls-layout="clear"]).has-reference-controls > .reference-controls > .reference-control {
   inset: auto !important;
 }
 

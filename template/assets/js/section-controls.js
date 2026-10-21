@@ -460,7 +460,7 @@
     const spacing = originalSpacing.get(target);
     target.style.setProperty('padding-bottom', spacing.padding, spacing.paddingPriority);
     target.style.setProperty('min-height', spacing.minimum, spacing.minimumPriority);
-    if (target.dataset.comparisonGroup && placeGroupedControls(target, controls)) return;
+    if ((target.dataset.comparisonGroup || target.dataset.controlsLayout === 'clear') && placeGroupedControls(target, controls)) return;
     const bounds = target.getBoundingClientRect();
     const obstacles = [...target.querySelectorAll('a,button,input,select,textarea')]
       .filter((element) => !controls.contains(element) && getComputedStyle(element).visibility !== 'hidden')
