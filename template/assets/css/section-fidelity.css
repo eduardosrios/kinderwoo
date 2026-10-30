@@ -11,7 +11,7 @@
 [data-reference-section="H1"] .brand img { display: none; }
 [data-reference-section="H1"] .primary-nav { gap: 34px; }
 [data-reference-section="H1"] .primary-nav__item { display: flex; align-items: center; }
-[data-reference-section="H1"] .primary-nav a { display: inline-flex; align-items: center; font-size: 14px !important; }
+[data-reference-section="H1"] .primary-nav a { display: inline-flex; align-items: center; font-size: 16px !important; }
 [data-reference-section="H1"] .submenu-toggle { display: none; }
 [data-reference-section="H1"] .header-cta { background: #ff4c24; color: #fff; }
 [data-reference-section="H1"] .hero-content { max-width: 1100px; padding-top: 38px; }
@@ -33,22 +33,22 @@
 [data-reference-section="3"] .tailored-programs__copy { bottom: min(2.375vw, 38px); left: min(1.875vw, 30px); right: min(1.875vw, 30px); gap: 8px; }
 [data-reference-section="3"] .tailored-programs__copy strong { font-size: clamp(22px, 1.75vw, 28px) !important; line-height: 1.2 !important; letter-spacing: -.035em; }
 [data-reference-section="3"] .tailored-programs__copy b { font-size: clamp(19px, 1.4375vw, 23px) !important; line-height: 1.3 !important; font-weight: 600; }
-[data-reference-section="3"] .tailored-programs__copy small { font-size: clamp(13.5px, .9375vw, 15px) !important; line-height: 1.6 !important; }
+[data-reference-section="3"] .tailored-programs__copy small { font-size: max(16px, clamp(13.5px, .9375vw, 15px)) !important; line-height: 1.6 !important; }
 
 [data-reference-section="4"].family-stories { min-height: min(64.0104vw, 1229px); padding: min(2.5vw, 48px) 28px min(2.0833vw, 40px); background: #ffe9df !important; color: #101010; }
 [data-reference-section="4"] h2 { color: #ae0045; font-size: clamp(24px, 1.6667vw, 32px); letter-spacing: -.02em; font-weight: 500; }
 [data-reference-section="4"] .family-stories__quote-wrap { width: min(55.46875vw, 1065px); margin-top: min(4.2708vw, 82px); }
 [data-reference-section="4"] .family-stories__quote { max-width: 950px; }
 [data-reference-section="4"] .family-stories__quote blockquote { font-size: clamp(17.25px, 1.1979vw, 23px) !important; line-height: 1.5 !important; letter-spacing: 0; }
-[data-reference-section="4"] .family-stories__quote figcaption { margin-top: min(1.51vw, 29px); color: #274778; font-size: clamp(11px, .7292vw, 14px) !important; }
+[data-reference-section="4"] .family-stories__quote figcaption { margin-top: min(1.51vw, 29px); color: #274778; font-size: max(16px, clamp(11px, .7292vw, 14px)) !important; }
 [data-reference-section="4"] .family-stories__arrow { color: #e5edec; }
 [data-reference-section="4"] .family-stories__dots { margin-top: min(3.8542vw, 74px); gap: min(.625vw, 12px); }
 [data-reference-section="4"] .family-stories__dots button { width: 6px; height: 6px; min-height: 6px !important; background: #cab9b1; }
 [data-reference-section="4"] .family-stories__dots button.is-active { background: #000; }
-[data-reference-section="4"] .family-stories__gallery-link { min-height: min(2.6042vw, 50px); padding: 0 min(1.1458vw, 22px); background: #aa0046; margin-top: min(3.3333vw, 64px); font-size: clamp(11px, .7292vw, 14px) !important; }
+[data-reference-section="4"] .family-stories__gallery-link { min-height: min(2.6042vw, 50px); padding: 0 min(1.1458vw, 22px); background: #aa0046; margin-top: min(3.3333vw, 64px); font-size: max(16px, clamp(11px, .7292vw, 14px)) !important; }
 [data-reference-section="4"] .family-stories__gallery { width: min(58.3333vw, 1120px); margin-top: min(1.0417vw, 20px); gap: min(1.0417vw, 20px); }
 [data-reference-section="4"] .family-stories__video { height: min(34.1146vw, 655px); }
-[data-reference-section="4"] .family-stories__video-bar b { font-size: 12px !important; }
+[data-reference-section="4"] .family-stories__video-bar b { font-size: 16px !important; }
 
 [data-reference-section="6"].happy-words { min-height: 850px; background: #fafafa !important; color: #282828; }
 [data-reference-section="6"] .happy-words__heading p { background: #ff920c; font-size: 18px !important; }
@@ -56,13 +56,13 @@
 [data-reference-section="6"] .happy-words__heading > span { font-size: 19px !important; line-height: 1.5 !important; }
 [data-reference-section="6"] .happy-words__stars { gap: 49px; color: #ffbe3c; font-size: 86px; }
 [data-reference-section="6"] .happy-words__rating { margin-top: 60px; }
-[data-reference-section="6"] .happy-words__rating small { color: #888; font-size: 14px !important; line-height: 1.2 !important; }
-[data-reference-section="6"] .happy-words__rating b { font-size: 14px !important; line-height: 1.2 !important; }
+[data-reference-section="6"] .happy-words__rating small { color: #888; font-size: 16px !important; line-height: 1.2 !important; }
+[data-reference-section="6"] .happy-words__rating b { font-size: 16px !important; line-height: 1.2 !important; }
 [data-reference-section="6"] .happy-words__track { transform: translateX(-121px); }
 [data-reference-section="6"] .happy-words__card { background: #f6f2fa; }
 [data-reference-section="6"] .happy-words__card:nth-child(2n) { background: #f8f6ef; }
-[data-reference-section="6"] .happy-words__card p { font-size: 14px !important; line-height: 1.6 !important; }
-[data-reference-section="6"] .happy-words__card strong { font-size: 14px !important; line-height: 1.2 !important; }
+[data-reference-section="6"] .happy-words__card p { font-size: 16px !important; line-height: 1.6 !important; }
+[data-reference-section="6"] .happy-words__card strong { font-size: 16px !important; line-height: 1.2 !important; }
 
 @media (max-width: 800px) {
   [data-reference-section="H1"].hero-section { min-height: 940px; }
@@ -82,7 +82,7 @@
   [data-reference-section="4"] .family-stories__quote blockquote { font-size: 18px !important; }
   [data-reference-section="4"] .family-stories__gallery { grid-template-columns: 1fr; width: 100%; max-width: 400px; margin-top: 24px; gap: 20px; }
   [data-reference-section="4"] .family-stories__video { height: 540px; }
-  [data-reference-section="4"] .family-stories__gallery-link { min-height: 48px; margin-top: 40px; padding: 0 22px; font-size: 14px !important; }
+  [data-reference-section="4"] .family-stories__gallery-link { min-height: 48px; margin-top: 40px; padding: 0 22px; font-size: 16px !important; }
   [data-reference-section="6"] .happy-words__heading h2 { padding: 0 20px; font-size: 29px; }
   [data-reference-section="6"] .happy-words__heading > span { padding: 0 20px; font-size: 16px !important; }
   [data-reference-section="6"] .happy-words__stars { gap: 16px; font-size: 42px; }

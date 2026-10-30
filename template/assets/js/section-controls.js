@@ -439,7 +439,7 @@
       [...controls.children].forEach((control) => {
         ['width','height','min-width','min-height'].forEach((property) => control.style.setProperty(property, `${size}px`, 'important'));
         control.style.setProperty('padding', '0', 'important');
-        control.style.setProperty('font-size', size < 48 ? '11px' : '14px', 'important');
+        control.style.setProperty('font-size', '16px', 'important');
       });
       controls.style.setProperty('position', 'absolute', 'important');
       controls.style.setProperty('top', `${position[1] - target.clientTop}px`, 'important');
