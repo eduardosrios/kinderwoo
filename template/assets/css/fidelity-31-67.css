@@ -735,3 +735,23 @@ body > main > section[data-reference-section="63"] .parent-updates__teacher-labe
  body > main > section[data-reference-section="67"] .guiding-hands__grid h3{font-size:16px;border-width:6px}
  body > main > section[data-reference-section="67"] .guiding-hands__grid p{right:-9px;top:40px;font-size:16px}
 }
+
+/* Extend these section surfaces through the side strips without moving content. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="58"].party-moments,
+  body > main > section[data-reference-section="43"].teacher-showcase {
+    border-left-color: transparent;
+    border-right-color: transparent;
+  }
+  body > main > section[data-reference-section="58"].party-moments {
+    overflow: clip;
+    overflow-clip-margin: border-box;
+  }
+  body > main > section[data-reference-section="58"] .party-moments__gallery {
+    overflow: visible;
+  }
+  body > main > section[data-reference-section="58"] :is(.party-moments__gallery, .party-moments__faq),
+  body > main > section[data-reference-section="43"] .teacher-showcase__metrics {
+    --surface-width: 100vw;
+  }
+}
