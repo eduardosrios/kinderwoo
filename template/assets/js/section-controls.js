@@ -254,6 +254,12 @@
     };
   });
 
+  sourceMap['179'] = {
+    c: '../dermatology/referencias/references-used/body-content/section 179/cutted-section/cutted-01.jpg',
+    o: '../dermatology/referencias/references-used/body-content/section 70/original/top 44 - behance-069-body-02-249655827-wordpress-website-design-for-dermatology-skincare-c9716ffbdb.webp',
+    hasOriginal: true
+  };
+
   const localRoot = 'http://localhost/templates/childcare/';
   const selectedNumbers = [];
   let multiCopyEnabled = false;

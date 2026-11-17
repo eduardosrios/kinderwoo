@@ -1,0 +1,111 @@
+/* Imported editorial statement, scoped to its section. */
+@media (min-width: 992px) {
+  #skin-priority-179.skin-priority-179 {
+    padding: 4.9rem 2rem 4.25rem;
+    background: #fbfcfa !important;
+    color: #263136;
+    text-align: center;
+    overflow: hidden;
+  }
+  .skin-priority-179__line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+    white-space: nowrap;
+  }
+  .skin-priority-179__line + .skin-priority-179__line { margin-top: 1.7rem; }
+  .skin-priority-179__line--last { margin-top: 1.6rem !important; }
+  .skin-priority-179 em, .skin-priority-179 strong {
+    font-family: "DM Sans", sans-serif;
+    font-size: 3.6rem;
+    letter-spacing: .02em;
+    line-height: 1.8;
+  }
+  .skin-priority-179 em { font-weight: 400; }
+  .skin-priority-179 strong { font-weight: 700; }
+  .skin-priority-179__line--second strong { margin-right: -.15rem; }
+  .skin-priority-179__line--second em { color: #e18a94; }
+  .skin-priority-179__portraits {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    width: 13rem;
+    height: 4.5rem;
+  }
+  .skin-priority-179__portraits img {
+    box-sizing: border-box;
+    display: block;
+    width: 4.5rem;
+    height: 4.5rem;
+    flex: 0 0 4.5rem;
+    border: 3px solid #e18a94;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+  }
+  .skin-priority-179__portraits img + img { margin-left: -1.65rem; }
+  .skin-priority-179__portraits img:nth-child(1) { object-position: center 35%; }
+  .skin-priority-179__portraits img:nth-child(2) { object-position: center 40%; }
+  .skin-priority-179__portraits img:nth-child(3) { object-position: 40% 45%; }
+  .skin-priority-179__portraits img:nth-child(4) { object-position: center 25%; }
+  .skin-priority-179__button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    width: 11.75rem;
+    height: 70px;
+    margin: 0;
+    padding: 0 16px 0 24px;
+    border: 0;
+    border-radius: 0;
+    background: #263136;
+    color: #fff;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .skin-priority-179__button > i {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    place-items: center;
+    background: #fff;
+    color: #263136;
+    font-size: 18px;
+  }
+  .skin-priority-179__button:hover { color: #fff; }
+  .skin-priority-179__button:focus-visible {
+    outline: 3px solid #e18a94;
+    outline-offset: 3px;
+  }
+  .skin-priority-179__badge {
+    position: relative;
+    display: grid;
+    width: 7.5rem;
+    height: 7.5rem;
+    flex: 0 0 7.5rem;
+    place-items: center;
+  }
+  .skin-priority-179__badge-shape {
+    position: absolute;
+    inset: 0;
+    background: #e18a94;
+    -webkit-mask: url("../images/dermatology-179-badge.svg") center / contain no-repeat;
+    mask: url("../images/dermatology-179-badge.svg") center / contain no-repeat;
+  }
+  .skin-priority-179__badge > img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+  }
+}
