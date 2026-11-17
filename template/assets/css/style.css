@@ -1214,3 +1214,10 @@ sub, sup {
     text-transform: none;
   }
 }
+
+/* Decorative circles extend beyond the story cards. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="39"] .learning-connections__stories article {
+    overflow: visible;
+  }
+}
