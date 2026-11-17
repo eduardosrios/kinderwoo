@@ -840,3 +840,20 @@ sub, sup {
     font-weight: 800;
   }
 }
+
+/* Place teacher ribbons across the top edge of each portrait. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="67"].guiding-hands .guiding-hands__grid article > p {
+    top: 0;
+    right: auto;
+    left: 50%;
+    width: max-content;
+    margin: 0;
+    padding: 6px 16px;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    transform: translate(-50%, -50%) rotate(-20deg);
+    transform-origin: center;
+    z-index: 1;
+  }
+}
