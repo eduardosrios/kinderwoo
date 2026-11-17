@@ -9,6 +9,19 @@
   }
 
   html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-band {
+    position: relative;
     margin-inline: 0;
+    background: #ffd05c;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-photo {
+    position: static;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-photo img {
+    inset: 0 0 0 50%;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
   }
 }
