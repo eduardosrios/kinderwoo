@@ -1,0 +1,38 @@
+/* Photo placement belongs to the statistic content, leaving Bootstrap columns intact. */
+@media (min-width: 992px) {
+  body > main > section.blue-statistics[data-reference-section="142"] .blue-statistics-card {
+    isolation: isolate;
+    overflow: visible;
+    background: transparent;
+  }
+  .blue-statistics[data-reference-section="142"] .blue-statistics-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: #fff;
+    pointer-events: none;
+  }
+  .blue-statistics[data-reference-section="142"] .blue-statistics-card article {
+    position: relative;
+  }
+  .blue-statistics[data-reference-section="142"] .blue-statistics-photo {
+    position: absolute;
+    top: -176px;
+    left: 50%;
+    z-index: -1;
+    display: block;
+    width: 220px;
+    height: 220px;
+    max-width: none;
+    border-radius: 50%;
+    object-fit: cover;
+    clip-path: none;
+    transform: translateX(-50%);
+  }
+  .blue-statistics[data-reference-section="142"] .blue-statistics-card article > :is(i, strong, span) {
+    position: relative;
+    z-index: 1;
+  }
+}
