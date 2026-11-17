@@ -807,3 +807,12 @@ sub, sup {
     background: #fff;
   }
 }
+
+/* Align the testimonials with the Bootstrap container content. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="81"].parent-testimonials header,
+  body > main > section[data-reference-section="81"].parent-testimonials .parent-testimonials__rail,
+  body > main > section[data-reference-section="81"].parent-testimonials .parent-testimonials__controls {
+    padding-left: 0;
+  }
+}
