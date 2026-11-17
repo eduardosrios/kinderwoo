@@ -1200,7 +1200,7 @@ sub, sup {
   }
 }
 
-/* A compact schedule action replaces the oversized oval. */
+/* Keep the schedule action compact with its original oval silhouette. */
 @media (min-width: 992px) {
   body > main > section.schedule-cta[data-reference-section="222"][data-reference-section] {
     padding: 64px 0;
@@ -1209,7 +1209,7 @@ sub, sup {
     display: inline-block;
     width: auto;
     min-width: 0;
-    border-radius: var(--bs-border-radius, .375rem);
+    border-radius: 50%;
     font: 700 16px/1.8 "DM Sans", sans-serif !important;
     text-transform: none;
   }
