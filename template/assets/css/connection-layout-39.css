@@ -1,0 +1,14 @@
+@media (min-width: 992px) {
+  html body > main > section.learning-connections[data-reference-section="39"] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__superstars {
+    max-width: none;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-band {
+    margin-inline: 0;
+  }
+}
