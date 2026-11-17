@@ -7,8 +7,8 @@
   const openPanel = index => {
     panels.forEach((panel, position) => {
       const open = position === index;
-      panel.classList.toggle('col-lg-8', open);
-      panel.classList.toggle('col-lg-1', !open);
+      panel.classList.toggle('col-lg-7', open);
+      panel.classList.toggle('col-lg', !open);
       panel.querySelector('article').classList.toggle('is-open', open);
       panel.querySelector('article').classList.toggle('parent-progress-main', open);
       buttons[position].setAttribute('aria-expanded', String(open));
