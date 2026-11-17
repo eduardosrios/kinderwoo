@@ -922,3 +922,37 @@ sub, sup {
     border-radius: 50%;
   }
 }
+
+/* Keep the quiz panels flush inside the Bootstrap frame. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="100"].quiz-promo {
+    display: block;
+    background: #ff8054;
+  }
+  body > main > section[data-reference-section="100"] > .section-container {
+    background: transparent;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__photo {
+    position: relative;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__photo > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px 0 0 20px;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__photo > i {
+    position: absolute;
+    top: 40px;
+    left: -20px;
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #3dae8d;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .12);
+  }
+}
