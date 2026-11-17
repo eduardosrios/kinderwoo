@@ -1,0 +1,20 @@
+@media (min-width: 992px) {
+  body > main > section.free-signup[data-reference-section="194"] .free-signup__dividers {
+    display: flow-root;
+    max-width: 1160px;
+    margin: 0 auto 130px;
+  }
+
+  body > main > section.free-signup[data-reference-section="194"] .free-signup__wave {
+    height: 24px;
+    margin: 0;
+    border: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='24' viewBox='0 0 70 24'%3E%3Cpath d='M-35 12 Q-17.5 26 0 12 T35 12 T70 12 T105 12' fill='none' stroke='%23ffb900' stroke-width='6'/%3E%3C/svg%3E") left center / 70px 24px repeat-x;
+  }
+
+  body > main > section.free-signup[data-reference-section="194"] .free-signup__serration {
+    height: 24px;
+    margin-top: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='35' height='24' viewBox='0 0 35 24'%3E%3Cpath d='M-17.5 19 L0 5 L17.5 19 L35 5 L52.5 19' fill='none' stroke='%23306fa8' stroke-width='5' stroke-linejoin='miter'/%3E%3C/svg%3E") left center / 35px 24px repeat-x;
+  }
+}
