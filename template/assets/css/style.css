@@ -798,3 +798,12 @@ sub, sup {
     letter-spacing: 0.02em;
   }
 }
+
+/* Keep the standalone party gallery on its white surface. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="58"].party-moments.party-moments--gallery-only {
+    padding-top: 0;
+    padding-bottom: 0;
+    background: #fff;
+  }
+}
