@@ -1311,3 +1311,47 @@ sub, sup {
     background: #2f61da;
   }
 }
+
+/* Five photo centers follow the orbit at equal 72-degree intervals. */
+@media (min-width: 992px) {
+  body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-orbit {
+    position: absolute;
+    /* Align this positioning box with the centerline of the 4px orbit. */
+    inset: -2px;
+    border-radius: 50%;
+  }
+  body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-orbit > img {
+    position: absolute;
+    width: 92px;
+    height: 92px;
+    border: 12px solid;
+    border-radius: 50%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+  }
+  body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-orbit > img:nth-child(1) {
+    top: 0;
+    left: 50%;
+    border-color: #f36ac3;
+  }
+  body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-orbit > img:nth-child(2) {
+    top: 34.549150%;
+    left: 97.552826%;
+    border-color: #3db995;
+  }
+  body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-orbit > img:nth-child(3) {
+    top: 90.450850%;
+    left: 79.389263%;
+    border-color: #703edb;
+  }
+  body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-orbit > img:nth-child(4) {
+    top: 90.450850%;
+    left: 20.610737%;
+    border-color: #ffd05c;
+  }
+  body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-orbit > img:nth-child(5) {
+    top: 34.549150%;
+    left: 2.447174%;
+    border-color: #ff7855;
+  }
+}
