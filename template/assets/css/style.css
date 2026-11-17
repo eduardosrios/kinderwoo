@@ -1019,3 +1019,37 @@ sub, sup {
     font-size: 40px !important;
   }
 }
+
+/* Present learning benefits on the heritage story surface. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="77"] .heritage-story__benefits {
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #fff;
+  }
+  body > main > section[data-reference-section="77"] .heritage-story__benefits > li {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(16px, 1.45vw, 21px) !important;
+    font-weight: 600;
+    line-height: 1.8;
+  }
+  body > main > section[data-reference-section="77"] .heritage-story__benefits > li + li {
+    margin-top: 22px;
+  }
+  body > main > section[data-reference-section="77"] .heritage-story__benefits > li > i {
+    display: grid;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #143c2b;
+    font-size: 18px !important;
+  }
+}
