@@ -768,3 +768,33 @@ small, .small, code, kbd, pre, samp {
 sub, sup {
   font-size: max(16px, .75em);
 }
+
+/* Section 11 program heading and card details. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="11"] .programs-showcase__heading h2 {
+    color: #306fa8;
+    font: 800 clamp(2.6rem, 4.3vw, 5.2rem)/var(--text-leading) "DM Sans", sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+  body > main > section[data-reference-section="11"] .programs-showcase__heading-backdrop {
+    position: absolute;
+    top: -85px;
+    right: 0;
+    left: 0;
+    z-index: -1;
+    margin: 0;
+    color: rgba(48, 111, 168, .08);
+    font: 800 clamp(4rem, 10vw, 8rem)/1.8 "DM Sans", sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  body > main > section[data-reference-section="11"] .programs-showcase__card .programs-showcase__details {
+    display: block;
+    margin-top: 16px;
+    font: 700 16px/var(--text-leading) "DM Sans", sans-serif;
+    font-size: 16px !important;
+    letter-spacing: 0.02em;
+  }
+}
