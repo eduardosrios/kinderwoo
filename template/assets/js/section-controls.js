@@ -261,6 +261,7 @@
   };
 
   sourceMap['139b'] = { ...sourceMap['139'] };
+  sourceMap['89b'] = { ...sourceMap['89'] };
 
   const localRoot = 'http://localhost/templates/childcare/';
   const selectedNumbers = [];
