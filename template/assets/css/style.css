@@ -1053,3 +1053,26 @@ sub, sup {
     font-size: 18px !important;
   }
 }
+
+/* Keep the experience circle inside the quiz photo. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="100"] .quiz-promo__experience {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 194px;
+    height: 194px;
+    padding: 0;
+    border-radius: 50%;
+    background: #006955;
+    color: #fff;
+    text-align: center;
+    font: 400 16.6px/1.8 "DM Sans", sans-serif !important;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__experience > strong {
+    display: block;
+    font: 400 50px/1.8 "DM Sans", sans-serif !important;
+  }
+}
