@@ -1,0 +1,6 @@
+@media (min-width: 992px) {
+  html body > main > section.contact-note[data-reference-section="230"] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
