@@ -1407,3 +1407,83 @@ sub, sup {
     outline-offset: 4px;
   }
 }
+
+/* Pastel program cards with one shared blue image mask. */
+@media (min-width: 992px) {
+  body > main > section.program-directory[data-reference-section="75"] h2 {
+    color: #333;
+    font-size: 48px;
+  }
+  body > main > section.program-directory[data-reference-section="75"] header p {
+    margin: 16px 0 24px;
+    color: #666;
+    font-size: 20px !important;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__card {
+    min-height: 264px;
+    padding: 36px 24px;
+    border-radius: 4px;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__icon {
+    display: block;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    background-color: #306fa8;
+    -webkit-mask: url("../images/program-icon-mask.png") center / contain no-repeat;
+    mask: url("../images/program-icon-mask.png") center / contain no-repeat;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__title h3 {
+    flex: 1;
+    min-width: 0;
+    color: #333;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__title strong {
+    flex-shrink: 0;
+    color: #111;
+    font-size: 16px;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__card ul {
+    margin: 20px 0 0;
+    padding-left: 52px;
+    gap: 8px;
+    color: #111;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__card--rose {
+    --directory-accent: #d8347d;
+    border-color: #ecdee4;
+    background: #fdf1f5;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__card--cream {
+    --directory-accent: #e2c52b;
+    border-color: #eae4cc;
+    background: #fffbef;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__card--aqua {
+    --directory-accent: #1795a1;
+    border-color: #d4e8eb;
+    background: #eff9fa;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__card--mint {
+    --directory-accent: #2d7a21;
+    border-color: #d8e6d5;
+    background: #f0f7ef;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__card--peach {
+    --directory-accent: #df734b;
+    border-color: #e7dddb;
+    background: #fef4f2;
+  }
+  body > main > section.program-directory[data-reference-section="75"] .program-directory__card--lilac {
+    --directory-accent: #d8347d;
+    border-color: #e8d9ee;
+    background: #fbf0fe;
+  }
+}
