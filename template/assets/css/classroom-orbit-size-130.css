@@ -2,6 +2,7 @@
   html body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-portraits {
     width: 29.6vw;
     height: 29.6vw;
+    border-color: transparent;
   }
 
   html body > main > section.classroom-peek[data-reference-section="130"] .main-portrait {
