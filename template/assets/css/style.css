@@ -956,3 +956,66 @@ sub, sup {
     box-shadow: 0 5px 12px rgba(0, 0, 0, .12);
   }
 }
+
+/* Frame the quiz panels with five decorative icon circles. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="100"].quiz-promo {
+    position: relative;
+    overflow: visible;
+  }
+  body > main > section[data-reference-section="100"] > .quiz-promo__badges {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__badge {
+    position: absolute;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    display: grid;
+    width: 92px;
+    height: 92px;
+    margin: 0;
+    padding: 0;
+    place-items: center;
+    border: 14px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 32px !important;
+    line-height: 1;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .12);
+    transform: translate(-50%, -50%);
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__badge--chat {
+    top: 12px;
+    left: 26%;
+    background: #3dae8d;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__badge--heart {
+    top: 12px;
+    left: calc(100% - 12px);
+    background: #ff7855;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__badge--star {
+    top: calc(100% - 12px);
+    left: 12px;
+    background: #f6ce24;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__badge--clock {
+    top: calc(100% - 12px);
+    left: 77.5%;
+    background: #7438d8;
+  }
+  body > main > section[data-reference-section="100"] .quiz-promo__badge--center {
+    top: 50%;
+    left: 50%;
+    width: 112px;
+    height: 112px;
+    background: #7438d8;
+    font-size: 40px !important;
+  }
+}
