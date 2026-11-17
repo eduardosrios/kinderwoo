@@ -857,3 +857,68 @@ sub, sup {
     z-index: 1;
   }
 }
+
+/* Keep staff social links visible in a centered portrait ring. */
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="144"] .dedicated-staff__portrait {
+    position: relative;
+    overflow: clip;
+    border-radius: 18px;
+    isolation: isolate;
+  }
+  body > main > section[data-reference-section="144"] .dedicated-staff__portrait > img {
+    display: block;
+    width: 100%;
+    height: 385px;
+    object-fit: cover;
+  }
+  body > main > section[data-reference-section="144"] .dedicated-staff__portrait::after {
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(to top, rgba(30, 40, 34, .82), rgba(30, 40, 34, .35) 45%, transparent);
+    content: "";
+    pointer-events: none;
+  }
+  body > main > section[data-reference-section="144"] .dedicated-staff__socials {
+    position: absolute;
+    z-index: 1;
+    bottom: 12px;
+    left: 50%;
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+    gap: 4px;
+    width: 92px;
+    margin: 0;
+    padding: 0;
+    transform: translateX(-50%);
+  }
+  body > main > section[data-reference-section="144"] .dedicated-staff__socials::before {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: clamp(180px, 17vw, 260px);
+    height: clamp(180px, 17vw, 260px);
+    border: clamp(24px, 2.2vw, 40px) solid #ffc928;
+    border-radius: 50%;
+    content: "";
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  body > main > section[data-reference-section="144"] .dedicated-staff__socials > a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    color: #fff;
+    text-decoration: none;
+  }
+  body > main > section[data-reference-section="144"] .dedicated-staff__socials > a > i {
+    font-size: 22px !important;
+  }
+  body > main > section[data-reference-section="144"] .dedicated-staff__socials > a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+    border-radius: 50%;
+  }
+}
