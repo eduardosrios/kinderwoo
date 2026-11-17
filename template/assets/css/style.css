@@ -897,8 +897,8 @@ sub, sup {
     z-index: -1;
     top: 50%;
     left: 50%;
-    width: clamp(180px, 17vw, 260px);
-    height: clamp(180px, 17vw, 260px);
+    width: clamp(160px, 13.6vw, 208px);
+    height: clamp(160px, 13.6vw, 208px);
     border: clamp(24px, 2.2vw, 40px) solid #ffc928;
     border-radius: 50%;
     content: "";
