@@ -36,4 +36,9 @@
     height: 160px !important;
     margin: -60px auto 26px !important;
   }
+
+  body > main > section.safe-space[data-reference-section="87"] .safe-space__photo-pair img,
+  body > main > section.safe-space[data-reference-section="87"] .safe-space__grid article > i {
+    border: 12px solid #fcf8d0;
+  }
 }
