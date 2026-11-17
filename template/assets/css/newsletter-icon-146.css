@@ -1,0 +1,21 @@
+@media (min-width: 992px) {
+  body > main > section.newsletter-band[data-reference-section="146"] .newsletter-band__icon {
+    display: grid;
+    width: 112px;
+    height: 112px;
+    flex: 0 0 112px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  body > main > section.newsletter-band[data-reference-section="146"] .newsletter-band__icon i {
+    display: block;
+    width: 56px;
+    height: 56px;
+    color: #306fa8;
+    font-size: 56px;
+    font-style: normal;
+    line-height: 1;
+  }
+}
