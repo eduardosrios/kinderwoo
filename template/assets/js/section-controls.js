@@ -260,6 +260,8 @@
     hasOriginal: true
   };
 
+  sourceMap['139b'] = { ...sourceMap['139'] };
+
   const localRoot = 'http://localhost/templates/childcare/';
   const selectedNumbers = [];
   let multiCopyEnabled = false;
