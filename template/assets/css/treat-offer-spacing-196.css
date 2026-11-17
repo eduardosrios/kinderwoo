@@ -1,0 +1,5 @@
+@media (min-width: 992px) {
+  body > main > section.treat-offer[data-reference-section="196"] .treat-offer__copy {
+    top: calc(27% - 20px);
+  }
+}
