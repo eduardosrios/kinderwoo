@@ -1,0 +1,12 @@
+@media (min-width: 992px) {
+  html body > main > section.starting-point[data-reference-section="178"] form {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 4px;
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] form :is(input:not([type="radio"]), select, fieldset, label, button) {
+    border-radius: 4px;
+  }
+}
