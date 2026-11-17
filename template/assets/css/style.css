@@ -1300,3 +1300,14 @@ sub, sup {
     object-fit: cover;
   }
 }
+
+/* A solid orange orbit contrasts with the blue classroom decoration. */
+@media (min-width: 992px) {
+  body > main > section.classroom-peek[data-reference-section="130"] .classroom-peek-portraits {
+    border-color: #ff8a3d;
+    border-style: solid;
+  }
+  body > main > section.classroom-peek[data-reference-section="130"]::before {
+    background: #2f61da;
+  }
+}
