@@ -157,7 +157,7 @@ body > main > section[data-reference-section="130b"] blockquote>span {transform:
     right: calc(50% - 13vw);
     height: 26vw;
     background: #2f61da;
-    border-radius: 0 110px 110px 0;
+    border-radius: 0 600px 600px 0;
     content: "";
   }
 }
