@@ -46,9 +46,9 @@
 
   section[data-reference-section="178b"] .consultation-circle::after {
     position: absolute;
-    inset: 10px;
-    border: 10px solid transparent;
-    border-bottom-color: #fff;
+    inset: -24px;
+    border: 12px solid transparent;
+    border-bottom-color: #3c80f3;
     border-radius: inherit;
     pointer-events: none;
     content: "";
