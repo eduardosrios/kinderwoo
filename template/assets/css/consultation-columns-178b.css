@@ -10,6 +10,7 @@
   html body > main > section[data-reference-section="178b"] header p { margin: 0; color: #fff; font-size: clamp(16px, 1.4vw, 25px) !important; }
   html body > main > section[data-reference-section="178b"] form { width: 100%; max-width: none; margin: 0; border: 2px solid #cfcdc7; border-radius: 4px; background: #faf7f1; color: #142350; box-shadow: 0 12px 24px #00000013; }
   section[data-reference-section="178b"] .starting-form__content { border: 10px solid #ffcb3a; border-radius: 4px; }
+  section[data-reference-section="178b"] .starting-form__separator { border: 0; border-top: 1px solid #dedbd6; opacity: 1; }
   section[data-reference-section="178b"] .starting-fields label { display: flex; flex-direction: column; gap: var(--bs-gutter-x); font-size: 18px; font-weight: 800; }
   html body > main > section[data-reference-section="178b"] .starting-fields :is(input, select) { box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 63px; margin: 0; padding: 13px 20px; border: 1px solid #c9c6c3; border-radius: 4px; background: transparent; color: #7f8599; font-size: 17px; font-weight: 400; }
   section[data-reference-section="178b"] fieldset { min-width: 0; padding: 0; border: 0; }
