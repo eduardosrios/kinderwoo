@@ -1,0 +1,29 @@
+@media (min-width: 992px) {
+  body > main > section[data-reference-section="100"] .quiz-promo__experience {
+    isolation: isolate;
+    gap: 8px;
+    padding: 24px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  body > main > section[data-reference-section="100"] .quiz-promo__experience::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #006955;
+    -webkit-mask: url("../images/quiz-experience-badge-18450388.png") center / contain no-repeat;
+    mask: url("../images/quiz-experience-badge-18450388.png") center / contain no-repeat;
+    pointer-events: none;
+    content: "";
+  }
+
+  body > main > section[data-reference-section="100"] .quiz-promo__experience > strong {
+    font: 400 44px/1.1 "DM Sans", sans-serif !important;
+  }
+
+  body > main > section[data-reference-section="100"] .quiz-promo__experience-caption {
+    display: block;
+    line-height: 1.8;
+  }
+}
