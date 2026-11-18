@@ -11,14 +11,17 @@
   #academic-path-176 .academic-tabs {
     display: flex;
     align-items: stretch;
-    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
     padding: 0;
     gap: 0;
   }
 
   #academic-path-176 .academic-tabs button {
     display: flex;
-    flex: 1 1 0;
+    flex: 0 0 auto;
+    width: auto;
     align-items: center;
     justify-content: center;
     min-width: 0;
