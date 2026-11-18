@@ -1,0 +1,23 @@
+@media (min-width: 992px) {
+  html body > main > section[data-reference-section="82"] .session-enrolment__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+    background: transparent;
+  }
+
+  html body > main > section[data-reference-section="82"] .session-enrolment__card > img {
+    flex-shrink: 0;
+    border-radius: 19px;
+  }
+
+  html body > main > section[data-reference-section="82"] .session-enrolment__card > div {
+    position: relative;
+    flex: 1;
+    margin: -72px var(--bs-gutter-x) 0;
+    padding: 64px var(--bs-gutter-x) 48px;
+    border-radius: 19px;
+    background: #fff;
+  }
+}
