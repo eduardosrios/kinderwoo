@@ -1,0 +1,13 @@
+@media (min-width: 992px) {
+  html body > main > section.childhood-manifesto[data-reference-section="76"] header p {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 32px;
+    font-size: clamp(32px, 2.5vw, 44px);
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
