@@ -117,4 +117,23 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
+  #montessori-method-139c .montessori-wave__counter {
+    position: absolute;
+    top: -60px;
+    right: calc(4% - 22px);
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffd43d;
+    color: #000;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  #montessori-method-139c .montessori-wave__cards > .col:is(:nth-child(1), :nth-child(3)) .montessori-wave__counter {
+    right: auto;
+    left: calc(10% - 22px);
+  }
 }
