@@ -51,8 +51,14 @@
     border: 12px solid transparent;
     border-bottom-color: #3c80f3;
     border-radius: inherit;
+    transform: rotate(0deg);
+    transition: transform 500ms ease;
     pointer-events: none;
     content: "";
+  }
+
+  section[data-reference-section="178b"] .consultation-circle:is(:hover, :focus-visible)::after {
+    transform: rotate(-90deg);
   }
 
   section[data-reference-section="178b"] .consultation-circle > span {
