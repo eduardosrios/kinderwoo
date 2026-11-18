@@ -121,7 +121,8 @@ html body > main > section.classroom-peek[data-reference-section="130b"] .classr
     transform: translate(-50%, -50%) rotate(-30deg);
   }
 }
-body > main > section[data-reference-section="130b"] {padding:4vw 7vw 7vw;background:linear-gradient(135deg,#a05aed 0 24%,#fff 24%);color:#000}
+body > main > section[data-reference-section="130b"] {padding:4vw 0 7vw;background:linear-gradient(135deg,#a05aed 0 24%,#fff 24%);color:#000}
+@media(max-width:991.98px){body > main > section[data-reference-section="130b"]{padding-inline:7vw}}
 body > main > section[data-reference-section="130b"] header small {color:#e82c88;font-size:max(16px, 2.5vw)}
 body > main > section[data-reference-section="130b"] h2 {font-size:max(16px, 4.8vw);letter-spacing:0.02em}
 body > main > section[data-reference-section="130b"] header {margin-bottom:8vw}

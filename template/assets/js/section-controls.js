@@ -463,8 +463,10 @@
         control.style.setProperty('font-size', '16px', 'important');
       });
       controls.style.setProperty('position', 'absolute', 'important');
-      controls.style.setProperty('top', `${position[1] - target.clientTop}px`, 'important');
-      controls.style.setProperty('left', `${position[0] - target.clientLeft}px`, 'important');
+      const positioningParent = controls.offsetParent || target;
+      const positioningBounds = positioningParent.getBoundingClientRect();
+      controls.style.setProperty('top', `${position[1] + bounds.top - positioningBounds.top - positioningParent.clientTop}px`, 'important');
+      controls.style.setProperty('left', `${position[0] + bounds.left - positioningBounds.left - positioningParent.clientLeft}px`, 'important');
       controls.style.setProperty('right', 'auto', 'important');
       controls.style.setProperty('bottom', 'auto', 'important');
       controls.style.setProperty('transform', 'none', 'important');
@@ -512,8 +514,10 @@
       position = [Math.max(0, right), target.getBoundingClientRect().height - 114];
     }
     controls.style.setProperty('position', 'absolute', 'important');
-    controls.style.setProperty('top', `${position[1]}px`, 'important');
-    controls.style.setProperty('left', `${position[0]}px`, 'important');
+    const positioningParent = controls.offsetParent || target;
+    const positioningBounds = positioningParent.getBoundingClientRect();
+    controls.style.setProperty('top', `${position[1] + bounds.top - positioningBounds.top - positioningParent.clientTop}px`, 'important');
+    controls.style.setProperty('left', `${position[0] + bounds.left - positioningBounds.left - positioningParent.clientLeft}px`, 'important');
     controls.style.setProperty('right', 'auto', 'important');
     controls.style.setProperty('bottom', 'auto', 'important');
     controls.style.setProperty('transform', 'none', 'important');

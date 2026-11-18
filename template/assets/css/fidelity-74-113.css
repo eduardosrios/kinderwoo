@@ -257,7 +257,8 @@ body > main > section[data-reference-section="99"] article span{color:#10012e;fo
 body > main > section[data-reference-section="99"] article i{color:#48c5e1}
 body > main > section[data-reference-section="99"] article+article i{color:#2cad8c}
 
-body > main > section[data-reference-section="100"].quiz-promo{position:relative;display:grid;max-width:none;margin:5vw 6.5vw;grid-template-columns:1.05fr .95fr;overflow:visible;border-radius:20px;background:#ff8054}
+body > main > section[data-reference-section="100"].quiz-promo{position:relative;display:grid;max-width:none;margin:5vw 0;grid-template-columns:1.05fr .95fr;overflow:visible;border-radius:20px;background:#ff8054}
+@media(max-width:991.98px){body > main > section[data-reference-section="100"].quiz-promo{margin-inline:6.5vw}}
 body > main > section[data-reference-section="100"]>.quiz-promo__clock{position:absolute;z-index:1;left:52.7%;bottom:-27px;display:grid;width:92px;height:92px;place-items:center;transform:translateX(-50%);border:14px solid #fff;border-radius:50%;background:#7438d8;color:#fff;font-size:32px;box-shadow:0 5px 12px rgba(0,0,0,.12)}
 body > main > section[data-reference-section="100"]>div:not(.reference-controls){background:#ff8054;border-radius:20px 0 0 20px}
 body > main > section[data-reference-section="100"]>div>img{height:32vw;border-radius:20px 0 0 20px}
@@ -284,7 +285,8 @@ body > main > section[data-reference-section="102"] .playful-programs__grid p{mi
 body > main > section[data-reference-section="102"] .playful-programs__grid article>a{margin-top:18px;color:#191529;font:900 max(16px, clamp(.8rem,1.1vw,1rem))/var(--text-leading) "DM Sans", sans-serif}
 body > main > section[data-reference-section="102"] .playful-programs__cta{background:#f33e86;font:800 1rem/var(--text-leading) "DM Sans", sans-serif}
 
-body > main > section[data-reference-section="104"].teacher-showcase{padding:6vw 7.8vw 5.5vw;background:#fff7ec;color:#191529}
+body > main > section[data-reference-section="104"].teacher-showcase{padding:6vw 0 5.5vw;background:#fff7ec;color:#191529}
+@media(max-width:991.98px){body > main > section[data-reference-section="104"].teacher-showcase{padding-inline:7.8vw}}
 body > main > section[data-reference-section="104"] header p{color:#ef4385;font:italic 700 1.2rem/var(--text-leading) "DM Sans", sans-serif}
 body > main > section[data-reference-section="104"] header p i{color:#a77b45}
 body > main > section[data-reference-section="104"] h2{font:900 clamp(2rem,4vw,4rem)/var(--text-leading) "DM Sans", sans-serif;letter-spacing:0.02em}
@@ -316,7 +318,8 @@ body > main > section[data-reference-section="106"] time b{font-family:"DM Sans"
 body > main > section[data-reference-section="106"] h3{font:900 clamp(1rem,1.65vw,1.5rem)/var(--text-leading) "DM Sans", sans-serif}
 body > main > section[data-reference-section="106"] section p{color:#55505a;font:400 max(16px, clamp(.75rem,1.05vw,1rem))/var(--text-leading) "DM Sans", sans-serif}
 
-body > main > section[data-reference-section="107"].enrol-cta{display:grid;max-width:none;margin:0;padding:6vw 6vw 7vw;grid-template-columns:.8fr 1.6fr .8fr;gap:3vw;border-color:#ef83a8;background:#fff7ec;color:#191529}
+body > main > section[data-reference-section="107"].enrol-cta{display:grid;max-width:none;margin:0;padding:6vw 0 7vw;grid-template-columns:.8fr 1.6fr .8fr;gap:3vw;border-color:#ef83a8;background:#fff7ec;color:#191529}
+@media(max-width:991.98px){body > main > section[data-reference-section="107"].enrol-cta{padding-inline:6vw}}
 body > main > section[data-reference-section="107"] .enrol-cta__photos{gap:0;justify-items:start}
 body > main > section[data-reference-section="107"] .enrol-cta__photos img{width:14vw;height:13vw;border-color:#ef4385;transform:rotate(-12deg)}
 body > main > section[data-reference-section="107"] .enrol-cta__photos img+img{margin:-5px 0 0 5vw;border-color:#f6ca53;transform:rotate(12deg)}
