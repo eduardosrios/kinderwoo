@@ -12,7 +12,7 @@
   }
 
   html body > main > section[data-reference-section="58"] .party-carousel__viewport {
-    --party-photo-size: min(340px, 23.5vw);
+    --party-photo-size: min(320px, 22.1vw);
     position: relative;
     height: calc(var(--party-photo-size) + 160px);
     overflow: hidden;

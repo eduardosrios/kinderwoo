@@ -25,7 +25,7 @@
   }
 
   function transformAt(position) {
-    const size = Math.min(340, viewport.clientWidth * .235);
+    const size = Math.min(320, viewport.clientWidth * .221);
     const gutter = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
     return "translate(" + (position * (size + gutter) - size / 2) + "px, " +
       (14 + 34 * position * position) + "px)";
