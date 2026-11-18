@@ -69,6 +69,7 @@
   :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__cards > .col:nth-child(even) .montessori-wave__card { background: #e5e8f3; }
   #montessori-method-139c .montessori-wave__card {
     width: min(100%, var(--wave-diameter));
+    background: #e5e8f3;
     font-size: 18px;
   }
   #montessori-method-139c .montessori-wave__cards > .col:nth-child(1) .montessori-wave__item {
