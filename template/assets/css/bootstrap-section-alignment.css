@@ -1,5 +1,15 @@
 /* Section surfaces leave Bootstrap's container and grid dimensions intact. */
 @media (min-width: 992px) {
+  /* Align the leftmost orbit photo with its column's inner edge. The photo
+     radius is 46px; its center sits 24 degrees from the orbit's left edge. */
+  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"]) .classroom-peek-portraits {
+    margin-left: calc(46px - 14.8vw + (16.6vw - 2px) * 0.91354546);
+    margin-right: 0;
+  }
+  /* Section 130b already moves its two left photos 5px inward. */
+  html body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-portraits {
+    margin-left: calc(46px - 14.8vw + (16.6vw - 7px) * 0.91354546);
+  }
   body > main > section.enrollment-callout[data-reference-section="210"] .enrollment-callout__box {
     max-width: none;
     width: 100%;
