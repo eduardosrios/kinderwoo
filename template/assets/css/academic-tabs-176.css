@@ -1,4 +1,9 @@
 @media (min-width: 992px) {
+  #academic-path-176 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   #academic-path-176 .academic-programs {
     width: 100%;
   }
@@ -19,8 +24,8 @@
     min-width: 0;
     min-height: 96px;
     margin: 0;
-    padding: 20px 24px;
-    gap: 16px;
+    padding: 24px;
+    gap: 24px;
     border-radius: 4px;
     text-align: left;
   }
