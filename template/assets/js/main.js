@@ -47,7 +47,6 @@
     });
   }
 
-  const header = document.querySelector(".site-header");
   const submenuItems = document.querySelectorAll(".primary-nav__item.has-submenu");
   const closeSubmenus = function () {
     submenuItems.forEach(function (item) {
@@ -69,16 +68,6 @@
     nav.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeSubmenus();
     });
-  }
-
-  if (header) {
-    let previousScrollY = window.scrollY;
-    window.addEventListener("scroll", function () {
-      const currentScrollY = window.scrollY;
-      const scrollingUp = currentScrollY < previousScrollY;
-      header.classList.toggle("is-sticky-visible", currentScrollY > 140 && scrollingUp);
-      previousScrollY = currentScrollY;
-    }, { passive: true });
   }
 
   document.querySelectorAll("select").forEach(function (select) {
