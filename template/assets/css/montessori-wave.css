@@ -93,11 +93,12 @@
   }
   #montessori-method-139c .montessori-wave__cards > .col:nth-child(5) .montessori-wave__item {
     padding-top: 145px;
-    --wave-diameter: 220px;
+    --wave-diameter: 240px;
   }
   #montessori-method-139c .montessori-wave__cards > .col:nth-child(5) .montessori-wave__card {
     flex-direction: column;
     gap: 12px;
+    padding: 32px !important;
     isolation: isolate;
     border-radius: 0;
     background: transparent;
