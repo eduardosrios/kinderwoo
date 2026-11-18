@@ -1,0 +1,90 @@
+@media (min-width: 992px) {
+  #program-overview-89c {
+    padding: 8.8vw 5vw 3.5vw;
+    background: #fbf8ff;
+    color: #222734;
+  }
+
+  #program-overview-89c .column-content > p {
+    margin-bottom: 28px;
+    color: #ee555c;
+    font-size: 1.65rem;
+    font-weight: 900;
+    text-decoration-color: #f6d370;
+  }
+
+  #program-overview-89c h2 {
+    font-size: clamp(2.4rem, 4.5vw, 4.4rem);
+    font-weight: 800;
+  }
+
+  #program-overview-89c h2 em { color: #e94e55; }
+
+  #program-overview-89c .column-content > span {
+    max-width: 1000px;
+    margin: 25px auto 35px;
+    color: #807878;
+    font-size: 1.4rem;
+    font-weight: 400;
+  }
+
+  #program-overview-89c nav { gap: 24px; }
+
+  #program-overview-89c .program-overview__toddler { --program-color: #e94e55; }
+  #program-overview-89c .program-overview__junior { --program-color: #3c80f3; }
+  #program-overview-89c .program-overview__senior { --program-color: #34a65c; }
+
+  #program-overview-89c nav a {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 210px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 210px;
+    min-width: 0;
+    height: 210px;
+    gap: 12px;
+    padding: 24px;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: none;
+    background: var(--program-color);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.8;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  #program-overview-89c nav a::after {
+    position: absolute;
+    inset: -24px;
+    border: 12px solid transparent;
+    border-bottom-color: var(--program-color);
+    border-radius: inherit;
+    transform: rotate(0deg);
+    transition: transform 500ms ease;
+    pointer-events: none;
+    content: "";
+  }
+
+  #program-overview-89c nav a:is(:hover, :focus-visible)::after {
+    transform: rotate(-90deg);
+  }
+
+  #program-overview-89c nav a > i {
+    order: -1;
+    display: grid;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--program-color);
+    font-size: 20px;
+  }
+}
