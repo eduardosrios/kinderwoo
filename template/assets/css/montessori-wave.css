@@ -95,6 +95,23 @@
     padding-top: 145px;
     --wave-diameter: 220px;
   }
+  #montessori-method-139c .montessori-wave__cards > .col:nth-child(5) .montessori-wave__card {
+    flex-direction: column;
+    gap: 12px;
+    background: #ffd43d;
+  }
+  #montessori-method-139c .montessori-wave__icon {
+    display: grid;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #306fa8;
+    font-size: 26px;
+    line-height: 1;
+  }
   #montessori-method-139c .montessori-wave__title {
     position: absolute;
     inset: 0;
