@@ -1,27 +1,7 @@
 @media (min-width: 992px) {
   html body > main > section.social-footer[data-reference-section="212"] nav.social-footer__social > a[aria-label] {
-    /* Override the legacy brand backgrounds; retain their colors on the icons. */
+    /* Keep white circles with the same blue across all social icons. */
     background: #fff !important;
-    color: var(--social-icon-color, #405f9e);
-  }
-
-  section.social-footer[data-reference-section="212"] .social-footer__social > a[aria-label="Instagram"] {
-    --social-icon-color: #2b3336;
-  }
-
-  section.social-footer[data-reference-section="212"] .social-footer__social > a[aria-label="Pinterest"] {
-    --social-icon-color: #d41c28;
-  }
-
-  section.social-footer[data-reference-section="212"] .social-footer__social > a[aria-label="YouTube"] {
-    --social-icon-color: #d10016;
-  }
-
-  section.social-footer[data-reference-section="212"] .social-footer__social > a[aria-label="Spotify"] {
-    --social-icon-color: #00dc62;
-  }
-
-  section.social-footer[data-reference-section="212"] .social-footer__social > a[aria-label="LinkedIn"] {
-    --social-icon-color: #1685af;
+    color: #405f9e;
   }
 }
