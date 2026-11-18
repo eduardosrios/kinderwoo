@@ -8,13 +8,47 @@
     max-width: none;
   }
 
-  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories > .bootstrap-column:first-child article {
-    background: #306FA8;
-    color: #fff;
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories article {
+    background: var(--story-background, #e9f5ff);
+    color: var(--story-color, #306fa8);
+    transition: background-color 450ms ease, color 450ms ease;
   }
 
-  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories > .bootstrap-column:first-child article :is(h2, a) {
-    color: #fff;
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories > .bootstrap-column:first-child {
+    --story-background: #306fa8;
+    --story-color: #fff;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories:has(> .bootstrap-column:nth-child(2) article:is(:hover, :focus-within)) > .bootstrap-column:first-child {
+    --story-background: #e9f5ff;
+    --story-color: #306fa8;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories > .bootstrap-column:nth-child(2):has(article:is(:hover, :focus-within)) {
+    --story-background: #306fa8;
+    --story-color: #fff;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories article :is(h2, a) {
+    color: inherit;
+    transition: none;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories a.stretched-link {
+    position: static;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories a.stretched-link::after {
+    z-index: 2;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories article:has(a:focus-visible) {
+    outline: 3px solid #306fa8;
+    outline-offset: 6px;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__icons {
+    pointer-events: none;
   }
 
   html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-band {
