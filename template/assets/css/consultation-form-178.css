@@ -1,4 +1,13 @@
 @media (min-width: 992px) {
+  html body > main > section.starting-point[data-reference-section="178"] .starting-options input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+  }
+
   html body > main > section.starting-point[data-reference-section="178"] form {
     width: 100%;
     max-width: none;
