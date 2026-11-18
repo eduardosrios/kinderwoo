@@ -25,18 +25,18 @@ body > main > section.classroom-peek[data-reference-section="130b"] .classroom-p
     transform: translate(-50%, -50%);
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(1) {
-    top: -5px;
+    top: -9px;
     left: 50%;
     border-color: #f36ac3;
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(2) {
-    top: calc(34.549150% - 1.545085px);
-    left: calc(97.552826% + 4.755283px);
+    top: calc(34.549150% - 2.781153px);
+    left: calc(97.552826% + 8.559509px);
     border-color: #3db995;
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(3) {
-    top: calc(90.450850% + 4.045085px);
-    left: calc(79.389263% + 2.938926px);
+    top: calc(90.450850% + 7.281153px);
+    left: calc(79.389263% + 5.290067px);
     border-color: #703edb;
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(4) {
