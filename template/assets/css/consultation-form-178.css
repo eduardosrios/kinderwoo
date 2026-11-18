@@ -9,4 +9,46 @@
   html body > main > section.starting-point[data-reference-section="178"] form :is(input:not([type="radio"]), select, fieldset, label, button) {
     border-radius: 4px;
   }
+
+  html body > main > section.starting-point[data-reference-section="178"] .starting-fields label {
+    gap: var(--bs-gutter-x);
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] .starting-options {
+    position: relative;
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] .starting-options::before {
+    position: absolute;
+    top: var(--bs-gutter-y);
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    border-left: 1px solid #cfcdc7;
+    transform: translateX(-50%);
+    content: "";
+    pointer-events: none;
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] .starting-options fieldset {
+    display: block;
+    min-width: 0;
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] .starting-options > :first-child fieldset {
+    padding-right: calc(var(--bs-gutter-x) / 2);
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] .starting-options > :last-child fieldset {
+    padding-left: calc(var(--bs-gutter-x) / 2);
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] .starting-options legend {
+    margin-bottom: var(--bs-gutter-x);
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] form > button {
+    width: 100%;
+    margin-top: 24px;
+  }
 }
