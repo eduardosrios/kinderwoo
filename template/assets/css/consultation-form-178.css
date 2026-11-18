@@ -19,6 +19,11 @@
     border-radius: 4px;
   }
 
+  html body > main > section.starting-point[data-reference-section="178"] .starting-form__content {
+    border: 12px solid #ffcb3a;
+    border-radius: 4px;
+  }
+
   html body > main > section.starting-point[data-reference-section="178"] .starting-fields label {
     gap: var(--bs-gutter-x);
   }
@@ -44,8 +49,23 @@
     margin-bottom: var(--bs-gutter-x);
   }
 
-  html body > main > section.starting-point[data-reference-section="178"] form > button {
+  html body > main > section.starting-point[data-reference-section="178"] .starting-form__content > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
     width: 100%;
-    margin-top: 48px;
+    margin: 48px 0 0;
+    padding: 22px 15px;
+    border: 1px solid #4879ff;
+    background: #0642e9;
+    color: #fff;
+    font-size: clamp(20px, 2.2vw, 34px) !important;
+    font-weight: 800;
+    box-shadow: 0 10px 15px #00000010;
+  }
+
+  html body > main > section.starting-point[data-reference-section="178"] .starting-form__content > button i {
+    font-size: 32px !important;
   }
 }
