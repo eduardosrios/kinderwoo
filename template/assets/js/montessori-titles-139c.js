@@ -16,7 +16,8 @@
     textMetrics.font = `${textStyle.fontWeight} ${textStyle.fontSize} ${textStyle.fontFamily}`;
     const metrics = textMetrics.measureText(text.textContent.toUpperCase());
     const center = card.getBoundingClientRect().width / 2;
-    const radius = center + gap + metrics.actualBoundingBoxDescent;
+    const radiusOffset = parseFloat(getComputedStyle(card).getPropertyValue('--title-radius-offset')) || 0;
+    const radius = center + gap + metrics.actualBoundingBoxDescent + radiusOffset;
     const middle = svg.dataset.titleSide === 'left' ? 237.5 : 302.5;
     const point = degrees => {
       const angle = degrees * Math.PI / 180;

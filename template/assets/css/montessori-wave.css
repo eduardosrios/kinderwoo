@@ -96,6 +96,7 @@
     --wave-diameter: 230px;
   }
   #montessori-method-139c .montessori-wave__cards > .col:nth-child(5) .montessori-wave__card {
+    --title-radius-offset: -6px;
     flex-direction: column;
     gap: 12px;
     padding: 32px !important;
