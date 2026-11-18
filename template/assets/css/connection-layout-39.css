@@ -51,6 +51,35 @@
     pointer-events: none;
   }
 
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__icons > i {
+    translate: 0 0;
+    transition: translate 450ms cubic-bezier(.22, .61, .36, 1);
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__icons > i:nth-child(1) {
+    --circle-hover-x: 14px;
+    --circle-hover-y: 18px;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__icons > i:nth-child(2) {
+    --circle-hover-x: 0px;
+    --circle-hover-y: 24px;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__icons > i:nth-child(3) {
+    --circle-hover-x: 18px;
+    --circle-hover-y: -12px;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__icons > i:nth-child(4) {
+    --circle-hover-x: -16px;
+    --circle-hover-y: 18px;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories article:hover .learning-connections__icons > i {
+    translate: var(--circle-hover-x) var(--circle-hover-y);
+  }
+
   html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-band {
     position: relative;
     margin-inline: 0;
