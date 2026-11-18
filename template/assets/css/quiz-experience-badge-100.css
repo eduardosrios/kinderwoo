@@ -16,8 +16,14 @@
     background: #006955;
     -webkit-mask: url("../images/quiz-experience-badge-18450388.png") center / contain no-repeat;
     mask: url("../images/quiz-experience-badge-18450388.png") center / contain no-repeat;
+    rotate: 0deg;
+    transition: rotate 500ms ease;
     pointer-events: none;
     content: "";
+  }
+
+  body > main > section[data-reference-section="100"] .quiz-promo__frame:is(:hover, :focus-visible) .quiz-promo__experience::before {
+    rotate: 18deg;
   }
 
   body > main > section[data-reference-section="100"] .quiz-promo__experience > strong {
