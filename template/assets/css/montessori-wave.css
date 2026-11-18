@@ -112,7 +112,7 @@
     background: #ffd43d;
     -webkit-mask: url("../images/montessori-community-badge-18562523.png") center / contain no-repeat;
     mask: url("../images/montessori-community-badge-18562523.png") center / contain no-repeat;
-    transform: rotate(12deg);
+    transform: rotate(9deg);
     content: "";
   }
   #montessori-method-139c .montessori-wave__icon {
