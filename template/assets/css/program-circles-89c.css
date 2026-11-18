@@ -57,6 +57,16 @@
     line-height: 1.8;
     text-align: center;
     text-decoration: none;
+    transform: translateX(0);
+    transition: transform 500ms ease;
+  }
+
+  #program-overview-89c nav a:has(~ a:is(:hover, :focus-visible)) {
+    transform: translateX(-24px);
+  }
+
+  #program-overview-89c nav a:is(:hover, :focus-visible) ~ a {
+    transform: translateX(24px);
   }
 
   #program-overview-89c nav a::after {
