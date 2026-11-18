@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const cards = Array.from(document.querySelectorAll('[data-reference-section="114b"] article'));
+  const cards = Array.from(document.querySelectorAll(':is([data-reference-section="114b"], [data-reference-section="114c"]) article'));
   if (!cards.length) return;
 
   function positionIcons() {
