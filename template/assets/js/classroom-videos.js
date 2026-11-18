@@ -1,8 +1,9 @@
 (() => {
   'use strict';
 
-  const trigger = document.querySelector('[data-reference-section="130"] .classroom-peek-play');
-  if (!trigger) return;
+  const triggers = [...document.querySelectorAll('.classroom-peek .classroom-peek-play')];
+  if (!triggers.length) return;
+  let trigger = triggers[0];
 
   const videos = ['uz2z3o06-9Q', '5nLr4aEAeDM', 'QH4IkDM9jGU'];
   let gallery;
@@ -49,13 +50,16 @@
     });
   };
 
-  trigger.setAttribute('aria-haspopup', 'dialog');
-  trigger.setAttribute('aria-controls', 'classroom-video-gallery');
-  trigger.setAttribute('aria-label', 'Open classroom video gallery');
-  trigger.addEventListener('click', () => {
+  triggers.forEach(button => {
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-controls', 'classroom-video-gallery');
+  button.setAttribute('aria-label', 'Open classroom video gallery');
+  button.addEventListener('click', () => {
+    trigger = button;
     if (!gallery) createGallery();
     if (gallery.open) return;
     selectVideo(0);
     gallery.showModal();
+  });
   });
 })();

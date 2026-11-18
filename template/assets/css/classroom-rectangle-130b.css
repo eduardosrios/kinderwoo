@@ -1,0 +1,163 @@
+@media (min-width: 992px) {
+@media (min-width: 992px) {
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-portraits {
+    border-color: #ff8a3d;
+    border-style: solid;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"]::before {
+    background: #2f61da;
+  }
+}
+@media (min-width: 992px) {
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit {
+    position: absolute;
+    /* Align this positioning box with the centerline of the 4px orbit. */
+    inset: -2px;
+    border-radius: 50%;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img {
+    position: absolute;
+    width: 92px;
+    height: 92px;
+    border: 12px solid;
+    border-radius: 50%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(1) {
+    top: 0;
+    left: 50%;
+    border-color: #f36ac3;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(2) {
+    top: 34.549150%;
+    left: 97.552826%;
+    border-color: #3db995;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(3) {
+    top: 90.450850%;
+    left: 79.389263%;
+    border-color: #703edb;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(4) {
+    top: 90.450850%;
+    left: 20.610737%;
+    border-color: #ffd05c;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(5) {
+    top: 34.549150%;
+    left: 2.447174%;
+    border-color: #ff7855;
+  }
+}
+@media (min-width: 992px) {
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-copy {
+    max-width: 580px;
+    padding-left: 24px;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-copy h3 {
+    margin: 0 0 24px;
+    color: #306fa8;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-copy p {
+    margin: 0 0 32px;
+    color: #5b626a;
+    font-size: 20px;
+    line-height: 1.8;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-actions .button-primary {
+    min-width: 0;
+    min-height: 56px;
+    padding: 12px 28px;
+    border: 0;
+    background: #306fa8;
+    color: #fff;
+    font-size: 16px;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-play {
+    display: inline-flex;
+    flex: 0 0 56px;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-left: 24px;
+    padding: 0;
+    border: 2px solid #306fa8;
+    border-radius: 50%;
+    background: #fff;
+    color: #306fa8;
+    font-size: 18px;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-play:hover {
+    background: #e9f5ff;
+  }
+body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-actions > :focus-visible {
+    outline: 3px solid #ff8a3d;
+    outline-offset: 4px;
+  }
+}
+@media (min-width: 992px) {
+html body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-portraits {
+    width: 29.6vw;
+    height: 29.6vw;
+    border-color: transparent;
+  }
+html body > main > section.classroom-peek[data-reference-section="130b"] .main-portrait {
+    top: 50%;
+    left: 50%;
+    width: 23.2vw;
+    height: 23.2vw;
+    transform: translate(-50%, -50%);
+  }
+html body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit {
+    inset: calc(-1.8vw - 2px);
+    transform: rotate(30deg);
+  }
+html body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img {
+    transform: translate(-50%, -50%) rotate(-30deg);
+  }
+}
+body > main > section[data-reference-section="130b"] {padding:4vw 7vw 7vw;background:linear-gradient(135deg,#a05aed 0 24%,#fff 24%);color:#000}
+body > main > section[data-reference-section="130b"] header small {color:#e82c88;font-size:max(16px, 2.5vw)}
+body > main > section[data-reference-section="130b"] h2 {font-size:max(16px, 4.8vw);letter-spacing:0.02em}
+body > main > section[data-reference-section="130b"] header {margin-bottom:8vw}
+body > main > section[data-reference-section="130b"] .classroom-peek-portraits {width:37vw;height:37vw;border-color:#777}
+body > main > section[data-reference-section="130b"] .main-portrait {width:27vw;height:27vw;top:5vw;left:5vw}
+body > main > section[data-reference-section="130b"] .classroom-peek-portraits > img:is(:nth-child(5):not(:where(.section-column, .bootstrap-column) > :where(.column-content) > *), :where(.section-column, .bootstrap-column):nth-child(5) > :where(.column-content) > *) {bottom:-2vw;left:4vw}
+body > main > section[data-reference-section="130b"] blockquote {color:#6b6b68}
+body > main > section[data-reference-section="130b"] blockquote>p {font-size:max(16px, 2.6vw);line-height:var(--text-leading);letter-spacing:0.02em}
+body > main > section[data-reference-section="130b"] cite {color:#000;font-size:max(16px, 1.55vw)}
+body > main > section[data-reference-section="130b"] cite small {color:#666;font-size:max(16px, 1.2vw)}
+body > main > section[data-reference-section="130b"] blockquote span {color:#f01428}
+body > main > section[data-reference-section="130b"] .is-muted {color:#ccc}
+body > main > section[data-reference-section="130b"] nav>i {background:#dec1f8}
+body > main > section[data-reference-section="130b"] nav button {background:#ee83e5}
+body > main > section[data-reference-section="130b"] {background:#fff}
+body > main > section[data-reference-section="130b"]:before {position:absolute;inset:0;background:#a05aed;clip-path:polygon(0 5%,38% 57%,6% 100%,0 100%);content:""}
+body > main > section[data-reference-section="130b"] .classroom-peek-main {position:relative;z-index:1}
+@media(min-width:761px) {
+body > main > section[data-reference-section="130b"] blockquote {align-self:start;margin-top:6vw}
+body > main > section[data-reference-section="130b"] nav {margin-top:-6.5vw}
+}
+@media(min-width:761px) {
+body > main > section[data-reference-section="130b"] blockquote>span {transform:translateY(-1.5vw)}
+}
+  html body > main > section.classroom-peek[data-reference-section="130b"]::before {
+    content: none;
+  }
+  html body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-portraits::before {
+    position: absolute;
+    z-index: -1;
+    top: calc(50% - 13vw);
+    left: calc(50% - 50vw);
+    right: calc(50% - 13vw);
+    height: 26vw;
+    background: #2f61da;
+    border-radius: 0 110px 110px 0;
+    content: "";
+  }
+}

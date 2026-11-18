@@ -263,6 +263,7 @@
   sourceMap['139b'] = { ...sourceMap['139'] };
   sourceMap['89b'] = { ...sourceMap['89'] };
   sourceMap['155b'] = { ...sourceMap['155'] };
+  sourceMap['130b'] = { ...sourceMap['130'] };
   sourceMap['87b'] = { ...sourceMap['87'] };
 
   const localRoot = 'http://localhost/templates/childcare/';
