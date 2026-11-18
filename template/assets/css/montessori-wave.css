@@ -98,7 +98,18 @@
   #montessori-method-139c .montessori-wave__cards > .col:nth-child(5) .montessori-wave__card {
     flex-direction: column;
     gap: 12px;
+    isolation: isolate;
+    border-radius: 0;
+    background: transparent;
+  }
+  #montessori-method-139c .montessori-wave__cards > .col:nth-child(5) .montessori-wave__card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
     background: #ffd43d;
+    -webkit-mask: url("../images/montessori-community-badge-18562523.png") center / contain no-repeat;
+    mask: url("../images/montessori-community-badge-18562523.png") center / contain no-repeat;
+    content: "";
   }
   #montessori-method-139c .montessori-wave__icon {
     display: grid;
