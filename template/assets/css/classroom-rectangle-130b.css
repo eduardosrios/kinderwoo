@@ -25,28 +25,28 @@ body > main > section.classroom-peek[data-reference-section="130b"] .classroom-p
     transform: translate(-50%, -50%);
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(1) {
-    top: 0;
+    top: -5px;
     left: 50%;
     border-color: #f36ac3;
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(2) {
-    top: 34.549150%;
-    left: 97.552826%;
+    top: calc(34.549150% - 1.545085px);
+    left: calc(97.552826% + 4.755283px);
     border-color: #3db995;
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(3) {
-    top: 90.450850%;
-    left: 79.389263%;
+    top: calc(90.450850% + 4.045085px);
+    left: calc(79.389263% + 2.938926px);
     border-color: #703edb;
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(4) {
-    top: 90.450850%;
-    left: 20.610737%;
+    top: calc(90.450850% - 4.045085px);
+    left: calc(20.610737% + 2.938926px);
     border-color: #ffd05c;
   }
 body > main > section.classroom-peek[data-reference-section="130b"] .classroom-peek-orbit > img:nth-child(5) {
-    top: 34.549150%;
-    left: 2.447174%;
+    top: calc(34.549150% + 1.545085px);
+    left: calc(2.447174% + 4.755283px);
     border-color: #ff7855;
   }
 }
