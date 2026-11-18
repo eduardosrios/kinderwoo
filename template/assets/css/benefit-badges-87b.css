@@ -159,13 +159,9 @@ body > main > section[data-reference-section="87b"].safe-space { padding: 65px 2
   body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(2) .safe-space__photo-pair::after {
     top: -22px;
     border-top-color: #00715a;
-    transform: rotate(135deg);
   }
   body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(3) .safe-space__photo-pair::after {
-    top: -22px;
-    left: -30px;
     border-top-color: #8cddd2;
-    transform: rotate(-45deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
