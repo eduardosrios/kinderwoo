@@ -260,6 +260,13 @@
     hasOriginal: true
   };
 
+  sourceMap['114b'] = {
+    c: '../industrial/referencias/references-used/body-content/section 114/cutted-section/cutted-42.jpg',
+    o: '../industrial/referencias/references-used/body-content/section 114/cutted-section/cutted-42.jpg',
+    hasOriginal: false,
+    omitOriginal: true
+  };
+
   sourceMap['139b'] = { ...sourceMap['139'] };
   sourceMap['139c'] = { ...sourceMap['139'] };
   sourceMap['89b'] = { ...sourceMap['89'] };
@@ -349,7 +356,8 @@
     const originalLink = makeLink('O', toLocalUrl(paths.o), 'reference-control--original', originalDescription);
     originalLink.title = originalDescription;
     originalLink.dataset.originalAvailable = String(paths.hasOriginal);
-    controls.append(cropLink, originalLink);
+    controls.append(cropLink);
+    if (!paths.omitOriginal) controls.append(originalLink);
     const numberButton = makeButton(number, 'reference-control--number', `Copy section code ${number}`);
     const multiButton = makeButton('C+', 'reference-control--multi', 'Toggle multi-copy for section codes');
     multiButton.setAttribute('aria-pressed', 'false');

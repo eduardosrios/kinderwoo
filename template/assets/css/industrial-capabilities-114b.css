@@ -1,0 +1,151 @@
+@media (min-width: 992px) {
+  html body > main > section[data-reference-section="114b"] {
+    --capability-unit: calc(960px / 1470);
+    position: relative;
+    padding: 0;
+    background: #fff;
+    color: #151515;
+  }
+
+  html body > main > section[data-reference-section="114b"] .section-content-114b {
+    display: block;
+    position: relative;
+    padding: calc(93 * var(--capability-unit)) 0 48px;
+  }
+
+  html body > main > section[data-reference-section="114b"] h2 {
+    position: relative;
+    top: calc(-6 * var(--capability-unit));
+    margin: 0 0 calc(71 * var(--capability-unit));
+    color: inherit;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  html body > main > section[data-reference-section="114b"] article {
+    --capability-shift: -24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: calc(447 * var(--capability-unit));
+    padding: 24px 12px;
+    border-right: 1px solid #d9d9d9;
+    text-align: center;
+  }
+
+  html body > main > section[data-reference-section="114b"] .layout-column:last-child article {
+    border-right: 0;
+  }
+
+  html body > main > section[data-reference-section="114b"] article > div {
+    display: contents;
+  }
+
+  html body > main > section[data-reference-section="114b"] h3 {
+    order: 0;
+    margin: 0;
+    color: inherit;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  html body > main > section[data-reference-section="114b"] p {
+    order: 1;
+    margin: 16px 0;
+    color: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.8;
+  }
+
+  html body > main > section[data-reference-section="114b"] article > img {
+    order: 2;
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(220 * var(--capability-unit));
+    margin-top: auto;
+    object-fit: cover;
+    border-bottom: 10px solid #eeee00;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  html body > main > section[data-reference-section="114b"] .layout-column:nth-child(even) article {
+    --capability-shift: 24px;
+  }
+
+  html body > main > section[data-reference-section="114b"] .layout-column:nth-child(even) article > img {
+    order: 0;
+    margin: 0 0 24px;
+    border-top: 10px solid #eeee00;
+    border-bottom: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  html body > main > section[data-reference-section="114b"] .layout-column:nth-child(even) h3 {
+    order: 1;
+  }
+
+  html body > main > section[data-reference-section="114b"] .layout-column:nth-child(even) p {
+    order: 2;
+  }
+
+  html body > main > section[data-reference-section="114b"] .body-section-114__grid:has(article:is(:hover, :focus-within)) article:not(:hover, :focus-within) > img {
+    border-color: transparent;
+  }
+
+  html body > main > section[data-reference-section="114b"] article > a {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    color: inherit;
+  }
+
+  html body > main > section[data-reference-section="114b"] article > a:focus-visible {
+    outline: 2px solid #151515;
+    outline-offset: -2px;
+  }
+
+  html body > main > section[data-reference-section="114b"] .body-section-114b__hover-icon {
+    position: absolute;
+    top: var(--capability-icon-y, 50%);
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    background: #fff url("../images/industrial-114b-service-metal-stock-icon.webp") center / 48px 48px no-repeat;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.7);
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+
+  html body > main > section[data-reference-section="114b"] article :is(img, h3, p) {
+    transition: transform 300ms ease;
+  }
+
+  html body > main > section[data-reference-section="114b"] article:has(> a:is(:hover, :focus-visible)) :is(h3, p) {
+    transform: translateY(var(--capability-shift));
+  }
+
+  html body > main > section[data-reference-section="114b"] article:has(> a:is(:hover, :focus-visible)) > img {
+    transform: translateY(calc(-1 * var(--capability-shift)));
+  }
+
+  html body > main > section[data-reference-section="114b"] article > a:is(:hover, :focus-visible) .body-section-114b__hover-icon {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (min-width: 1200px) {
+  html body > main > section[data-reference-section="114b"] { --capability-unit: calc(1140px / 1470); }
+}
+
+@media (min-width: 1400px) {
+  html body > main > section[data-reference-section="114b"] { --capability-unit: calc(1320px / 1470); }
+}
