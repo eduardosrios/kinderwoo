@@ -97,7 +97,7 @@
     --wave-diameter: 230px;
   }
   #montessori-method-139c .montessori-wave__cards > .col:nth-child(5) .montessori-wave__card {
-    --title-radius-offset: -6px;
+    --title-radius-offset: -10px;
     flex-direction: column;
     gap: 12px;
     padding: 32px !important;
@@ -112,6 +112,7 @@
     background: #ffd43d;
     -webkit-mask: url("../images/montessori-community-badge-18562523.png") center / contain no-repeat;
     mask: url("../images/montessori-community-badge-18562523.png") center / contain no-repeat;
+    transform: rotate(12deg);
     content: "";
   }
   #montessori-method-139c .montessori-wave__icon {
