@@ -36,10 +36,10 @@
   }
   :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__line path {
     fill: none;
-    stroke: #d6d8dc;
-    stroke-width: 4;
+    stroke: #FFD43D;
+    stroke-width: 3;
     stroke-dasharray: 10 10;
-    stroke-linecap: round;
+    stroke-linecap: square;
     vector-effect: non-scaling-stroke;
   }
   :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__item {
