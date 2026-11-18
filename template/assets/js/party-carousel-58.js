@@ -11,10 +11,11 @@
     return Number(a.dataset.partyPosition) - Number(b.dataset.partyPosition);
   }).map(function (photo) {
     const img = photo.querySelector("img");
-    return { src: img.getAttribute("src"), alt: img.alt };
+    return { src: img.getAttribute("src"), alt: img.alt, angle: Math.random() * 70 - 35 };
   });
   const status = gallery.querySelector('[role="status"]');
   let center = 2;
+  let rotation = 0;
   let moving = false;
   let pending = 0;
   const items = [];
@@ -32,6 +33,7 @@
 
   function updateItem(item) {
     item.node.style.transform = transformAt(item.position);
+    item.mask.style.transform = "rotate(" + item.angle + "deg)";
     item.node.dataset.partyPosition = item.position;
     item.node.setAttribute("aria-hidden", Math.abs(item.position) > 1 ? "true" : "false");
   }
@@ -39,13 +41,16 @@
   function addItem(position) {
     const photo = sourceAt(center + position);
     const node = document.createElement("figure");
+    const mask = document.createElement("div");
     const img = document.createElement("img");
     node.className = "party-carousel__photo";
+    mask.className = "party-carousel__mask";
     img.src = photo.src;
     img.alt = photo.alt;
     img.draggable = false;
-    node.append(img);
-    const item = { node: node, position: position };
+    mask.append(img);
+    node.append(mask);
+    const item = { node: node, mask: mask, position: position, angle: photo.angle + rotation };
     updateItem(item);
     track.append(node);
     items.push(item);
@@ -61,20 +66,27 @@
     }
     moving = true;
     const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 720;
-    const animations = items.map(function (item) {
+    const turn = -direction * 18;
+    const animations = items.flatMap(function (item) {
       const frames = Array.from({ length: 25 }, function (_, index) {
         return { transform: transformAt(item.position - direction * index / 24) };
       });
-      return item.node.animate(frames, {
+      const timing = {
         duration: duration,
         easing: "cubic-bezier(.22,.61,.36,1)",
         fill: "forwards"
-      });
+      };
+      return [item.node.animate(frames, timing), item.mask.animate([
+        { transform: "rotate(" + item.angle + "deg)" },
+        { transform: "rotate(" + (item.angle + turn) + "deg)" }
+      ], timing)];
     });
     await Promise.all(animations.map(function (animation) { return animation.finished; }));
     center = (center + direction + sources.length) % sources.length;
+    rotation += turn;
     items.forEach(function (item) {
       item.position -= direction;
+      item.angle += turn;
       updateItem(item);
     });
     animations.forEach(function (animation) { animation.cancel(); });
