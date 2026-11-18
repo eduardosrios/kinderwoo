@@ -54,8 +54,21 @@
     content: "";
   }
 
+  section[data-reference-section="178b"] .consultation-circle > span {
+    position: absolute;
+    top: calc(50% - .9em);
+    right: 24px;
+    left: 24px;
+    display: block;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
   section[data-reference-section="178b"] .consultation-circle > i {
-    order: -1;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
     display: grid;
     width: 56px;
     height: 56px;
