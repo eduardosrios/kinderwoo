@@ -1,6 +1,7 @@
 @media (min-width: 992px) {
   html body > main > section[data-reference-section="114c"] {
     --capability-unit: calc(960px / 1470);
+    --capability-corner-radius: calc(22 * var(--capability-unit));
     position: relative;
     padding: 0;
     background: #fff;
@@ -72,7 +73,7 @@
     margin-top: auto;
     object-fit: cover;
     border-bottom: 10px solid #eeee00;
-    clip-path: shape(from 47% 4%, curve to 53% 4% with 50% -2%, line to 96% 92%, curve to 92% 100% with 100% 100%, line to 8% 100%, curve to 4% 92% with 0% 100%, close);
+    clip-path: shape(from 44% 12%, arc to 56% 12% of var(--capability-corner-radius) cw, line to 92% 84%, arc to 86% 100% of var(--capability-corner-radius) cw, line to 14% 100%, arc to 8% 84% of var(--capability-corner-radius) cw, close);
   }
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article {
@@ -84,7 +85,7 @@
     margin: 0 0 24px;
     border-top: 10px solid #eeee00;
     border-bottom: 0;
-    clip-path: shape(from 47% 96%, curve to 53% 96% with 50% 102%, line to 96% 8%, curve to 92% 0% with 100% 0%, line to 8% 0%, curve to 4% 8% with 0% 0%, close);
+    clip-path: shape(from 44% 88%, arc to 56% 88% of var(--capability-corner-radius) ccw, line to 92% 16%, arc to 86% 0% of var(--capability-corner-radius) ccw, line to 14% 0%, arc to 8% 16% of var(--capability-corner-radius) ccw, close);
   }
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) h3 {
@@ -96,7 +97,7 @@
   }
 
   html body > main > section[data-reference-section="114c"] .body-section-114__grid:has(article:is(:hover, :focus-within)) article:not(:hover, :focus-within) > img {
-    border-color: transparent;
+    border-width: 0;
   }
 
   html body > main > section[data-reference-section="114c"] article > a {
