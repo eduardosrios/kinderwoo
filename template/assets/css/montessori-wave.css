@@ -130,11 +130,28 @@
     width: 44px;
     height: 44px;
     place-items: center;
-    border-radius: 50%;
-    background: #ffd43d;
+    isolation: isolate;
+    background: transparent;
     color: #000;
     font-size: 18px;
     font-weight: 700;
     line-height: 1;
   }
+
+  #montessori-method-139c .montessori-wave__counter::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #ffd43d;
+    -webkit-mask: url("../images/montessori-counter-star-2099156.png") center / contain no-repeat;
+    mask: url("../images/montessori-counter-star-2099156.png") center / contain no-repeat;
+    transform: rotate(var(--counter-star-angle));
+    content: "";
+  }
+
+  #montessori-method-139c .montessori-wave__cards > :nth-child(1) { --counter-star-angle: -17deg; }
+  #montessori-method-139c .montessori-wave__cards > :nth-child(2) { --counter-star-angle: 23deg; }
+  #montessori-method-139c .montessori-wave__cards > :nth-child(3) { --counter-star-angle: -31deg; }
+  #montessori-method-139c .montessori-wave__cards > :nth-child(4) { --counter-star-angle: 10deg; }
+  #montessori-method-139c .montessori-wave__cards > :nth-child(5) { --counter-star-angle: 38deg; }
 }
