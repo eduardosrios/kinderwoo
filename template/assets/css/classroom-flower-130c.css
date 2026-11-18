@@ -1,0 +1,12 @@
+@media (min-width: 992px) {
+  section[data-reference-section="130c"] {
+    /* Swap this URL to try another portrait mask. Paths are relative to this CSS file. */
+    --classroom-portrait-mask: url("../images/classroom-flower-mask-7583572.png");
+  }
+
+  html body > main > section.classroom-peek[data-reference-section="130c"] .main-portrait {
+    border-radius: 0;
+    -webkit-mask: var(--classroom-portrait-mask) center / contain no-repeat;
+    mask: var(--classroom-portrait-mask) center / contain no-repeat;
+  }
+}
