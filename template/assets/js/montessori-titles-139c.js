@@ -12,7 +12,7 @@
     const path = svg.querySelector('path');
     const text = svg.querySelector('text');
     const textStyle = getComputedStyle(text);
-    const gap = 1.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const gap = 1.25 * parseFloat(getComputedStyle(document.documentElement).fontSize);
     textMetrics.font = `${textStyle.fontWeight} ${textStyle.fontSize} ${textStyle.fontFamily}`;
     const metrics = textMetrics.measureText(text.textContent.toUpperCase());
     const center = card.getBoundingClientRect().width / 2;
