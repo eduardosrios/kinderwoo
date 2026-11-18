@@ -1,4 +1,13 @@
 @media (min-width: 992px) {
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories > .bootstrap-column {
+    position: relative;
+    z-index: 0;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__stories > .bootstrap-column:has(article:is(:hover, :focus-within)) {
+    z-index: 2;
+  }
+
   html body > main > section.learning-connections[data-reference-section="39"] {
     padding-left: 0;
     padding-right: 0;
