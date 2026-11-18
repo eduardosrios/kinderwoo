@@ -129,6 +129,10 @@
     transition: transform 300ms ease;
   }
 
+  html body > main > section[data-reference-section="114c"] article > img {
+    transition: transform 300ms ease, border-top-width 300ms ease, border-bottom-width 300ms ease;
+  }
+
   html body > main > section[data-reference-section="114c"] article:has(> a:is(:hover, :focus-visible)) :is(h3, p) {
     transform: translateY(var(--capability-shift));
   }
