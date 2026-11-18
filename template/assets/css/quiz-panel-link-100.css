@@ -10,6 +10,15 @@
     outline-offset: 6px;
   }
 
+  body > main > section[data-reference-section="100"] .quiz-promo__frame article > :is(h2, p) {
+    transform: translateX(0);
+    transition: transform 450ms cubic-bezier(.22, .61, .36, 1);
+  }
+
+  body > main > section[data-reference-section="100"] .quiz-promo__frame:is(:hover, :focus-visible) article > :is(h2, p) {
+    transform: translateX(12px);
+  }
+
   body > main > section[data-reference-section="100"] :is(.quiz-promo__badge, .quiz-promo__experience) {
     translate: 0 0;
     transition: translate 450ms cubic-bezier(.22, .61, .36, 1);
