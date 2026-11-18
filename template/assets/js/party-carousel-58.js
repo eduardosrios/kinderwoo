@@ -34,6 +34,7 @@
   function updateItem(item) {
     item.node.style.transform = transformAt(item.position);
     item.mask.style.transform = "rotate(" + item.angle + "deg)";
+    item.img.style.transform = "rotate(" + (-item.angle) + "deg)";
     item.node.dataset.partyPosition = item.position;
     item.node.setAttribute("aria-hidden", Math.abs(item.position) > 1 ? "true" : "false");
   }
@@ -50,7 +51,7 @@
     img.draggable = false;
     mask.append(img);
     node.append(mask);
-    const item = { node: node, mask: mask, position: position, angle: photo.angle + rotation };
+    const item = { node: node, mask: mask, img: img, position: position, angle: photo.angle + rotation };
     updateItem(item);
     track.append(node);
     items.push(item);
@@ -66,7 +67,7 @@
     }
     moving = true;
     const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 720;
-    const turn = -direction * 18;
+    const turn = -direction * 90;
     const animations = items.flatMap(function (item) {
       const frames = Array.from({ length: 25 }, function (_, index) {
         return { transform: transformAt(item.position - direction * index / 24) };
@@ -76,10 +77,14 @@
         easing: "cubic-bezier(.22,.61,.36,1)",
         fill: "forwards"
       };
+      const spinTiming = { duration: 500, easing: "cubic-bezier(.22,.61,.36,1)", fill: "forwards" };
       return [item.node.animate(frames, timing), item.mask.animate([
         { transform: "rotate(" + item.angle + "deg)" },
         { transform: "rotate(" + (item.angle + turn) + "deg)" }
-      ], timing)];
+      ], spinTiming), item.img.animate([
+        { transform: "rotate(" + (-item.angle) + "deg)" },
+        { transform: "rotate(" + (-item.angle - turn) + "deg)" }
+      ], spinTiming)];
     });
     await Promise.all(animations.map(function (animation) { return animation.finished; }));
     center = (center + direction + sources.length) % sources.length;
