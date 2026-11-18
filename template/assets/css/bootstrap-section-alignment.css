@@ -1,5 +1,47 @@
 /* Section surfaces leave Bootstrap's container and grid dimensions intact. */
 @media (min-width: 992px) {
+  body > main > section.enrollment-callout[data-reference-section="210"] .enrollment-callout__box {
+    max-width: none;
+    width: 100%;
+    margin-inline: 0;
+  }
+  html body > main > section.emotion-checkin[data-reference-section="150"],
+  html body > footer.footer-section:is([data-reference-section="F1"], [data-reference-section="F2"]) {
+    padding-inline: 0;
+  }
+  body > main > section.emotion-checkin[data-reference-section="150"] aside {
+    margin-inline: 6px;
+  }
+  html body > main > section.emotion-checkin[data-reference-section="150"] aside > i {
+    right: 8px;
+  }
+  html body > main > section.enrol-cta[data-reference-section="107"] .enrol-cta__photos img {
+    display: block;
+    width: min(14vw, 85%);
+    height: auto;
+    aspect-ratio: 14 / 13;
+    margin-inline: auto;
+  }
+  html body > main > section.enrol-cta[data-reference-section="107"] .enrol-cta__feature {
+    display: block;
+    width: min(22vw, 86%);
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+  body > footer.footer-section:is([data-reference-section="F1"], [data-reference-section="F2"]) .footer-store-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+  body > footer.footer-section:is([data-reference-section="F1"], [data-reference-section="F2"]) .footer-store-button > i {
+    flex: none;
+  }
+  body > footer.footer-section:is([data-reference-section="F1"], [data-reference-section="F2"]) .footer-store-button > span,
+  body > footer.footer-section:is([data-reference-section="F1"], [data-reference-section="F2"]) .footer-store-button :is(small, b) {
+    display: block;
+  }
   body > main > section.enrollment-callout[data-reference-section="210"] {
     padding-inline: 0;
   }
