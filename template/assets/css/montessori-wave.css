@@ -90,4 +90,28 @@
     padding-top: 145px;
     --wave-diameter: 220px;
   }
+  #montessori-method-139c .montessori-wave__title {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+  #montessori-method-139c .montessori-wave__title svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  #montessori-method-139c .montessori-wave__title path {
+    fill: none;
+    stroke: none;
+  }
+  #montessori-method-139c .montessori-wave__title text {
+    fill: #42545e;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
 }
