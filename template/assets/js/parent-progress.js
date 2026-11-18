@@ -4,7 +4,16 @@
   if (!accordion) return;
   const panels = Array.from(accordion.children);
   const buttons = panels.map(panel => panel.querySelector('.parent-progress__toggle'));
-  const openPanel = index => {
+  const desktopHover = window.matchMedia('(min-width: 992px) and (hover: hover)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeIndex = -1;
+  let animations = [];
+  const openPanel = (index, animate = true) => {
+    if (index === activeIndex) return;
+    const startWidths = panels.map(panel => panel.getBoundingClientRect().width);
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+    activeIndex = index;
     panels.forEach((panel, position) => {
       const open = position === index;
       panel.classList.toggle('col-lg-7', open);
@@ -14,8 +23,18 @@
       buttons[position].setAttribute('aria-expanded', String(open));
       panel.querySelector('.parent-progress__footer').hidden = !open;
     });
+    if (!animate || !desktopHover.matches || reducedMotion.matches) return;
+    const endWidths = panels.map(panel => panel.getBoundingClientRect().width);
+    // Interpolate measured Bootstrap widths; native column sizing resumes afterward.
+    animations = panels.map((panel, position) => panel.animate([
+      { width: `${startWidths[position]}px`, flex: '0 0 auto' },
+      { width: `${endWidths[position]}px`, flex: '0 0 auto' }
+    ], { duration: 600, easing: 'cubic-bezier(.22, .61, .36, 1)' }));
   };
   buttons.forEach((button, index) => {
+    panels[index].addEventListener('pointerenter', () => {
+      if (desktopHover.matches) openPanel(index);
+    });
     button.addEventListener('click', () => openPanel(index));
     button.addEventListener('keydown', event => {
       let next;
@@ -28,5 +47,5 @@
       buttons[next].focus();
     });
   });
-  openPanel(0);
+  openPanel(0, false);
 })();
