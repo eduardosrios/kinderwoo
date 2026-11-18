@@ -401,7 +401,6 @@ galleryFilters.forEach(function (button) {
     });
   };
   wireRotator(".party-moments__services", ".party-moments__services article", ".party-moments__actions button");
-  wireRotator(".party-moments__gallery>div", ".party-moments__gallery img", ".party-moments__gallery nav button");
   wireRotator(".trainer-circle__carousel>div", ".trainer-circle__carousel article", ".trainer-circle__carousel>button");
   wireRotator(".story-testimonials__grid", ".story-testimonial", ".story-testimonials__nav");
 

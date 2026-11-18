@@ -1,0 +1,100 @@
+(function () {
+  "use strict";
+
+  const gallery = document.querySelector('[data-reference-section="58"] .party-moments__gallery');
+  if (!gallery || !window.matchMedia("(min-width: 992px)").matches) return;
+
+  const viewport = gallery.querySelector(".party-carousel__viewport");
+  const track = gallery.querySelector(".party-carousel__track");
+  const buttons = Array.from(gallery.querySelectorAll("nav button"));
+  const sources = Array.from(track.children).sort(function (a, b) {
+    return Number(a.dataset.partyPosition) - Number(b.dataset.partyPosition);
+  }).map(function (photo) {
+    const img = photo.querySelector("img");
+    return { src: img.getAttribute("src"), alt: img.alt };
+  });
+  const status = gallery.querySelector('[role="status"]');
+  let center = 2;
+  let moving = false;
+  let pending = 0;
+  const items = [];
+
+  function sourceAt(index) {
+    return sources[(index % sources.length + sources.length) % sources.length];
+  }
+
+  function transformAt(position) {
+    const size = Math.min(340, viewport.clientWidth * .235);
+    const gutter = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+    return "translate(" + (position * (size + gutter) - size / 2) + "px, " +
+      (14 + 34 * position * position) + "px)";
+  }
+
+  function updateItem(item) {
+    item.node.style.transform = transformAt(item.position);
+    item.node.dataset.partyPosition = item.position;
+    item.node.setAttribute("aria-hidden", Math.abs(item.position) > 1 ? "true" : "false");
+  }
+
+  function addItem(position) {
+    const photo = sourceAt(center + position);
+    const node = document.createElement("figure");
+    const img = document.createElement("img");
+    node.className = "party-carousel__photo";
+    img.src = photo.src;
+    img.alt = photo.alt;
+    img.draggable = false;
+    node.append(img);
+    const item = { node: node, position: position };
+    updateItem(item);
+    track.append(node);
+    items.push(item);
+  }
+
+  track.replaceChildren();
+  for (let position = -3; position <= 3; position += 1) addItem(position);
+
+  async function move(direction) {
+    if (moving) {
+      pending = direction;
+      return;
+    }
+    moving = true;
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 720;
+    const animations = items.map(function (item) {
+      const frames = Array.from({ length: 25 }, function (_, index) {
+        return { transform: transformAt(item.position - direction * index / 24) };
+      });
+      return item.node.animate(frames, {
+        duration: duration,
+        easing: "cubic-bezier(.22,.61,.36,1)",
+        fill: "forwards"
+      });
+    });
+    await Promise.all(animations.map(function (animation) { return animation.finished; }));
+    center = (center + direction + sources.length) % sources.length;
+    items.forEach(function (item) {
+      item.position -= direction;
+      updateItem(item);
+    });
+    animations.forEach(function (animation) { animation.cancel(); });
+    const removed = items.findIndex(function (item) { return Math.abs(item.position) > 3; });
+    items[removed].node.remove();
+    items.splice(removed, 1);
+    addItem(direction > 0 ? 3 : -3);
+    status.textContent = "Photo " + (center + 1) + " of " + sources.length;
+    moving = false;
+    if (pending) {
+      const next = pending;
+      pending = 0;
+      move(next);
+    }
+  }
+
+  buttons.forEach(function (button, index) {
+    button.addEventListener("click", function () { move(index === 0 ? -1 : 1); });
+  });
+  new ResizeObserver(function () {
+    if (!moving) items.forEach(updateItem);
+  }).observe(viewport);
+})();
