@@ -1,18 +1,18 @@
 /* A second Montessori layout, using Bootstrap's five equal columns. */
 @media (min-width: 992px) {
-  #montessori-method-139b {
+  :is(#montessori-method-139b, #montessori-method-139c) {
     padding: 5vw 0 6vw;
     background: #fff;
     color: #06358f;
     text-align: center;
   }
-  #montessori-method-139b h2 {
+  :is(#montessori-method-139b, #montessori-method-139c) h2 {
     margin: 0;
     font-size: clamp(40px, 4.6vw, 66px);
     font-weight: 900;
     line-height: 1.2;
   }
-  #montessori-method-139b header p {
+  :is(#montessori-method-139b, #montessori-method-139c) header p {
     max-width: 1100px;
     margin: 28px auto 0;
     color: #a1a9ad;
@@ -20,13 +20,13 @@
     font-weight: 500;
     line-height: 1.8;
   }
-  #montessori-method-139b .montessori-wave__track {
+  :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__track {
     position: relative;
-    height: 440px;
+    height: 520px;
     margin-top: 48px;
   }
-  #montessori-method-139b .montessori-wave__track::before { content: none; }
-  #montessori-method-139b .montessori-wave__line {
+  :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__track::before { content: none; }
+  :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__line {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -34,7 +34,7 @@
     transform: translateY(var(--bs-gutter-y, 1.5rem));
     pointer-events: none;
   }
-  #montessori-method-139b .montessori-wave__line path {
+  :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__line path {
     fill: none;
     stroke: #d6d8dc;
     stroke-width: 4;
@@ -42,24 +42,23 @@
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
   }
-  #montessori-method-139b .montessori-wave__item {
+  :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__item {
     display: block;
-    padding-top: 200px;
+    padding-top: 220px;
   }
-  #montessori-method-139b .montessori-wave__cards > .col:nth-child(even) .montessori-wave__item { padding-top: 40px; }
-  #montessori-method-139b .montessori-wave__card {
+  :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__cards > .col:nth-child(even) .montessori-wave__item { padding-top: 40px; }
+  :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__card {
     position: relative;
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: min(100%, 200px);
+    width: min(100%, 240px);
     height: auto;
     min-height: 0;
     aspect-ratio: 1;
     margin: auto;
-    padding: clamp(12px, 1.2vw, 16px);
     border-radius: 50%;
     background: #ffd43d;
     color: #42545e;
@@ -67,5 +66,28 @@
     font-weight: 800;
     line-height: 1.8;
   }
-  #montessori-method-139b .montessori-wave__cards > .col:nth-child(even) .montessori-wave__card { background: #e5e8f3; }
+  :is(#montessori-method-139b, #montessori-method-139c) .montessori-wave__cards > .col:nth-child(even) .montessori-wave__card { background: #e5e8f3; }
+  #montessori-method-139c .montessori-wave__card {
+    width: min(100%, var(--wave-diameter));
+  }
+  #montessori-method-139c .montessori-wave__cards > .col:nth-child(1) .montessori-wave__item {
+    padding-top: 165px;
+    --wave-diameter: 240px;
+  }
+  #montessori-method-139c .montessori-wave__cards > .col:nth-child(2) .montessori-wave__item {
+    padding-top: 30px;
+    --wave-diameter: 200px;
+  }
+  #montessori-method-139c .montessori-wave__cards > .col:nth-child(3) .montessori-wave__item {
+    padding-top: 215px;
+    --wave-diameter: 230px;
+  }
+  #montessori-method-139c .montessori-wave__cards > .col:nth-child(4) .montessori-wave__item {
+    padding-top: 75px;
+    --wave-diameter: 185px;
+  }
+  #montessori-method-139c .montessori-wave__cards > .col:nth-child(5) .montessori-wave__item {
+    padding-top: 145px;
+    --wave-diameter: 220px;
+  }
 }
