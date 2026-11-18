@@ -1,20 +1,24 @@
 /* Parent progress uses Bootstrap columns with a fixed desktop card height. */
 @media (min-width: 992px) {
+  body > main > section[data-reference-section="155b"] .parent-progress__frame {
+    position: relative;
+    height: auto;
+  }
   body > main > section[data-reference-section="155b"] .parent-progress__accordion {
     height: auto;
   }
   body > main > section[data-reference-section="155b"] .parent-progress__panel {
     position: relative;
     height: 420px !important;
-    transform: skewX(-4.36deg);
+    transform: skewX(-9.36deg);
   }
   body > main > section[data-reference-section="155b"] .parent-progress__panel > img {
     position: absolute;
-    inset: 0 -16px;
-    width: calc(100% + 32px);
+    inset: 0 -35px;
+    width: calc(100% + 70px);
     height: 100%;
     object-fit: cover;
-    transform: skewX(4.36deg);
+    transform: skewX(9.36deg);
   }
   body > main > section[data-reference-section="155b"] .parent-progress__panel::after {
     position: absolute;
@@ -35,7 +39,7 @@
     background: transparent;
     color: #fff;
     cursor: pointer;
-    transform: skewX(4.36deg);
+    transform: none;
   }
   body > main > section[data-reference-section="155b"] .parent-progress__toggle:focus-visible {
     outline: 3px solid #fff;
@@ -60,7 +64,7 @@
     inset: auto var(--bs-gutter-x) var(--bs-gutter-x);
     color: #fff;
     pointer-events: none;
-    transform: skewX(4.36deg);
+    transform: skewX(9.36deg);
   }
   body > main > section[data-reference-section="155b"] .parent-progress__footer[hidden] {
     display: none;
@@ -77,5 +81,21 @@
     color: #fff;
     font-size: 16px;
     line-height: 1.8;
+  }
+  body > main > section[data-reference-section="155b"] .parent-progress__corner-plus {
+    position: absolute;
+    z-index: 4;
+    right: 11px;
+    bottom: -24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #0943dc;
+    color: #fff;
+    font-size: 20px;
+    pointer-events: none;
   }
 }
