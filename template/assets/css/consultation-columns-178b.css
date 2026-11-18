@@ -56,9 +56,9 @@
 
   section[data-reference-section="178b"] .consultation-circle > i {
     display: grid;
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
     place-items: center;
     border-radius: 50%;
     background: #fff;
