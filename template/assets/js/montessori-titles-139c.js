@@ -14,16 +14,21 @@
     const textStyle = getComputedStyle(text);
     const gap = 1.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
     textMetrics.font = `${textStyle.fontWeight} ${textStyle.fontSize} ${textStyle.fontFamily}`;
-    const descent = textMetrics.measureText(text.textContent.toUpperCase()).actualBoundingBoxDescent;
+    const metrics = textMetrics.measureText(text.textContent.toUpperCase());
     const center = card.getBoundingClientRect().width / 2;
-    const radius = center + gap + descent;
+    const radius = center + gap + metrics.actualBoundingBoxDescent;
     const middle = svg.dataset.titleSide === 'left' ? 237.5 : 302.5;
     const point = degrees => {
       const angle = degrees * Math.PI / 180;
       return `${(center + radius * Math.cos(angle)).toFixed(3)} ${(center + radius * Math.sin(angle)).toFixed(3)}`;
     };
     path.setAttribute('d', `M ${point(middle - 60)} A ${radius} ${radius} 0 0 1 ${point(middle + 60)}`);
-    card.style.setProperty('--title-top', `${text.getBoundingClientRect().top - card.getBoundingClientRect().top}px`);
+    // Place the counter along the title's outward normal, not above its bounding box.
+    const angle = middle * Math.PI / 180;
+    const counterRadius = card.querySelector('.montessori-wave__counter').offsetWidth / 2;
+    const counterDistance = radius + metrics.actualBoundingBoxAscent + gap + counterRadius;
+    card.style.setProperty('--counter-x', `${center + counterDistance * Math.cos(angle)}px`);
+    card.style.setProperty('--counter-y', `${center + counterDistance * Math.sin(angle)}px`);
   };
 
   const cards = [...section.querySelectorAll('.montessori-wave__card')];
