@@ -6,9 +6,10 @@
   function positionIcons() {
     const positions = cards.map(function (card) {
       const image = card.querySelector("img");
-      const imageFirst = card.firstElementChild === image;
-      const upper = imageFirst ? image : card.querySelector("p");
-      const lower = imageFirst ? card.querySelector("h3") : image;
+      const photo = image.closest(".capability-photo") || image;
+      const imageFirst = card.firstElementChild === photo;
+      const upper = imageFirst ? photo : card.querySelector("p");
+      const lower = imageFirst ? card.querySelector("h3") : photo;
       return (upper.getBoundingClientRect().bottom + lower.getBoundingClientRect().top) / 2 - card.getBoundingClientRect().top;
     });
     cards.forEach(function (card, index) {

@@ -65,27 +65,53 @@
     line-height: 1.8;
   }
 
-  html body > main > section[data-reference-section="114c"] article > img {
+  html body > main > section[data-reference-section="114c"] article > .capability-photo {
+    position: relative;
+    display: block;
     order: 2;
     box-sizing: border-box;
     width: 100%;
     height: calc(220 * var(--capability-unit));
     margin-top: auto;
-    object-fit: cover;
-    border-bottom: 10px solid #eeee00;
     clip-path: shape(from 44% 12%, arc to 56% 12% of var(--capability-corner-radius) cw, line to 92% 84%, arc to 86% 100% of var(--capability-corner-radius) cw, line to 14% 100%, arc to 8% 84% of var(--capability-corner-radius) cw, close);
+  }
+
+  html body > main > section[data-reference-section="114c"] .capability-photo > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    object-fit: cover;
+  }
+
+  html body > main > section[data-reference-section="114c"] .capability-photo::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 10px;
+    background: #eeee00;
+    opacity: 1;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+    content: "";
   }
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article {
     --capability-shift: 24px;
   }
 
-  html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article > img {
+  html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article > .capability-photo {
     order: 0;
     margin: 0 0 24px;
-    border-top: 10px solid #eeee00;
-    border-bottom: 0;
     clip-path: shape(from 44% 88%, arc to 56% 88% of var(--capability-corner-radius) ccw, line to 92% 16%, arc to 86% 0% of var(--capability-corner-radius) ccw, line to 14% 0%, arc to 8% 16% of var(--capability-corner-radius) ccw, close);
+  }
+
+  html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) .capability-photo::after {
+    top: 0;
+    bottom: auto;
   }
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) h3 {
@@ -96,8 +122,8 @@
     order: 2;
   }
 
-  html body > main > section[data-reference-section="114c"] .body-section-114__grid:has(article:is(:hover, :focus-within)) article:not(:hover, :focus-within) > img {
-    border-width: 0;
+  html body > main > section[data-reference-section="114c"] .body-section-114__grid:has(article:is(:hover, :focus-within)) article:not(:hover, :focus-within) > .capability-photo::after {
+    opacity: 0;
   }
 
   html body > main > section[data-reference-section="114c"] article > a {
@@ -125,19 +151,15 @@
     transition: opacity 300ms ease, transform 300ms ease;
   }
 
-  html body > main > section[data-reference-section="114c"] article :is(img, h3, p) {
+  html body > main > section[data-reference-section="114c"] article :is(.capability-photo, h3, p) {
     transition: transform 300ms ease;
-  }
-
-  html body > main > section[data-reference-section="114c"] article > img {
-    transition: transform 300ms ease, border-top-width 300ms ease, border-bottom-width 300ms ease;
   }
 
   html body > main > section[data-reference-section="114c"] article:has(> a:is(:hover, :focus-visible)) :is(h3, p) {
     transform: translateY(var(--capability-shift));
   }
 
-  html body > main > section[data-reference-section="114c"] article:has(> a:is(:hover, :focus-visible)) > img {
+  html body > main > section[data-reference-section="114c"] article:has(> a:is(:hover, :focus-visible)) > .capability-photo {
     transform: translateY(calc(-1 * var(--capability-shift)));
   }
 
