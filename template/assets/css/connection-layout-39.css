@@ -11,7 +11,14 @@
   html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-band {
     position: relative;
     margin-inline: 0;
-    background: #ffd05c;
+    background: #306FA8;
+  }
+
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-copy,
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-copy h2,
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__ebook label,
+  html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__ebook .restored-form__status {
+    color: #fff;
   }
 
   html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__future-photo {
