@@ -140,6 +140,15 @@
     line-height: 1;
   }
 
+  #montessori-method-139c .montessori-wave__counter > span {
+    display: block;
+    transform: rotate(32.5deg);
+  }
+
+  #montessori-method-139c .montessori-wave__card:has(svg[data-title-side="left"]) .montessori-wave__counter > span {
+    transform: rotate(-32.5deg);
+  }
+
   #montessori-method-139c .montessori-wave__counter::before {
     position: absolute;
     z-index: -1;
