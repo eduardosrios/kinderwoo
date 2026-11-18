@@ -96,5 +96,11 @@
     background: #fff;
     color: var(--program-color);
     font-size: 20px;
+    transform: translateY(0);
+    transition: transform 500ms ease;
+  }
+
+  #program-overview-89c nav a:is(:hover, :focus-visible) > i {
+    transform: translateY(-8px);
   }
 }
