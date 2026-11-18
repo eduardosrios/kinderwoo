@@ -1,7 +1,6 @@
 (() => {
   'use strict';
-  const accordion = document.querySelector('[data-reference-section="155"] .parent-progress__accordion');
-  if (!accordion) return;
+  document.querySelectorAll(':is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__accordion').forEach(accordion => {
   const panels = Array.from(accordion.children);
   const buttons = panels.map(panel => panel.querySelector('.parent-progress__toggle'));
   const desktopHover = window.matchMedia('(min-width: 992px) and (hover: hover)');
@@ -48,4 +47,5 @@
     });
   });
   openPanel(0, false);
+  });
 })();
