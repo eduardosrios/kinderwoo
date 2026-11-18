@@ -1,5 +1,12 @@
 /* Section surfaces leave Bootstrap's container and grid dimensions intact. */
 @media (min-width: 992px) {
+  /* Panel surfaces live inside full-width columns, with half-gutter padding
+     around their nested rows. Container and row dimensions stay native. */
+  html body > main > section.blue-statistics[data-reference-section="142"] .blue-statistics-card,
+  html body > main > section.family-trust[data-reference-section="154"] .family-trust-panel,
+  html body > main > section.experience-strip[data-reference-section="162"] .experience-strip-panel {
+    padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+  }
   /* Align the leftmost orbit photo with its column's inner edge. The photo
      radius is 46px; its center sits 24 degrees from the orbit's left edge. */
   html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"]) .classroom-peek-portraits {
