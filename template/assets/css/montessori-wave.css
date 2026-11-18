@@ -70,7 +70,7 @@
   #montessori-method-139c .montessori-wave__card {
     width: min(100%, var(--wave-diameter));
     background: #e5e8f3;
-    color: #444;
+    color: #42545e;
     font-size: 18px;
   }
   #montessori-method-139c .montessori-wave__track {
@@ -146,7 +146,7 @@
     stroke: none;
   }
   #montessori-method-139c .montessori-wave__title text {
-    fill: #444;
+    fill: #42545e;
     font-family: inherit;
     font-size: 16px;
     font-weight: 600;
@@ -166,7 +166,7 @@
     place-items: center;
     isolation: isolate;
     background: transparent;
-    color: #444;
+    color: #000;
     font-size: 22px;
     font-weight: 600;
     line-height: 1;
