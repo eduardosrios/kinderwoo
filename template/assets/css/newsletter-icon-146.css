@@ -1,4 +1,15 @@
 @media (min-width: 992px) {
+  html body > main > section.newsletter-band[data-reference-section="146"] {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: calc(4.6vw + 48px) 0 calc(3.3vw + 48px);
+  }
+
+  html body > main > section.newsletter-band[data-reference-section="146"] form {
+    width: 100%;
+  }
+
   body > main > section.newsletter-band[data-reference-section="146"] .newsletter-band__icon {
     display: grid;
     width: 112px;
