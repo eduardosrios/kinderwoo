@@ -72,6 +72,9 @@
     background: #e5e8f3;
     font-size: 18px;
   }
+  #montessori-method-139c .montessori-wave__track {
+    margin-top: 72px;
+  }
   #montessori-method-139c .montessori-wave__cards > .col:nth-child(1) .montessori-wave__item {
     padding-top: 165px;
     --wave-diameter: 240px;
@@ -120,7 +123,7 @@
   }
   #montessori-method-139c .montessori-wave__counter {
     position: absolute;
-    top: -60px;
+    top: calc(var(--title-top, -36px) - 1.5rem - 44px);
     right: calc(4% - 22px);
     display: grid;
     width: 44px;
