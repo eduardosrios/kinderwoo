@@ -87,15 +87,26 @@ body > main > section[data-reference-section="87b"].safe-space { padding: 65px 2
     content: "";
   }
   html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(1) article > i.card-image-mask {
-    --benefit-badge-mask: url("../images/benefit-badge-4699201.png");
+    --benefit-badge-mask: url("../images/benefit-badge-11618698.png");
     --benefit-badge-color: rgb(255, 223, 0);
   }
   html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(2) article > i.card-image-mask {
-    --benefit-badge-mask: url("../images/benefit-badge-16081196.png");
+    --benefit-badge-mask: url("../images/benefit-badge-4699201.png");
     --benefit-badge-color: rgb(0, 113, 90);
   }
   html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(3) article > i.card-image-mask {
-    --benefit-badge-mask: url("../images/benefit-badge-18489117.png");
+    --benefit-badge-mask: url("../images/benefit-badge-16081196.png");
     --benefit-badge-color: rgb(140, 221, 210);
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(2) article > i.card-image-mask::after {
+    animation: benefit-asterisk-87b 24s linear infinite;
+  }
+}
+@keyframes benefit-asterisk-87b {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(2) article > i.card-image-mask::after {
+    animation: none;
   }
 }
