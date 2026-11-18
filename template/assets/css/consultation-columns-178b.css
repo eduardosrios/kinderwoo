@@ -55,6 +55,7 @@
   }
 
   section[data-reference-section="178b"] .consultation-circle > i {
+    order: -1;
     display: grid;
     width: 56px;
     height: 56px;
