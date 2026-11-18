@@ -1,0 +1,58 @@
+@media (min-width: 992px) {
+  html body > main > section.starting-point[data-reference-section="178b"] {
+    padding: 4.4% 0 6%;
+    background: linear-gradient(120deg, #1049dd, #081a80);
+    color: #fff;
+  }
+
+  html body > main > section[data-reference-section="178b"] header { text-align: center; margin-bottom: 38px; }
+  html body > main > section[data-reference-section="178b"] h2 { margin: 0 0 10px; color: #fff; font-size: clamp(37px, 4.5vw, 75px) !important; font-weight: 800; }
+  html body > main > section[data-reference-section="178b"] header p { margin: 0; color: #fff; font-size: clamp(16px, 1.4vw, 25px) !important; }
+  html body > main > section[data-reference-section="178b"] form { width: 100%; max-width: none; margin: 0; border: 2px solid #cfcdc7; border-radius: 4px; background: #faf7f1; color: #142350; box-shadow: 0 12px 24px #00000013; }
+  section[data-reference-section="178b"] .starting-form__content { border: 12px solid #ffcb3a; border-radius: 4px; }
+  section[data-reference-section="178b"] .starting-fields label { display: flex; flex-direction: column; gap: var(--bs-gutter-x); font-size: 18px; font-weight: 800; }
+  html body > main > section[data-reference-section="178b"] .starting-fields :is(input, select) { box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 63px; margin: 0; padding: 13px 20px; border: 1px solid #c9c6c3; border-radius: 4px; background: transparent; color: #7f8599; font-size: 17px; font-weight: 400; }
+  section[data-reference-section="178b"] fieldset { min-width: 0; padding: 0; border: 0; }
+  section[data-reference-section="178b"] legend { float: none; width: 100%; margin-bottom: var(--bs-gutter-x); font-size: 18px; font-weight: 800; }
+  section[data-reference-section="178b"] fieldset label { position: relative; display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px 20px; border: 1px solid #dedbd6; border-radius: 4px; background: #fff; color: #142350; font-size: 16px; font-weight: 700; cursor: pointer; }
+  section[data-reference-section="178b"] fieldset label:has(input:checked) { background: linear-gradient(#ffd36a, #ffc143); border-color: #e6b751; }
+  section[data-reference-section="178b"] input[type="checkbox"] { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; }
+  section[data-reference-section="178b"] fieldset label:focus-within { outline: 2px solid #1647d9; outline-offset: 3px; }
+  section[data-reference-section="178b"] fieldset label > i { display: none; }
+  section[data-reference-section="178b"] fieldset label:has(input:checked) > i { display: inline-block; color: #142350; font-size: 18px; }
+
+  html body > main > section[data-reference-section="178b"] .consultation-circle {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 210px;
+    height: 210px;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 24px;
+    gap: 12px;
+    border: 9px solid transparent;
+    border-bottom-color: #2c63be;
+    border-radius: 50%;
+    background: #3c80f3;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  section[data-reference-section="178b"] .consultation-circle > i {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #3c80f3;
+    font-size: 20px;
+  }
+}
