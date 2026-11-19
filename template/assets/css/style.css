@@ -1444,13 +1444,13 @@ sub, sup {
   }
   body > main > section.program-directory[data-reference-section="75"] .program-directory__card {
     min-height: 264px;
-    padding: 36px 24px;
+    padding: 24px;
     border-radius: 4px;
   }
   body > main > section.program-directory[data-reference-section="75"] .program-directory__title {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 24px;
   }
   body > main > section.program-directory[data-reference-section="75"] .program-directory__icon {
     display: block;
@@ -1474,8 +1474,8 @@ sub, sup {
     font-size: 16px;
   }
   body > main > section.program-directory[data-reference-section="75"] .program-directory__card ul {
-    margin: 20px 0 0;
-    padding-left: 52px;
+    margin: 24px 0 0;
+    padding-left: 64px;
     gap: 8px;
     color: #111;
   }
