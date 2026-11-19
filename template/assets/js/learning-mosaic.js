@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  document.querySelectorAll(':is([data-reference-section="231"], [data-reference-section="231b"])').forEach(section => {
+  document.querySelectorAll(':is([data-reference-section="231"], [data-reference-section="231b"], [data-reference-section="231c"])').forEach(section => {
   const tracks = Array.from(section.querySelectorAll('.learning-mosaic__track'));
   const buttons = Array.from(section.querySelectorAll('[data-gallery-direction]'));
   if (tracks.length !== 2 || buttons.length !== 2) return;

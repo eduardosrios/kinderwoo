@@ -1,24 +1,24 @@
 @media (min-width: 992px) {
-    body > main > section.learning-mosaic[data-reference-section="231b"] {
+    body > main > section.learning-mosaic:is([data-reference-section="231b"], [data-reference-section="231c"]) {
         padding: 24px 0;
         overflow: hidden;
         border-radius: 0;
         background: #ffce3c;
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__photos {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__photos {
         position: relative;
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__viewport {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__viewport {
         overflow: hidden;
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__track {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__track {
         will-change: transform;
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__track img {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__track img {
         display: block;
         width: 100%;
         height: auto;
@@ -27,7 +27,7 @@
         border-radius: 12px;
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__instagram {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__instagram {
         position: absolute;
         z-index: 2;
         top: calc(50% + .75rem);
@@ -40,7 +40,7 @@
         background: radial-gradient(circle at 28% 105%, #ffdc80 0%, #fcaf45 20%, #f77737 35%, #e1306c 55%, #c13584 70%, #833ab4 85%, #405de6 100%);
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__instagram::before {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__instagram::before {
         position: absolute;
         inset: 28px;
         background: #fff;
@@ -49,11 +49,11 @@
         content: "";
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__controls {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__controls {
         padding-top: 24px;
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__controls button {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__controls button {
         width: 48px;
         height: 48px;
         border: 0;
@@ -62,12 +62,12 @@
         font-size: 20px;
     }
 
-    section[data-reference-section="231b"] :is(.learning-mosaic__controls button, .learning-mosaic__instagram):focus-visible {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) :is(.learning-mosaic__controls button, .learning-mosaic__instagram):focus-visible {
         outline: 3px solid #172525;
         outline-offset: 4px;
     }
 
-    section[data-reference-section="231b"] .learning-mosaic__controls button:disabled {
+    section:is([data-reference-section="231b"], [data-reference-section="231c"]) .learning-mosaic__controls button:disabled {
         opacity: .7;
     }
 }
