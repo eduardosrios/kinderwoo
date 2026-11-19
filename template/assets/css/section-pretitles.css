@@ -1,0 +1,59 @@
+/* Colored labels above section headings. Bootstrap layout stays unchanged. */
+html body main [data-reference-section][data-reference-section] .section-pretitle {
+    display: block !important;
+    position: static !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--section-pretitle-color, #ed4c7c) !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.8 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+    text-align: var(--section-pretitle-align, start) !important;
+    transform: none !important;
+}
+
+html body main :is(
+    [data-reference-section="H1"], [data-reference-section="76"],
+    [data-reference-section="11"], [data-reference-section="58"],
+    [data-reference-section="82"], [data-reference-section="114b"],
+    [data-reference-section="114c"], [data-reference-section="143"],
+    [data-reference-section="193"], [data-reference-section="226"],
+    [data-reference-section="170"], [data-reference-section="67"],
+    [data-reference-section="104"], [data-reference-section="144"],
+    [data-reference-section="164"], [data-reference-section="53"],
+    [data-reference-section="128"], [data-reference-section="183"],
+    [data-reference-section="232"], [data-reference-section="223"],
+    [data-reference-section="178"], [data-reference-section="178b"],
+    [data-reference-section="230"], [data-reference-section="130"],
+    [data-reference-section="130b"], [data-reference-section="130c"],
+    [data-reference-section="75"], [data-reference-section="214"],
+    [data-reference-section="220"], [data-reference-section="87"],
+    [data-reference-section="87b"], [data-reference-section="139"],
+    [data-reference-section="139b"], [data-reference-section="139c"],
+    [data-reference-section="152"], [data-reference-section="89"],
+    [data-reference-section="89b"], [data-reference-section="89c"],
+    [data-reference-section="94"], [data-reference-section="196"],
+    [data-reference-section="124"], [data-reference-section="153"],
+    [data-reference-section="107"], [data-reference-section="219"],
+    [data-reference-section="88"]
+) .section-pretitle {
+    --section-pretitle-align: center;
+}
+
+html body main :is(
+    [data-reference-section="H1"], [data-reference-section="13"],
+    [data-reference-section="77"], [data-reference-section="100"],
+    [data-reference-section="53"], [data-reference-section="126"],
+    [data-reference-section="223"], [data-reference-section="178"],
+    [data-reference-section="178b"], [data-reference-section="220"],
+    [data-reference-section="154"], [data-reference-section="210"],
+    [data-reference-section="196"], [data-reference-section="146"],
+    [data-reference-section="88"]
+) .section-pretitle {
+    --section-pretitle-color: #ffb4d0;
+}
