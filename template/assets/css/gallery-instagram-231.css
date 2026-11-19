@@ -1,10 +1,10 @@
 @media (min-width: 992px) {
-    section[data-reference-section="231"] .learning-mosaic__track > .col > .column-content {
+    section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__track > .col > .column-content {
         display: block;
         position: relative;
     }
 
-    section[data-reference-section="231"] .learning-mosaic__track > .col > .column-content::after {
+    section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__track > .col > .column-content::after {
         position: absolute;
         right: 16px;
         bottom: 16px;
@@ -16,7 +16,7 @@
         content: "";
     }
 
-    section[data-reference-section="231"] .learning-mosaic__track > .col > .column-content::before {
+    section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__track > .col > .column-content::before {
         position: absolute;
         z-index: 1;
         right: 28px;
@@ -28,5 +28,13 @@
         mask: url("../images/instagram-icon-2111491.png") center / contain no-repeat;
         pointer-events: none;
         content: "";
+    }
+    section[data-reference-section="231d"] .learning-mosaic__track > .col > .column-content::before,
+    section[data-reference-section="231d"] .learning-mosaic__track > .col > .column-content::after {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        transform: translate(-50%, -50%);
     }
 }

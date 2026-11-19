@@ -1177,7 +1177,7 @@ sub, sup {
 
 /* Two full-width photo strips share Bootstrap gutters and opposite motion. */
 @media (min-width: 992px) {
-  body > main > section.learning-mosaic[data-reference-section="231"][data-reference-section] {
+  body > main > section.learning-mosaic:is([data-reference-section="231"], [data-reference-section="231d"])[data-reference-section] {
     width: 100%;
     max-width: none;
     margin-inline: 0;
@@ -1186,16 +1186,16 @@ sub, sup {
     border-radius: 0;
     background: #ffce3c !important;
   }
-  body > main > section[data-reference-section="231"] .learning-mosaic__container {
+  body > main > section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__container {
     max-width: none;
   }
-  body > main > section[data-reference-section="231"] .learning-mosaic__viewport {
+  body > main > section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__viewport {
     overflow: hidden;
   }
-  body > main > section[data-reference-section="231"] .learning-mosaic__track {
+  body > main > section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__track {
     will-change: transform;
   }
-  body > main > section.learning-mosaic[data-reference-section="231"] .learning-mosaic__track img {
+  body > main > section.learning-mosaic:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__track img {
     display: block;
     width: 100%;
     height: auto;
@@ -1203,7 +1203,7 @@ sub, sup {
     object-fit: cover;
     border-radius: 12px;
   }
-  body > main > section[data-reference-section="231"] .learning-mosaic__controls button {
+  body > main > section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__controls button {
     width: 48px;
     height: 48px;
     border: 0;
@@ -1211,11 +1211,11 @@ sub, sup {
     color: #172525;
     font-size: 20px;
   }
-  body > main > section[data-reference-section="231"] .learning-mosaic__controls button:focus-visible {
+  body > main > section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__controls button:focus-visible {
     outline: 3px solid #172525;
     outline-offset: 4px;
   }
-  body > main > section[data-reference-section="231"] .learning-mosaic__controls button:disabled {
+  body > main > section:is([data-reference-section="231"], [data-reference-section="231d"]) .learning-mosaic__controls button:disabled {
     opacity: .7;
   }
 }
