@@ -140,7 +140,7 @@
   :is(#academic-path-176, #academic-path-176b) .academic-subject__badge::before {
     position: absolute;
     z-index: -1;
-    inset: 0;
+    inset: -7px;
     background: #e8effd;
     -webkit-mask: var(--academic-badge-source) center / contain no-repeat;
     mask: var(--academic-badge-source) center / contain no-repeat;
