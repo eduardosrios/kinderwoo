@@ -1,5 +1,5 @@
 @media (min-width: 992px) {
-    section[data-reference-section="155"] .parent-progress__open-badge {
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__open-badge {
         display: none;
         position: absolute;
         z-index: 3;
@@ -13,11 +13,11 @@
         pointer-events: none;
     }
 
-    section[data-reference-section="155"] .is-open > .parent-progress__open-badge {
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .is-open > .parent-progress__open-badge {
         display: grid;
     }
 
-    section[data-reference-section="155"] .parent-progress__open-badge::before {
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__open-badge::before {
         position: absolute;
         z-index: -1;
         inset: 0;
@@ -27,18 +27,18 @@
         content: "";
     }
 
-    section[data-reference-section="155"] .parent-progress__open-badge > i {
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__open-badge > i {
         font-size: 26px;
         line-height: 1;
     }
 
-    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(1) { --progress-badge-color: #ffd43d; }
-    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(2) { --progress-badge-color: #ff92bf; }
-    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(3) { --progress-badge-color: #8bddd0; }
-    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(4) { --progress-badge-color: #80b5ff; }
-    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(5) { --progress-badge-color: #c4a1f1; }
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__accordion > :nth-child(1) { --progress-badge-color: #ffd43d; }
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__accordion > :nth-child(2) { --progress-badge-color: #ff92bf; }
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__accordion > :nth-child(3) { --progress-badge-color: #8bddd0; }
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__accordion > :nth-child(4) { --progress-badge-color: #80b5ff; }
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__accordion > :nth-child(5) { --progress-badge-color: #c4a1f1; }
 
-    section[data-reference-section="155"] .parent-progress__label::before {
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__label::before {
         display: inline-block;
         width: 36px;
         height: 36px;
