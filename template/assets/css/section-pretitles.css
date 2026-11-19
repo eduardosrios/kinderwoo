@@ -34,6 +34,17 @@ html body main [data-reference-section][data-reference-section] .section-pretitl
     transform: none !important;
 }
 
+@media (min-width: 992px) {
+    html body main [data-reference-section][data-reference-section] .section-pretitle {
+        text-decoration-line: underline;
+        text-decoration-style: wavy;
+        text-decoration-color: #ffd43d;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 5px;
+        text-decoration-skip-ink: none;
+    }
+}
+
 html body main :is(
     [data-reference-section="H1"], [data-reference-section="76"],
     [data-reference-section="11"], [data-reference-section="58"],
