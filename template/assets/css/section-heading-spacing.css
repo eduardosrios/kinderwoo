@@ -1,0 +1,89 @@
+/* Desktop heading rhythm. Bootstrap retains ownership of layout gutters. */
+@media (min-width: 992px) {
+  /* Keep the raised photo arcs clear of the heading underline. */
+  html body > main > section:is([data-reference-section="87"], [data-reference-section="87b"]) h2 {
+    margin-bottom: 24px;
+  }
+
+  html body > main > section[data-reference-section][data-reference-section]:is(
+    [data-reference-section="83"], [data-reference-section="119"],
+    [data-reference-section="143"], [data-reference-section="226"],
+    [data-reference-section="95"], [data-reference-section="64"],
+    [data-reference-section="155"], [data-reference-section="155b"],
+    [data-reference-section="126"], [data-reference-section="183"],
+    [data-reference-section="152"], [data-reference-section="153"],
+    [data-reference-section="178"], [data-reference-section="178b"]
+  ) header {
+    margin-bottom: 0;
+  }
+
+  html body > main > section[data-reference-section][data-reference-section]:is(
+    [data-reference-section="193"], [data-reference-section="170"],
+    [data-reference-section="144"], [data-reference-section="128"],
+    [data-reference-section="232"], [data-reference-section="214"],
+    [data-reference-section="220"]
+  ) h2 {
+    margin-bottom: 0;
+  }
+
+  html body > main > section[data-reference-section][data-reference-section]:is(
+    [data-reference-section="119"], [data-reference-section="226"],
+    [data-reference-section="183"], [data-reference-section="152"],
+    [data-reference-section="153"], [data-reference-section="139"],
+    [data-reference-section="139b"], [data-reference-section="139c"]
+  ) header h2 {
+    margin-bottom: 24px;
+  }
+
+  html body > main > section[data-reference-section][data-reference-section]:is(
+    [data-reference-section="82"], [data-reference-section="164"],
+    [data-reference-section="183"], [data-reference-section="152"],
+    [data-reference-section="153"], [data-reference-section="139"],
+    [data-reference-section="139b"], [data-reference-section="139c"]
+  ) header > :is(p, span):last-child {
+    margin-bottom: 0;
+  }
+
+  html body > main > section[data-reference-section="82"] header > span,
+  html body > main > section[data-reference-section="164"] header > p,
+  html body > main > section:is([data-reference-section="139"], [data-reference-section="139b"], [data-reference-section="139c"]) header > p {
+    margin-top: 0;
+  }
+
+  html body > main > section[data-reference-section="164"] header h2 {
+    margin-bottom: 24px;
+  }
+
+  html body > main > section[data-reference-section="53"] header {
+    padding-bottom: 24px;
+  }
+
+  html body > main > section[data-reference-section="223"][data-reference-section] .big-gallery__marquee {
+    margin-bottom: 0;
+  }
+
+  html body > main > section[data-reference-section="39"] .learning-connections__superstars,
+  html body > main > section[data-reference-section="39"] .learning-connections__superstars header {
+    margin-bottom: 0;
+  }
+
+  /* Leave clearance for the photos projecting above the orbit wrapper. */
+  html body > main > section:is([data-reference-section="130"], [data-reference-section="130b"], [data-reference-section="130c"]) header {
+    margin-bottom: 48px;
+  }
+
+  html body > main > section[data-reference-section="139"] header {
+    margin-bottom: 0;
+  }
+
+  html body > main > :is(#program-overview, #program-overview-89b, #program-overview-89c) .column-content > span {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* Filters belong to the heading area; keep their two adjacent gaps compact. */
+  html body > main > section[data-reference-section="124"] nav {
+    margin-top: 24px;
+    margin-bottom: 0;
+  }
+}

@@ -110,7 +110,7 @@ body > main > section[data-reference-section="86"] .milestone-learning__card--pr
 body > main > section[data-reference-section="87"].safe-space{padding:8vw 2vw 5vw;background:#fcf8d0;color:#110638}
 body > main > section[data-reference-section="87"] h2{font:800 clamp(3rem,5.2vw,5.6rem)/var(--text-leading) "DM Sans", sans-serif;letter-spacing:0.02em}
 body > main > section[data-reference-section="87"] h2 em{text-decoration-color:#6839ef}
-body > main > section[data-reference-section="87"] .safe-space__grid{max-width:none;gap:4vw;margin-top:35px}
+body > main > section[data-reference-section="87"] .safe-space__grid{max-width:none;gap:4vw;}
 body > main > section[data-reference-section="87"] .safe-space__grid article>i{background:#ffdf00;color:#00715a}
 body > main > section[data-reference-section="87"] .safe-space__grid article:last-child>i{background:#8cddd2;color:#00715a}
 body > main > section[data-reference-section="87"] .safe-space__focus>i{border-color:#fcf8d0;background:#00715a!important;color:#ffe300!important}
@@ -698,4 +698,8 @@ body > main > section[data-reference-section="113"] .button{width:max-content;mi
  body > main > section[data-reference-section="113"] article>div{padding:30px 25px}
  body > main > section[data-reference-section="113"] article img{height:280px}
  body > main > section[data-reference-section="113"] h3{font-size:1.9rem}
+}
+
+@media (max-width: 991.98px) {
+  body > main > section[data-reference-section="87"] .safe-space__grid { margin-top: 35px; }
 }

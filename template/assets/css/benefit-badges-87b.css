@@ -3,7 +3,6 @@
 body > main > section[data-reference-section="87b"].safe-space { padding: 8vw 2vw 5vw; background: rgb(252, 248, 208); color: rgb(17, 6, 56); }
 body > main > section[data-reference-section="87b"] h2 { font: 800 clamp(3rem,5.2vw,5.6rem)/var(--text-leading) "DM Sans", sans-serif; letter-spacing: 0.02em; }
 body > main > section[data-reference-section="87b"] h2 em { text-decoration-color: rgb(104, 57, 239); }
-body > main > section[data-reference-section="87b"] .safe-space__grid { margin-top: 35px; }
 body > main > section[data-reference-section="87b"] .safe-space__grid article > i { background: rgb(255, 223, 0); color: rgb(0, 113, 90); }
 body > main > section[data-reference-section="87b"] .safe-space__grid article:is(:last-child:not(:where(.section-column, .bootstrap-column) > :where(.column-content) > *), :where(.section-column, .bootstrap-column):last-child > :where(.column-content) > *) > i { background: rgb(140, 221, 210); color: rgb(0, 113, 90); }
 body > main > section[data-reference-section="87b"] .safe-space__focus > i { border-color: rgb(252, 248, 208); background: rgb(0, 113, 90) !important; color: rgb(255, 227, 0) !important; }
@@ -168,4 +167,7 @@ body > main > section[data-reference-section="87b"].safe-space { padding: 65px 2
   html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(2) article > i.card-image-mask::after {
     animation: none;
   }
+}
+@media (max-width: 991.98px) {
+  body > main > section[data-reference-section="87b"] .safe-space__grid { margin-top: 35px; }
 }
