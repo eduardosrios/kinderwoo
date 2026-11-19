@@ -53,9 +53,9 @@
         button.style.setProperty('--pill-fill', fill);
         button.style.setProperty('--pill-text', text);
         button.style.setProperty('--pill-border', outline ? style.borderColor : 'transparent');
-        button.style.setProperty('--pill-icon-fill', outline ? style.borderColor : '#fff');
+        button.style.setProperty('--pill-icon-fill', outline ? style.borderColor : paleFill ? text : '#fff');
         const lightOutline = outline && style.borderColor === 'rgb(255, 255, 255)';
-        button.style.setProperty('--pill-icon-color', outline ? lightOutline ? '#263238' : '#fff' : paleFill ? text : fill);
+        button.style.setProperty('--pill-icon-color', outline ? lightOutline ? '#263238' : '#fff' : paleFill ? '#fff' : fill);
         const oldIcon = button.querySelector('i');
         const iconName = oldIcon?.classList.contains('fa-arrow-up-right-from-square')
           ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right';
