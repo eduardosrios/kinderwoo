@@ -4,11 +4,11 @@ html body :is(.site-button-filled, .site-button-outline):is(.site-button-filled,
     display: inline-flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 24px !important;
-    min-height: 70px !important;
+    gap: 18px !important;
+    min-height: 60px !important;
     min-width: max-content !important;
     height: auto !important;
-    padding: 11px 15px 11px 24px !important;
+    padding: 7px var(--site-button-end-padding, 7px) 7px var(--site-button-start-padding, 24px) !important;
     border: 0 solid transparent !important;
     border-radius: 500px !important;
     background: var(--pill-fill, #306fa8) !important;
@@ -27,12 +27,17 @@ html body :is(.site-button-filled, .site-button-outline):is(.site-button-filled,
 }
 
 html body .site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline {
-    height: 70px !important;
-    padding-top: 8.5px !important;
-    padding-bottom: 8.5px !important;
+    height: auto !important;
+    padding: 4px var(--site-button-end-padding, 4px) 4px var(--site-button-start-padding, 21px) !important;
     border: 3px solid var(--pill-border, #306fa8) !important;
     background: transparent !important;
     color: var(--pill-text, #306fa8) !important;
+}
+
+/* Text-only variants keep equal space on both sides without reserving an icon slot. */
+html body :is(.site-button-filled, .site-button-outline):not(:has(> .site-button__icon)) {
+    --site-button-start-padding: 24px;
+    --site-button-end-padding: 24px;
 }
 
 html body :is(.site-button-filled, .site-button-outline):is(.site-button-filled, .site-button-outline):is(.site-button-filled, .site-button-outline):is(.site-button-filled, .site-button-outline) > .site-button__text {
@@ -83,10 +88,10 @@ html body :is(.site-button-filled, .site-button-outline):not(:focus-visible) {
     outline: none !important;
 }
 
-/* Keep the two embedded newsletter inputs aligned with their taller submit buttons. */
+/* Keep embedded newsletter inputs aligned with the standard submit buttons. */
 section[data-reference-section="146"] form:has(.site-button-filled, .site-button-outline),
 section[data-reference-section="194"] form:has(.site-button-filled, .site-button-outline) {
-    min-height: 70px;
+    min-height: 60px;
     height: auto;
 }
 

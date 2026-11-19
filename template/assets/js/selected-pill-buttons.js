@@ -11,6 +11,10 @@
       const caption = document.createElement('span');
       caption.className = 'site-button__text';
       caption.textContent = label;
+      if (!oldIcon) {
+        button.replaceChildren(caption);
+        return;
+      }
       const icon = document.createElement('i');
       icon.className = `site-button__icon fa-solid ${iconName}`;
       icon.setAttribute('aria-hidden', 'true');
