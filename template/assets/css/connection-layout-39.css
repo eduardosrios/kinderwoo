@@ -76,8 +76,8 @@
   }
 
   html body > main > section.learning-connections[data-reference-section="39"] .learning-connections__icons > i:nth-child(3) {
-    right: -22px;
-    --circle-hover-x: 18px;
+    right: -8px;
+    --circle-hover-x: 8px;
     --circle-hover-y: -12px;
   }
 
