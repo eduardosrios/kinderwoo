@@ -42,6 +42,10 @@
     text-align: left;
   }
 
+  #academic-path-176 .academic-tabs button {
+    min-width: 240px;
+  }
+
   :is(#academic-path-176, #academic-path-176b) .academic-tabs__icon {
     display: flex;
     flex: 0 0 32px;
