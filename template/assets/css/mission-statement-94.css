@@ -1,0 +1,28 @@
+@media (min-width: 992px) {
+  html body > main > section.mission-statement[data-reference-section="94"] {
+    padding-inline: 0;
+  }
+
+  html body > main > section[data-reference-section="94"] #mission-statement-title {
+    margin: 0;
+    font-size: clamp(28px, 2.35vw, 36px) !important;
+    font-weight: 700;
+    line-height: 1.6 !important;
+    text-wrap: balance;
+  }
+
+  html body > main > section[data-reference-section="94"] #mission-statement-title img {
+    width: 64px;
+    height: 64px;
+    margin: 0 8px;
+    border-radius: 50%;
+    vertical-align: middle;
+    object-fit: cover;
+  }
+
+  html body > main > section[data-reference-section="94"] #mission-statement-title img:nth-of-type(2) {
+    width: 160px;
+    height: 64px;
+    border-radius: 999px;
+  }
+}
