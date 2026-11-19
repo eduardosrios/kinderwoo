@@ -1,0 +1,19 @@
+@media (min-width: 992px) {
+    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(1) { --progress-badge-color: #ffd43d; }
+    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(2) { --progress-badge-color: #ff92bf; }
+    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(3) { --progress-badge-color: #8bddd0; }
+    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(4) { --progress-badge-color: #80b5ff; }
+    section[data-reference-section="155"] .parent-progress__accordion > :nth-child(5) { --progress-badge-color: #c4a1f1; }
+
+    section[data-reference-section="155"] .parent-progress__label::before {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        margin-right: 10px;
+        vertical-align: -4px;
+        background-color: var(--progress-badge-color);
+        -webkit-mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
+        mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
+        content: "";
+    }
+}
