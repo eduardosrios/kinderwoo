@@ -1,0 +1,16 @@
+/* Portrait testimonial variant. Bootstrap owns layout and gutters. */
+body > main > section[data-reference-section="207b"][data-reference-section] { padding:90px 0; background:#faead9!important; color:#10051b!important; }
+section[data-reference-section="207b"] .parent-feature__quote > i { float:left; margin:14px 16px 0 0; font-size:32px!important; }
+section[data-reference-section="207b"] blockquote { margin:24px 0; font-size:46px!important; font-weight:400; line-height:1.35!important; }
+section[data-reference-section="207b"] blockquote::after { content:"\201d"; font-weight:800; }
+section[data-reference-section="207b"] .parent-feature__quote > p { margin:0; font-size:27px!important; line-height:1.5!important; }
+section[data-reference-section="207b"] .parent-feature__portrait { position:relative; }
+section[data-reference-section="207b"] .parent-feature__portrait > img { display:block; width:100%; height:auto; aspect-ratio:1.52; object-fit:cover; border-radius:18px; }
+section[data-reference-section="207b"] .parent-feature__corner { position:absolute; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:#fff; box-shadow:0 5px 16px rgb(16 5 27 / 12%); font-size:23px; pointer-events:none; }
+section[data-reference-section="207b"] .parent-feature__corner--top-left { top:-18px; left:-18px; color:#35b597; }
+section[data-reference-section="207b"] .parent-feature__corner--top-right { top:-18px; right:-18px; color:#ffd43d; }
+section[data-reference-section="207b"] .parent-feature__corner--bottom-right { bottom:-18px; right:-18px; color:#306fa8; }
+section[data-reference-section="207b"] .parent-feature__visual > div:last-child { display:flex; align-items:center; gap:13px; margin-top:25px; }
+section[data-reference-section="207b"] .parent-feature__visual button { display:grid; place-items:center; flex:0 0 45px; width:45px; height:45px; min-height:0; border:1px solid #10051b; border-radius:50%; background:transparent; color:#10051b; }
+section[data-reference-section="207b"] .parent-feature__visual button + button { background:#10051b; color:#fff; }
+section[data-reference-section="207b"] .parent-feature__visual button i { font-size:21px!important; }
