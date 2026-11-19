@@ -8,7 +8,7 @@ html body :is(.site-button-filled, .site-button-outline):is(.site-button-filled,
     min-height: 60px !important;
     min-width: max-content !important;
     height: auto !important;
-    padding: 7px var(--site-button-end-padding, 7px) 7px var(--site-button-start-padding, 24px) !important;
+    padding: 7px var(--site-button-end-padding, 9px) 7px var(--site-button-start-padding, 24px) !important;
     border: 0 solid transparent !important;
     border-radius: 500px !important;
     background: var(--pill-fill, #306fa8) !important;
@@ -28,7 +28,7 @@ html body :is(.site-button-filled, .site-button-outline):is(.site-button-filled,
 
 html body .site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline {
     height: auto !important;
-    padding: 4px var(--site-button-end-padding, 4px) 4px var(--site-button-start-padding, 21px) !important;
+    padding: 4px var(--site-button-end-padding, 6px) 4px var(--site-button-start-padding, 21px) !important;
     border: 3px solid var(--pill-border, #306fa8) !important;
     background: transparent !important;
     color: var(--pill-text, #306fa8) !important;
