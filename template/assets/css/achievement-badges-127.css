@@ -9,6 +9,17 @@
 
  html body > main > section[data-reference-section="127"] article > i {
   justify-self: center;
+  margin-bottom: 8px;
+  line-height: 1;
+ }
+
+ html body > main > section[data-reference-section="127"] article > strong {
+  line-height: 1.15;
+ }
+
+ html body > main > section[data-reference-section="127"] article > span {
+  margin-top: 8px;
+  line-height: 1.3;
  }
 
  html body > main > section[data-reference-section="127"] article::after {
