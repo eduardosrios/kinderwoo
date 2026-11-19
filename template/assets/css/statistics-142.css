@@ -1,11 +1,11 @@
 /* Photo placement belongs to the statistic content, leaving Bootstrap columns intact. */
 @media (min-width: 992px) {
-  body > main > section.blue-statistics[data-reference-section="142"] .blue-statistics-card {
+  body > main > section.blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card {
     isolation: isolate;
     overflow: visible;
     background: transparent;
   }
-  .blue-statistics[data-reference-section="142"] .blue-statistics-card::before {
+  .blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -14,10 +14,10 @@
     background: #fff;
     pointer-events: none;
   }
-  .blue-statistics[data-reference-section="142"] .blue-statistics-card article {
+  .blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card article {
     position: relative;
   }
-  .blue-statistics[data-reference-section="142"] .blue-statistics-photo {
+  .blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-photo {
     position: absolute;
     top: -212px;
     left: 50%;
@@ -33,7 +33,7 @@
     mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
     transform: translateX(-50%);
   }
-  .blue-statistics[data-reference-section="142"] .blue-statistics-card article > :is(i, strong, span) {
+  .blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card article > :is(i, strong, span) {
     position: relative;
     z-index: 1;
   }

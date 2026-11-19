@@ -1,0 +1,40 @@
+/* Keep the original desktop layout; only the colored icon surfaces differ. */
+@media (min-width: 992px) {
+  body > main > section.blue-statistics[data-reference-section="142b"] {
+    min-height: 31.7vw;
+    padding: 12.5vw 0 2.2vw;
+    background: #5c91fa;
+    color: #131940;
+  }
+  body > main > section[data-reference-section="142b"] .blue-statistics-card {
+    margin-top: 3vw;
+    min-height: 14vw;
+    padding: 1.6vw calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+  }
+  body > main > section[data-reference-section="142b"] .blue-statistics-card article {
+    --statistic-badge-color: #ed328c;
+    border-color: #eee;
+  }
+  section[data-reference-section="142b"] .bootstrap-column:nth-child(2) article { --statistic-badge-color: #ffb800; }
+  section[data-reference-section="142b"] .bootstrap-column:nth-child(3) article { --statistic-badge-color: #a7cf35; }
+  section[data-reference-section="142b"] .bootstrap-column:nth-child(4) article { --statistic-badge-color: #9e64dc; }
+  body > main > section[data-reference-section="142b"] .blue-statistics-card i {
+    position: relative;
+    isolation: isolate;
+    width: 4.5vw;
+    height: 4.5vw;
+    margin-bottom: .8vw;
+    border-radius: 0;
+    background: transparent;
+  }
+  section[data-reference-section="142b"] .blue-statistics-card i::after {
+    position: absolute;
+    z-index: -1;
+    inset: -6px;
+    background: var(--statistic-badge-color);
+    -webkit-mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
+    mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
+    content: "";
+  }
+  body > main > section[data-reference-section="142b"] .blue-statistics-card span { font-size: max(16px, 1.15vw); }
+}
