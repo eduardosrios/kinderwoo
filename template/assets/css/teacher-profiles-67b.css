@@ -1,0 +1,74 @@
+/* Circular teacher profiles, independent of the original profile layout. */
+html body > main > section[data-reference-section="67b"].guiding-hands {
+  padding: 72px 0 64px;
+  background: #fff;
+  color: #30302c;
+}
+section[data-reference-section="67b"] header {
+  max-width: 650px;
+}
+section[data-reference-section="67b"] h2 {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+section[data-reference-section="67b"] header > span {
+  color: #808080;
+}
+section[data-reference-section="67b"] .guiding-hands__grid {
+  margin-top: 32px;
+}
+section[data-reference-section="67b"] .guiding-hands__grid article {
+  --teacher-color: #e88fbd;
+  position: relative;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+section[data-reference-section="67b"] .guiding-hands__teacher--pink { --teacher-color: #a9c73d !important; }
+section[data-reference-section="67b"] .guiding-hands__teacher--lemon { --teacher-color: #e9c13c !important; }
+section[data-reference-section="67b"] .guiding-hands__teacher--coral { --teacher-color: #ed837b !important; }
+section[data-reference-section="67b"] .guiding-hands__teacher--aqua { --teacher-color: #58bbc3 !important; }
+section[data-reference-section="67b"] .guiding-hands__grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: none;
+}
+section[data-reference-section="67b"] .guiding-hands__grid h3 {
+  position: relative;
+  z-index: 2;
+  margin: -24px 0 0;
+  padding: 16px 8px;
+  border: 8px solid var(--teacher-color);
+  border-radius: 500px;
+  background: #fff;
+  color: #30302c;
+  font-size: 19px !important;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: rotate(-8deg);
+}
+section[data-reference-section="67b"] .guiding-hands__grid article > p {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: max-content;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 500px;
+  background: var(--teacher-color);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: none;
+  writing-mode: horizontal-tb;
+  transform: translate(-50%, -50%) rotate(-20deg);
+}
