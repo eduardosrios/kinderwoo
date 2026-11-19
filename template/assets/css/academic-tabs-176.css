@@ -92,4 +92,88 @@
   #academic-path-176 .academic-subjects > a {
     margin-top: 24px;
   }
+
+  #academic-path-176 .academic-stage[hidden] {
+    display: none;
+  }
+
+  #academic-path-176 .academic-stage > h3 {
+    position: relative;
+    margin: 0 0 44px;
+    color: #101c54;
+    font-size: clamp(27px, 2.9vw, 44px);
+    font-weight: 800;
+    text-align: center;
+  }
+
+  #academic-path-176 .academic-stage > h3::after {
+    position: absolute;
+    bottom: -17px;
+    left: 46%;
+    width: 8%;
+    height: 3px;
+    background: #f1a318;
+    content: "";
+  }
+
+  #academic-path-176 .academic-subject {
+    text-align: left;
+  }
+
+  #academic-path-176 .academic-subject__badge {
+    --academic-badge-source: url("../images/benefit-badge-4699201.png");
+    position: relative;
+    display: grid;
+    width: 112px;
+    height: 112px;
+    margin-bottom: 24px;
+    place-items: center;
+    isolation: isolate;
+  }
+
+  #academic-path-176 .academic-subject__badge::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #e8effd;
+    -webkit-mask: var(--academic-badge-source) center / contain no-repeat;
+    mask: var(--academic-badge-source) center / contain no-repeat;
+    content: "";
+  }
+
+  #academic-path-176 .academic-subject__badge > i.card-image-mask {
+    display: grid;
+    margin: 0;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    background: transparent;
+    color: #2454ce;
+    font-size: 48px !important;
+  }
+
+  #academic-path-176 .academic-subject h4 {
+    margin: 0 0 12px;
+    font-size: 28px !important;
+  }
+
+  #academic-path-176 .academic-subject li {
+    font-size: 18px !important;
+    line-height: 1.8;
+  }
+
+  #academic-path-176 .academic-stage > a {
+    display: flex;
+    width: fit-content;
+    margin: 24px auto 0;
+    padding: 15px 30px;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #2455dc;
+    border-radius: 4px;
+    color: #2455dc;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+  }
 }
