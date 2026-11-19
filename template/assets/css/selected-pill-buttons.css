@@ -1,0 +1,92 @@
+/* Scoped to the explicitly selected horizontal buttons; other controls retain their design. */
+html body .selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    min-height: 70px !important;
+    min-width: max-content !important;
+    height: auto !important;
+    padding: 11px 15px 11px 24px !important;
+    border: 0 solid transparent !important;
+    border-radius: 500px !important;
+    background: var(--pill-fill) !important;
+    color: var(--pill-text) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.02em !important;
+    text-align: left !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    white-space: normal !important;
+    vertical-align: middle;
+}
+
+html body .selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button--outline {
+    border: 1.5px solid var(--pill-border) !important;
+    background: transparent !important;
+}
+
+html body .selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button > .selected-pill-button__text {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    font: inherit !important;
+    letter-spacing: inherit !important;
+    text-align: inherit !important;
+}
+
+html body .selected-pill-button > .selected-pill-button__icon {
+    position: static !important;
+    display: grid !important;
+    flex: 0 0 46px !important;
+    place-items: center !important;
+    width: 46px !important;
+    height: 46px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: var(--pill-icon-fill) !important;
+    color: var(--pill-icon-color) !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+/* Keep the two embedded newsletter inputs aligned with their taller submit buttons. */
+section[data-reference-section="146"] form:has(.selected-pill-button),
+section[data-reference-section="194"] form:has(.selected-pill-button) {
+    min-height: 70px;
+    height: auto;
+}
+
+section[data-reference-section="146"] form:has(.selected-pill-button) input,
+section[data-reference-section="194"] form:has(.selected-pill-button) input {
+    min-width: 0;
+}
+
+/* Reserve room for the enlarged CTA inside this previously fixed-height promotion. */
+html body main section.treat-offer[data-reference-section="196"] > .wrapper:has(.selected-pill-button) {
+    height: 464px !important;
+}
+
+html body main section.treat-offer[data-reference-section="196"] > .wrapper:has(.selected-pill-button) img,
+html body main section.treat-offer[data-reference-section="196"] > .wrapper:has(.selected-pill-button) .treat-offer__overlay {
+    height: 100% !important;
+}
