@@ -8,7 +8,7 @@
   html body > main > section[data-reference-section][data-reference-section]:is(
     [data-reference-section="83"], [data-reference-section="119"],
     [data-reference-section="143"], [data-reference-section="226"],
-    [data-reference-section="95"], [data-reference-section="64"],
+    :is([data-reference-section="95"], [data-reference-section="95c"]), [data-reference-section="64"],
     [data-reference-section="155"], [data-reference-section="155b"],
     [data-reference-section="126"], [data-reference-section="183"],
     [data-reference-section="152"], [data-reference-section="153"],

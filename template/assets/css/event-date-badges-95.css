@@ -1,5 +1,5 @@
 @media (min-width: 992px) {
-    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__item time {
+    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__item time {
         position: relative;
         isolation: isolate;
         box-sizing: border-box;
@@ -17,7 +17,7 @@
         line-height: 1.1;
     }
 
-    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__item time::before {
+    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__item time::before {
         position: absolute;
         z-index: -1;
         inset: 0;
@@ -28,17 +28,17 @@
         content: "";
     }
 
-    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__item time small {
+    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__item time small {
         margin: 0 0 4px;
         font-size: clamp(16px, 1.35vw, 20px);
         line-height: 1.3;
     }
 
-    section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__item--pink { --event-date-color: #ee9cae; }
-    section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__item--gold { --event-date-color: #49a789; }
-    section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__item--blue { --event-date-color: #4f8dcc; }
+    section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__item--pink { --event-date-color: #ee9cae; }
+    section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__item--gold { --event-date-color: #49a789; }
+    section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__item--blue { --event-date-color: #4f8dcc; }
 
-    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__visual {
+    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__visual {
         display: flex;
         align-items: center;
         padding: 0;
@@ -47,7 +47,7 @@
         background: transparent;
     }
 
-    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__visual time {
+    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__visual time {
         z-index: 2;
         flex: 0 0 auto;
         width: min(196px, 56%);
@@ -55,7 +55,7 @@
         padding: clamp(24px, 2.4vw, 36px);
     }
 
-    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"]) .school-events__visual img {
+    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__visual img {
         position: relative;
         z-index: 1;
         flex: 0 0 auto;
