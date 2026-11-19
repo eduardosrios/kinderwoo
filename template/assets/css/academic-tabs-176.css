@@ -84,6 +84,7 @@
   :is(#academic-path-176, #academic-path-176b) .academic-subjects li::before {
     top: 18px;
     border-radius: 50%;
+    line-height: 26px;
   }
 
   :is(#academic-path-176, #academic-path-176b) .academic-subjects li small {
