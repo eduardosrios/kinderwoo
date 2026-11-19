@@ -22,6 +22,25 @@
   html body > main > section.emotion-checkin[data-reference-section="150b"] aside > i { right: 8px; }
   html body > main > section.emotion-checkin[data-reference-section="150b"] aside > i:last-child { color: #a64af8; }
 
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) aside {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 24px;
+    border-radius: 50%;
+    text-align: center;
+    transform: none;
+  }
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) aside > div { width: 100%; }
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) aside h3 { margin-bottom: 12px; }
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) aside > i:first-child { top: -12px; right: 8px; }
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) aside > i:last-child { bottom: -4px; right: 12px; }
+
   section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-happy { --emotion-color: #ff3b00; }
   section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-stressed { --emotion-color: #ff64be; }
   section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-lost { --emotion-color: #a65af9; }
