@@ -847,6 +847,20 @@ sub, sup {
 
 /* Place teacher ribbons across the top edge of each portrait. */
 @media (min-width: 992px) {
+  body > main > section[data-reference-section="67"].guiding-hands .guiding-hands__grid img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  body > main > section[data-reference-section="67"].guiding-hands .guiding-hands__grid h3 {
+    font-size: 19px !important;
+  }
+  body > main > section[data-reference-section="67"].guiding-hands .guiding-hands__teacher--aqua h3 {
+    border-color: #58bbc3;
+  }
+  body > main > section[data-reference-section="67"].guiding-hands .guiding-hands__teacher--aqua > p {
+    background: #58bbc3;
+  }
   body > main > section[data-reference-section="67"].guiding-hands .guiding-hands__grid article > p {
     top: 0;
     right: auto;
@@ -854,6 +868,8 @@ sub, sup {
     width: max-content;
     margin: 0;
     padding: 6px 16px;
+    font-size: 18px;
+    font-weight: 600;
     writing-mode: horizontal-tb;
     white-space: nowrap;
     transform: translate(-50%, -50%) rotate(-20deg);
