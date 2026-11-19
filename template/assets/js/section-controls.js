@@ -254,6 +254,12 @@
     };
   });
 
+  sourceMap['187'] = {
+    c: '../dermatology/referencias/references-used/body-content/section 187/cutted-section/cutted-01.jpg',
+    o: '../dermatology/referencias/references-used/body-content/section 187/cutted-section/cutted-01.jpg',
+    hasOriginal: false,
+    omitOriginal: true
+  };
   sourceMap['179'] = {
     c: '../dermatology/referencias/references-used/body-content/section 179/cutted-section/cutted-01.jpg',
     o: '../dermatology/referencias/references-used/body-content/section 70/original/top 44 - behance-069-body-02-249655827-wordpress-website-design-for-dermatology-skincare-c9716ffbdb.webp',
@@ -465,7 +471,9 @@ sourceMap['176b'] = { ...sourceMap['176'] };
           for (let x = left; x <= right; x += 12) positions.push([x,y]);
         }
       }
-      const position = positions.find(([x,y]) => !overlaps(x,y,width,height,interactive) && !overlaps(x,y,width,height,text));
+      const position = target.dataset.referenceSection === '187'
+        ? [right, middle]
+        : positions.find(([x,y]) => !overlaps(x,y,width,height,interactive) && !overlaps(x,y,width,height,text));
       if (!position) continue;
       controls.style.setProperty('display', 'grid', 'important');
       controls.style.setProperty('gap', `${gap}px`, 'important');

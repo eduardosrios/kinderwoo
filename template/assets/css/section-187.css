@@ -1,0 +1,84 @@
+.transformation-editorial-187 { background:#fbfcfa; color:#263136; }
+.transformation-editorial-187__hero { position:relative; min-height:44.6rem; overflow:hidden; }
+.transformation-editorial-187__copy { position:absolute; z-index:2; top:5.7rem; left:6.5%; width:39%; }
+.transformation-editorial-187 h2 { margin:0 0 .5rem; font-size:clamp(2.6rem,3.6vw,4rem); font-weight:700; letter-spacing:-.07em; line-height:1.05; }
+.transformation-editorial-187__copy p { max-width:36rem; margin:0; color:inherit; font-size:1.15rem; line-height:1.35; }
+.transformation-editorial-187__treatments { position:absolute; z-index:3; top:23.9rem; left:6.5%; display:grid; width:calc(22.5rem + 35px); --step:37px; }
+.transformation-editorial-187__treatments a { position:relative; z-index:3; display:flex; box-sizing:border-box; width:calc(100% - var(--shrink, 0px)); height:70px; align-items:center; justify-content:space-between; padding:0 14px 0 24px; background:#e18a94; color:#fff; font:500 1.18rem/1.4 "DM Sans", sans-serif; text-decoration:none; box-shadow:5px 5px 30px rgba(0,0,0,0.1); transition:background-color 300ms ease; }
+#transformation-editorial-187 .transformation-editorial-187__treatments a { line-height:1.4 !important; }
+.transformation-editorial-187__treatments a:nth-child(2){z-index:2;--shrink:var(--step)}.transformation-editorial-187__treatments a:nth-child(3){z-index:1;--shrink:calc(var(--step) + var(--step))}.transformation-editorial-187__treatments a:nth-child(4){z-index:0;--shrink:calc(var(--step) + var(--step) + var(--step))}
+.transformation-editorial-187__treatments a:first-child,.transformation-editorial-187__treatments a.is-active{background:#263136}
+.transformation-editorial-187__treatments[data-active] a:first-child:not(.is-active){background:#e18a94}
+.transformation-editorial-187__treatments a i { position:relative; z-index:1; display:grid; width:46px; height:46px; flex:0 0 46px; place-items:center; border-radius:50% !important; background:transparent; color:#e18a94; font-size:18px; transition:color 300ms ease; }
+.transformation-editorial-187__treatments a:not(.is-active) i { visibility:hidden; }
+.transformation-editorial-187__arrow-badge { position:absolute; top:50%; right:15px; width:44px; height:44px; background:#fff; -webkit-mask-image:url("../images/dermatology-187-badge.svg"); mask-image:url("../images/dermatology-187-badge.svg"); -webkit-mask-position:center; mask-position:center; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-size:contain; mask-size:contain; opacity:0; translate:0 -50%; rotate:var(--badge-turn, 0deg); scale:.78; transition:opacity 300ms ease,scale 500ms ease-in-out,rotate 1200ms ease-in-out; pointer-events:none; }
+.transformation-editorial-187__treatments a.is-active .transformation-editorial-187__arrow-badge { opacity:1; }
+.transformation-editorial-187__arrow-badge.is-expanded,
+.transformation-editorial-187__treatments a:first-child .transformation-editorial-187__arrow-badge { scale:1; }
+@media (prefers-reduced-motion: reduce) {
+  #transformation-editorial-187 .transformation-editorial-187__arrow-badge { transition-duration:300ms,500ms,1200ms !important; }
+}
+.transformation-editorial-187__treatments a:first-child i,.transformation-editorial-187__treatments a.is-active i { color:#263136; }
+.transformation-editorial-187__treatments[data-active] a:first-child:not(.is-active) i { color:#e18a94; }
+.transformation-editorial-187__showcases-link { position:relative; z-index:3; align-self:flex-start; margin:24px 0 0 24px; color:#263136; font:500 18px/1.4 "DM Sans", sans-serif; text-decoration-line:underline; text-decoration-style:dotted; text-underline-offset:6px; }
+.transformation-editorial-187__showcases-marker { position:absolute; top:50%; left:-24px; width:6px; height:6px; background:#263136; transform:translateY(-50%); pointer-events:none; }
+.transformation-editorial-187__showcases-link:hover { color:#b85565; }
+.transformation-editorial-187__showcases-link:focus-visible { outline:2px solid #263136; outline-offset:4px; }
+.transformation-editorial-187__hero-image { position:absolute; top:0; right:0; width:61.5%; height:100%; margin:0; overflow:hidden; }
+.transformation-editorial-187__mask-defs { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
+.transformation-editorial-187__portrait-mask { position:absolute; inset:0; }
+.transformation-editorial-187__portrait-ring { position:absolute; z-index:400; top:50%; left:50%; width:264px; height:264px; border:40px solid #263136; border-radius:500px !important; opacity:.2; box-shadow:0 0 30px #fff; transform:translate(-50%,-50%); pointer-events:none; }
+.transformation-editorial-187__hero-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; opacity:0; transition:opacity 300ms ease; }
+.transformation-editorial-187__hero-image img.is-visible { opacity:1; }
+.transformation-editorial-187__arc-text { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; fill:#fff; font:600 21px/1 "DM Sans", sans-serif; letter-spacing:.15em; transform-origin:50% 50%; animation:transformation-editorial-187-arc-spin 20s linear infinite !important; }
+.transformation-editorial-187__arc-content { transform-box:view-box; transform-origin:50% 50%; transform:rotate(30deg) scale(.78); }
+.transformation-editorial-187__arc-text textPath { dominant-baseline:middle; }
+@keyframes transformation-editorial-187-arc-spin {
+  from { transform:rotate(0deg); }
+  to { transform:rotate(-360deg); }
+}
+.dermwoo-type-scale-ready .transformation-editorial-187__arc-text textPath { font-size:22px !important; font-weight:600; letter-spacing:0.5em; }
+.transformation-editorial-187__play { position:absolute; z-index:2; top:15rem; left:65%; display:grid; width:9rem; height:9rem; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.24); color:#263136; font-size:3.1rem; box-shadow:0 0 0 1rem rgba(255,255,255,.14),0 0 0 1rem rgba(255,255,255,.09); }
+.transformation-editorial-187__play-badge { position:absolute; inset:0; background:#fff; -webkit-mask:url("../images/dermatology-187-badge.svg") center / contain no-repeat; mask:url("../images/dermatology-187-badge.svg") center / contain no-repeat; pointer-events:none; }
+.transformation-editorial-187__play i { position:relative; z-index:1; }
+@media(min-width:901px){
+  .transformation-editorial-187__hero{--portrait-radius:clamp(14rem,19vw,16rem);overflow:visible}
+  .transformation-editorial-187__hero-image{top:50%;right:0;width:calc(var(--portrait-radius) + var(--portrait-radius));height:calc(var(--portrait-radius) + var(--portrait-radius));border-radius:50%;transform:translateY(-50%);overflow:visible}
+  .transformation-editorial-187__play{top:50%;right:var(--portrait-radius);left:auto;transform:translate(50%,-50%)}
+  .transformation-editorial-187__hero-image {
+    border-radius: 0;
+  }
+  .transformation-editorial-187__portrait-mask {
+    inset:-6.25%;
+    -webkit-mask: url("#transformation-editorial-187-photo-mask");
+    mask: url("#transformation-editorial-187-photo-mask");
+  }
+}
+@media(max-width:900px){.transformation-editorial-187__hero{min-height:calc(55rem + 100px)}.transformation-editorial-187__copy{top:3rem;left:1.5rem;width:calc(100% - 3rem)}.transformation-editorial-187__hero-image{top:16rem;width:100%;height:28rem}.transformation-editorial-187__arc-text{display:none}.transformation-editorial-187__treatments{top:43rem;left:1.5rem}.transformation-editorial-187__play{top:28rem;left:50%;transform:translateX(-50%)}}
+@media (min-width: 901px) and (max-width: 991.98px) {
+  .transformation-editorial-187 { padding-right: .75rem; padding-left: .75rem; }
+  .transformation-editorial-187 > .container.section-bootstrap-container { max-width: none; }
+  .transformation-editorial-187__hero { --portrait-radius: 13.5rem; }
+}
+@media (min-width: 901px) {
+  .transformation-editorial-187__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5.7rem 0 4rem;
+  }
+  .transformation-editorial-187 h2 { margin-bottom: .5rem; white-space: nowrap; }
+  .transformation-editorial-187__copy { position: relative; top: auto; left: auto; width: 48%; }
+  .transformation-editorial-187__treatments { position: relative; top: auto; left: auto; margin-top: 1rem; }
+}
+
+@media (max-width: 900px) {
+  .transformation-editorial-187__treatments { width: min(calc(22.5rem + 35px), calc(100% - 1.5rem)); }
+  .transformation-editorial-187__showcases-link { position:absolute; top:calc(43rem + 210px + 24px); left:calc(1.5rem + 24px); margin:0; }
+}
+
+/* Keep the showcase typography consistent with Kinderwoo. */
+#transformation-editorial-187 { padding: 0; background: #fbfcfa !important; }
+#transformation-editorial-187 h2 { margin: 0 0 8px; color: #263136; font-size: clamp(2.6rem, 3.6vw, 4rem); font-weight: 700; line-height: 1.2; letter-spacing: 0.02em; }
+#transformation-editorial-187 .transformation-editorial-187__copy p { font-size: 1.18rem; line-height: 1.8; }
+#transformation-editorial-187 .transformation-editorial-187__arc-text textPath { font-family: "DM Sans", sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.5em; }
