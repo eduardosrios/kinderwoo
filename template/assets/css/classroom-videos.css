@@ -53,3 +53,15 @@
 .classroom-video-gallery__choice i { margin-right: 8px; }
 .classroom-video-gallery__external { display: inline-block; margin-top: 16px; color: #306fa8; font-weight: 700; }
 .classroom-video-gallery :is(button, a):focus-visible { outline: 3px solid #f6ce24; outline-offset: 3px; }
+
+.classroom-peek-play-label { display: none; }
+@media (min-width: 992px) {
+  section.classroom-peek .classroom-peek-play-label {
+    display: inline-block;
+    margin-left: 12px;
+    color: #306fa8;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
