@@ -281,6 +281,7 @@
   sourceMap['150b'] = { ...sourceMap['150'] };
   sourceMap['107b'] = { ...sourceMap['107'] };
   sourceMap['107c'] = { ...sourceMap['107'] };
+  sourceMap['95b'] = { ...sourceMap['95'] };
 
   const localRoot = 'http://localhost/templates/childcare/';
   const selectedNumbers = [];
