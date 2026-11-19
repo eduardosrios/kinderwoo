@@ -75,15 +75,15 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: #fff;
+    background: transparent;
     place-items: center;
     z-index: 1;
   }
   html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-face > i {
     display: block;
     margin: 0;
-    color: #172525;
-    font-size: 26px;
+    color: #fff;
+    font-size: 31px;
     line-height: 1;
     transform: none;
   }
