@@ -1,0 +1,82 @@
+@media (min-width: 992px) {
+  html body > main > section.emotion-checkin[data-reference-section="150b"] {
+    padding: 4.3vw 0 7vw;
+    background: #fff4e9;
+    color: #000;
+  }
+  section[data-reference-section="150b"] h2 {
+    font-size: max(16px, 3.6vw);
+    font-weight: 900;
+  }
+  section[data-reference-section="150b"] h2 i { color: #a64af8; }
+  section[data-reference-section="150b"] header h3 { font-size: max(16px, 1.55vw); }
+  section[data-reference-section="150b"] header p { font-size: max(16px, 1.4vw); }
+  html body > main > section.emotion-checkin[data-reference-section="150b"] aside {
+    margin-inline: 6px;
+    min-height: 16vw;
+    padding: 2.5vw;
+    border-radius: 1vw;
+    background: #e8cafa;
+    box-shadow: none;
+  }
+  html body > main > section.emotion-checkin[data-reference-section="150b"] aside > i { right: 8px; }
+  html body > main > section.emotion-checkin[data-reference-section="150b"] aside > i:last-child { color: #a64af8; }
+
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-happy { --emotion-color: #ff3b00; }
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-stressed { --emotion-color: #ff64be; }
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-lost { --emotion-color: #a65af9; }
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-calm { --emotion-color: #9edb7a; }
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-tired { --emotion-color: #ffe100; }
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-angry { --emotion-color: #ff3b00; }
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-sad { --emotion-color: #bb72fa; }
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-other { --emotion-color: #ecdccc; }
+
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-shape {
+    position: relative;
+    display: grid;
+    width: 132px;
+    height: 106px;
+    margin: 0 auto 12px;
+    place-items: center;
+    transition: transform 200ms ease;
+  }
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-shape__cloud {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    margin: 0;
+    place-items: center;
+    color: var(--emotion-color);
+    font-size: 106px;
+    transform: none;
+  }
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-face {
+    position: relative;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    place-items: center;
+    z-index: 1;
+  }
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-face > i {
+    display: block;
+    margin: 0;
+    color: #172525;
+    font-size: 26px;
+    line-height: 1;
+    transform: none;
+  }
+  html body > main > section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) button:is(:hover, :focus-visible) .emotion-shape { transform: translateY(-6px); }
+  html body > main > section.emotion-checkin[data-reference-section="150b"] .emotion-shape { height: 132px; }
+  html body > main > section.emotion-checkin[data-reference-section="150b"] .emotion-shape::before {
+    position: absolute;
+    inset: 0;
+    background: var(--emotion-color);
+    -webkit-mask: url("../images/benefit-badge-11618698.png") center / contain no-repeat;
+    mask: url("../images/benefit-badge-11618698.png") center / contain no-repeat;
+    content: "";
+  }
+  html body > main > section.emotion-checkin[data-reference-section="150b"] .emotion-shape__cloud { display: none; }
+}
