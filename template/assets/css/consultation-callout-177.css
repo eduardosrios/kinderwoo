@@ -1,0 +1,14 @@
+@media (min-width: 992px) {
+    html body > main > section.consultation-callout[data-reference-section="177"] > .section-container > .section-row > .section-column:first-child > .column-content > i.fa-calendar-days {
+        color: #edaa18;
+        font-size: 44px !important;
+    }
+
+    html body > main > section[data-reference-section="177"] .section-row > .section-column > .column-content > a {
+        box-sizing: border-box;
+        height: 56px;
+        min-height: 56px;
+        padding: 0 28px;
+        line-height: 1.2;
+    }
+}
