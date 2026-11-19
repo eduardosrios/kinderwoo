@@ -50,6 +50,6 @@
   }
 
   #academic-path-176b .academic-stage > h3 {
-    margin-top: calc(var(--academic-tab-diameter) / 2 - 36px);
+    margin-top: calc(var(--academic-tab-diameter) / 2 - 12px);
   }
 }

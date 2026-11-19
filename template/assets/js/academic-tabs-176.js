@@ -79,7 +79,9 @@
     const arrow = element('i', 'site-button__icon fa-solid fa-arrow-right');
     arrow.setAttribute('aria-hidden', 'true');
     link.append(arrow);
-    panel.append(row, link);
+    const footer = element('div', 'academic-stage__footer');
+    footer.append(link);
+    panel.append(row, footer);
     return panel;
   });
   if (sectionNumber === '176b') {
