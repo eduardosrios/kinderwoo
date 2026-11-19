@@ -19,12 +19,12 @@
   }
   .blue-statistics[data-reference-section="142"] .blue-statistics-photo {
     position: absolute;
-    top: -176px;
+    top: -200px;
     left: 50%;
     z-index: -1;
     display: block;
-    width: 220px;
-    height: 220px;
+    width: 244px;
+    height: 244px;
     max-width: none;
     border-radius: 0;
     object-fit: cover;
