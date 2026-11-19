@@ -708,3 +708,17 @@ body > main > section[data-reference-section="229"][data-reference-section] deta
  :is(body > footer[data-reference-section="F1"][data-reference-section],body > footer[data-reference-section="F2"][data-reference-section]) .footer-section__nav a{height:auto!important;min-height:0!important}
  :is(body > footer[data-reference-section="F1"][data-reference-section],body > footer[data-reference-section="F2"][data-reference-section]) .footer-section__bottom a{height:auto!important;min-height:0!important}
 }
+
+@media (min-width: 992px) {
+ body > main > section[data-reference-section="207"][data-reference-section] blockquote {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  line-height: 1.35 !important;
+ }
+ body > main > section[data-reference-section="207"][data-reference-section] .parent-feature__quote > i {
+  margin-top: 14px;
+ }
+ body > main > section[data-reference-section="207"][data-reference-section] .parent-feature__quote > p {
+  line-height: 1.5 !important;
+ }
+}
