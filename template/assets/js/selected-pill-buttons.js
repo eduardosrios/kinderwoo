@@ -6,6 +6,11 @@
     191: ['Book A Sitter'],
     11: ['View All'],
     83: ['View All Programs'],
+    119: ['Our Classes', 'More Details'],
+    183: ['Let’s Get Started'],
+    130: ['Explore Our Programs'],
+    '130b': ['Explore Our Programs'],
+    '130c': ['Explore Our Programs'],
     143: ['Join This Class'],
     193: ['More Cool Classes'],
     95: ['View All Events', 'View Details'],
@@ -50,15 +55,19 @@
         const text = style.color;
         const outline = fill === 'transparent' || fill === 'rgba(0, 0, 0, 0)';
         const paleFill = fill === 'rgb(255, 255, 255)';
+        const oldIcon = button.querySelector('i');
+        const oldIconFill = oldIcon ? getComputedStyle(oldIcon).backgroundColor : 'transparent';
+        const hasIconFill = oldIconFill !== 'transparent' && oldIconFill !== 'rgba(0, 0, 0, 0)';
         button.style.setProperty('--pill-fill', fill);
         button.style.setProperty('--pill-text', text);
         button.style.setProperty('--pill-border', outline ? style.borderColor : 'transparent');
-        button.style.setProperty('--pill-icon-fill', outline ? style.borderColor : paleFill ? text : '#fff');
+        button.style.setProperty('--pill-icon-fill', outline ? style.borderColor : paleFill ? hasIconFill ? oldIconFill : text : '#fff');
         const lightOutline = outline && style.borderColor === 'rgb(255, 255, 255)';
         button.style.setProperty('--pill-icon-color', outline ? lightOutline ? '#263238' : '#fff' : paleFill ? '#fff' : fill);
-        const oldIcon = button.querySelector('i');
         const iconName = oldIcon?.classList.contains('fa-arrow-up-right-from-square')
-          ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right';
+          ? 'fa-arrow-up-right-from-square'
+          : oldIcon?.classList.contains('fa-graduation-cap') ? 'fa-graduation-cap'
+          : oldIcon?.classList.contains('fa-envelope') ? 'fa-envelope' : 'fa-arrow-right';
         const caption = document.createElement('span');
         caption.className = 'selected-pill-button__text';
         caption.textContent = label;
