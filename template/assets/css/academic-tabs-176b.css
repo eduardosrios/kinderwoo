@@ -34,6 +34,15 @@
 
   #academic-path-176b .academic-subjects {
     margin-top: calc(var(--academic-tab-diameter) / -2);
-    padding-top: calc(var(--academic-tab-diameter) / 2 + 24px);
+    padding: 24px;
+  }
+
+  #academic-path-176b .academic-subjects__inner {
+    border: 12px solid #e8effd;
+    padding: 24px;
+  }
+
+  #academic-path-176b .academic-stage > h3 {
+    margin-top: calc(var(--academic-tab-diameter) / 2 - 36px);
   }
 }

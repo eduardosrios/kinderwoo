@@ -80,7 +80,13 @@
     panel.append(row, link);
     return panel;
   });
-  viewport.replaceChildren(...panels);
+  if (sectionNumber === '176b') {
+    const inner = element('div', 'academic-subjects__inner');
+    inner.append(...panels);
+    viewport.replaceChildren(inner);
+  } else {
+    viewport.replaceChildren(...panels);
+  }
   tabs.forEach((tab, index) => {
     tab.id = `academic-tab-${sectionNumber}-${index}`;
     tab.setAttribute('aria-controls', panels[index].id);
