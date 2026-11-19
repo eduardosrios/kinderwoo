@@ -50,6 +50,10 @@
     transform: rotate(10deg);
   }
 
+  html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) .enrol-cta__photos > .bootstrap-column:first-child img {
+    translate: 16px -16px;
+  }
+
   /* Each image can use a different local badge without changing the grid. */
   html body > main > section.enrol-cta[data-reference-section="107c"] :is(.enrol-cta__photos img, .enrol-cta__feature) {
     border: 0;
