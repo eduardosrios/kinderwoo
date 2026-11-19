@@ -46,12 +46,18 @@
     stage.subjects.forEach(([title, items]) => {
       const column = element('div', 'col-lg-4 bootstrap-column');
       const wrapper = element('div', 'column-content');
-      const subject = element('div', 'academic-subject');
+      const subject = element('div', 'row g-4 academic-subject');
+      const iconColumn = element('div', 'col-lg-4');
+      const iconWrapper = element('div', 'column-content');
+      const dataColumn = element('div', 'col-lg-8');
+      const dataWrapper = element('div', 'column-content');
       const badge = element('div', 'academic-subject__badge');
       badge.setAttribute('aria-hidden', 'true');
       const icon = element('i', 'fa-solid fa-book-open card-image-mask');
       badge.append(icon);
-      subject.append(badge, element('h4', '', title));
+      iconWrapper.append(badge);
+      iconColumn.append(iconWrapper);
+      dataWrapper.append(element('h4', '', title));
       const list = element('ul');
       items.forEach(item => {
         const [label, detail] = Array.isArray(item) ? item : [item];
@@ -59,7 +65,9 @@
         if (detail) li.append(element('small', '', detail));
         list.append(li);
       });
-      subject.append(list);
+      dataWrapper.append(list);
+      dataColumn.append(dataWrapper);
+      subject.append(iconColumn, dataColumn);
       wrapper.append(subject);
       column.append(wrapper);
       row.append(column);

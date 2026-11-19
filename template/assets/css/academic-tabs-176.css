@@ -124,9 +124,9 @@
     --academic-badge-source: url("../images/benefit-badge-4699201.png");
     position: relative;
     display: grid;
-    width: 112px;
-    height: 112px;
-    margin-bottom: 24px;
+    width: 100%;
+    max-width: 112px;
+    aspect-ratio: 1;
     place-items: center;
     isolation: isolate;
   }
