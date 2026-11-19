@@ -37,4 +37,34 @@
     section[data-reference-section="95"] .school-events__item--pink { --event-date-color: #ee9cae; }
     section[data-reference-section="95"] .school-events__item--gold { --event-date-color: #49a789; }
     section[data-reference-section="95"] .school-events__item--blue { --event-date-color: #4f8dcc; }
+
+    html body > main > section[data-reference-section="95"] .school-events__visual {
+        display: flex;
+        align-items: center;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    html body > main > section[data-reference-section="95"] .school-events__visual time {
+        z-index: 2;
+        flex: 0 0 auto;
+        width: min(196px, 56%);
+        margin: 0;
+        padding: clamp(24px, 2.4vw, 36px);
+    }
+
+    html body > main > section[data-reference-section="95"] .school-events__visual img {
+        position: relative;
+        z-index: 1;
+        flex: 0 0 auto;
+        width: min(196px, 56%);
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 1;
+        margin-left: -24px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
 }
