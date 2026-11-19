@@ -60,7 +60,7 @@
     margin: 0;
     padding: 0 16px 0 24px;
     border: 0;
-    border-radius: 0;
+    border-radius: 999px;
     background: #263136;
     color: #fff;
     font-size: 16px;
@@ -76,6 +76,7 @@
     height: 46px;
     flex: 0 0 46px;
     place-items: center;
+    border-radius: 50%;
     background: #fff;
     color: #263136;
     font-size: 18px;
