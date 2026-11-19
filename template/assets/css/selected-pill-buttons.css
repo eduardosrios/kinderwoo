@@ -29,7 +29,7 @@ html body .selected-pill-button.selected-pill-button.selected-pill-button.select
     height: 70px !important;
     padding-top: 8.5px !important;
     padding-bottom: 8.5px !important;
-    border: 3.5px solid var(--pill-border) !important;
+    border: 3px solid var(--pill-border) !important;
     background: transparent !important;
 }
 
