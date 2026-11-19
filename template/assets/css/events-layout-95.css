@@ -1,5 +1,9 @@
 /* Event variants. Bootstrap owns all container and row gutters. */
 @media (min-width: 992px) {
+    /* Preserve the outer g-4 row spacing when an event contains a nested row. */
+    html body > main > section.school-events:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__entries .school-events__item {
+        margin-top: 0;
+    }
     html body > main > section.school-events:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) {
         padding-inline: 0;
         color: #3e3e3e;
