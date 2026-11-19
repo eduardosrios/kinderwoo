@@ -1,0 +1,28 @@
+/* Dashed contour traced from the existing quiz-experience-badge-18450388.png. */
+@media (min-width: 992px) {
+ html body > main > section[data-reference-section="127"] article {
+  position: relative;
+  isolation: isolate;
+  border: 0 !important;
+  border-radius: 0;
+ }
+
+ html body > main > section[data-reference-section="127"] article > i {
+  justify-self: center;
+ }
+
+ html body > main > section[data-reference-section="127"] article::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: var(--achievement-badge-outline) center / 100% 100% no-repeat;
+  mask: var(--achievement-badge-outline) center / 100% 100% no-repeat;
+  pointer-events: none;
+  content: "";
+ }
+
+ html body > main > section[data-reference-section="127"] {
+  --achievement-badge-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 10 492 492'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-dasharray='6 4' vector-effect='non-scaling-stroke' d='M260,498.2 L252,498.4 248,497.2 243,494.3 238.9,490 235.7,484 224.4,452 214.2,431 204,417.3 194,409.8 188,407.7 179,406.7 159,409.7 140,415.7 101,432.4 91,431.5 83,426.4 78.6,419 77.8,411 94.3,373 102.2,349 104.4,332 103.4,324 101.3,318 98.3,313 92.8,307 77,295.8 58,286.8 29,276.3 21,272.2 15,265 12.8,256 15,247 21,239.9 29,235.7 61,224.3 78,216.2 92.5,206 97.1,201 101.3,194 103.4,187 103.8,179 101.4,161 94.3,139 78.8,105 77.9,101 78.8,93 84,84.7 92,79.5 102,78.6 140,95.3 159,101.3 177,104.2 191,102.4 202,95.4 213.3,81 223.4,61 235.7,27 238.9,21 246,14.6 255,12.4 260,12.8 265,14.6 272.1,21 275.3,27 285.8,57 296.7,80 307,93.7 317,101.2 323,103.3 332,104.3 352,101.3 371,95.3 410,78.6 420,79.5 428,84.7 432.4,93 433.1,101 416.7,139 408.8,163 406.6,180 407.6,188 409.7,194 412.6,199 418.2,205 433,215.4 454,225.2 484,235.5 490,238.8 496,246 498.2,255 496,264 490,271.2 482,275.3 452,285.8 433,294.7 417.1,306 409.7,316 407.6,323 407.2,331 409.6,349 416.7,371 431.3,403 433,409 432.2,418 427,426.3 419,431.3 410,432.2 403,430.5 370,415.7 351,409.7 333,406.8 322,407.6 318,409 308,415.5 298.6,427 285.7,452 272.2,489 268,494.2 Z'/%3E%3C/svg%3E");
+ }
+}
