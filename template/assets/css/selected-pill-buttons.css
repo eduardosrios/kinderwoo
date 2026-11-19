@@ -26,7 +26,10 @@ html body .selected-pill-button.selected-pill-button.selected-pill-button.select
 }
 
 html body .selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button.selected-pill-button--outline {
-    border: 1.5px solid var(--pill-border) !important;
+    height: 70px !important;
+    padding-top: 8.5px !important;
+    padding-bottom: 8.5px !important;
+    border: 3.5px solid var(--pill-border) !important;
     background: transparent !important;
 }
 
