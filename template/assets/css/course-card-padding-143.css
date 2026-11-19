@@ -1,0 +1,26 @@
+/* Card contents use the same 1.5rem spacing as Bootstrap g-4. */
+@media (min-width: 992px) {
+    html body > main > section.course-showcase[data-reference-section="143"] article {
+        padding: 1.5rem;
+        border-width: 1px;
+    }
+
+    html body > main > section.course-showcase[data-reference-section="143"] figure {
+        margin-top: 0;
+        margin-inline: 0;
+    }
+
+    html body > main > section.course-showcase[data-reference-section="143"] :is(h3, article > p) {
+        margin-inline: 0;
+    }
+
+    html body > main > section.course-showcase[data-reference-section="143"] dl {
+        padding-top: 1.5rem;
+        margin-bottom: 0;
+    }
+
+    html body > main > section.course-showcase[data-reference-section="143"] .is-featured > a {
+        margin-top: 1.5rem;
+        padding: 1.5rem;
+    }
+}
