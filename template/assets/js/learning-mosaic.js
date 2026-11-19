@@ -1,7 +1,6 @@
 (() => {
   'use strict';
-  const section = document.querySelector('[data-reference-section="231"]');
-  if (!section) return;
+  document.querySelectorAll(':is([data-reference-section="231"], [data-reference-section="231b"])').forEach(section => {
   const tracks = Array.from(section.querySelectorAll('.learning-mosaic__track'));
   const buttons = Array.from(section.querySelectorAll('[data-gallery-direction]'));
   if (tracks.length !== 2 || buttons.length !== 2) return;
@@ -12,7 +11,7 @@
   const offset = (track, index, phase) => {
     const step = stride(track);
     const photoWidth = track.querySelector('img').getBoundingClientRect().width;
-    return -(counts[index] + phase) * step - (index === 0 ? photoWidth / 2 : 0);
+    return -(counts[index] + phase) * step - (index === 0 || section.dataset.referenceSection === '231b' ? photoWidth / 2 : 0);
   };
   const place = () => tracks.forEach((track, index) => {
     track.style.transform = `translate3d(${offset(track, index, phases[index])}px, 0, 0)`;
@@ -50,4 +49,5 @@
   buttons.forEach(button => button.addEventListener('click', () => move(button.dataset.galleryDirection === 'next' ? 1 : -1)));
   new ResizeObserver(() => { if (!moving) place(); }).observe(section);
   place();
+  });
 })();
