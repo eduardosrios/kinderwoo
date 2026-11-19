@@ -51,7 +51,7 @@
   }
 
   html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) .enrol-cta__photos > .bootstrap-column:first-child img {
-    translate: 16px -16px;
+    translate: 64px -40px;
   }
 
   /* Each image can use a different local badge without changing the grid. */
