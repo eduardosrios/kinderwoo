@@ -7,7 +7,8 @@
     padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
   }
   html body > main > section.family-trust[data-reference-section="154"] .family-trust-panel {
-    padding-inline: var(--bs-gutter-x, 1.5rem);
+    /* The mt-0 nested row retains a 24px top gutter on its columns. */
+    padding: 24px 48px 48px;
   }
   /* Align the leftmost orbit photo with its column's inner edge. The photo
      radius is 46px; its center sits 24 degrees from the orbit's left edge. */
