@@ -1,0 +1,72 @@
+/* Photo variants share the existing enrollment banner's desktop composition. */
+@media (min-width: 992px) {
+  html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) {
+    max-width: none;
+    margin: 0;
+    padding: 8vw 0;
+    border-color: #ef83a8;
+    background: #fff7ec;
+    color: #191529;
+  }
+
+  html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) h2 {
+    font: 900 clamp(2rem, 4vw, 4rem)/var(--text-leading) "DM Sans", sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) a:not(.reference-control) {
+    background: #f33e86;
+    padding: 20px 30px;
+    font: 800 1.15rem/var(--text-leading) "DM Sans", sans-serif;
+  }
+
+  html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) .section-pretitle {
+    --section-pretitle-align: center;
+    text-align: center;
+    font-style: italic;
+  }
+
+  html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) .enrol-cta__photos img {
+    display: block;
+    width: min(14vw, 84%);
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    border-color: #ef4385;
+    border-radius: 50%;
+    object-fit: cover;
+    transform: rotate(-12deg);
+  }
+
+  html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) .enrol-cta__feature {
+    display: block;
+    width: min(22vw, 86%);
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    border-color: #22b2c9;
+    border-radius: 50%;
+    object-fit: cover;
+    transform: rotate(10deg);
+  }
+
+  /* Each image can use a different local badge without changing the grid. */
+  html body > main > section.enrol-cta[data-reference-section="107c"] :is(.enrol-cta__photos img, .enrol-cta__feature) {
+    border: 0;
+    border-radius: 0;
+    -webkit-mask: var(--enrol-photo-mask) center / contain no-repeat;
+    mask: var(--enrol-photo-mask) center / contain no-repeat;
+  }
+
+  #enrol-cta-107c .enrol-cta__photos > .bootstrap-column:first-child img {
+    --enrol-photo-mask: url("../images/benefit-badge-11618698.png");
+  }
+
+  #enrol-cta-107c .enrol-cta__photos > .bootstrap-column:nth-child(2) img {
+    --enrol-photo-mask: url("../images/classroom-portrait-mask-15758945.png");
+  }
+
+  #enrol-cta-107c .enrol-cta__feature {
+    --enrol-photo-mask: url("../images/benefit-badge-4699201.png");
+  }
+}
