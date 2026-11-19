@@ -3,10 +3,10 @@
         display: none;
         position: absolute;
         z-index: 3;
-        top: 24px;
-        right: 24px;
-        width: 80px;
-        height: 80px;
+        top: 16px;
+        right: 18px;
+        width: 120px;
+        height: 120px;
         place-items: center;
         isolation: isolate;
         color: #143c2b;
@@ -40,10 +40,10 @@
 
     section[data-reference-section="155"] .parent-progress__label::before {
         display: inline-block;
-        width: 24px;
-        height: 24px;
+        width: 36px;
+        height: 36px;
         margin-right: 10px;
-        vertical-align: -4px;
+        vertical-align: -10px;
         background-color: var(--progress-badge-color);
         -webkit-mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
         mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
