@@ -72,9 +72,11 @@
       column.append(wrapper);
       row.append(column);
     });
-    const link = element('a', '', 'View all subjects ');
+    const link = element('a', 'site-button-outline');
+    link.style.cssText = '--pill-text: #2455dc; --pill-border: #2455dc; --pill-icon-fill: #2455dc; --pill-icon-color: #fff;';
+    link.append(element('span', 'site-button__text', 'View all subjects'));
     link.href = '#child-programs';
-    const arrow = element('i', 'fa-solid fa-arrow-right');
+    const arrow = element('i', 'site-button__icon fa-solid fa-arrow-right');
     arrow.setAttribute('aria-hidden', 'true');
     link.append(arrow);
     panel.append(row, link);
