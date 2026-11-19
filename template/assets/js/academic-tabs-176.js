@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  const section = document.querySelector('#academic-path-176');
-  if (!section) return;
+  function initialize(section) {
+  const sectionNumber = section.dataset.referenceSection;
   const tabs = [...section.querySelectorAll('.academic-tabs [role="tab"]')];
   const viewport = section.querySelector('.academic-subjects');
   if (tabs.length !== 4 || !viewport) return;
@@ -36,9 +36,9 @@
   };
   const panels = stages.map((stage, index) => {
     const panel = element('div', 'academic-stage');
-    panel.id = `academic-stage-176-${index}`;
+    panel.id = `academic-stage-${sectionNumber}-${index}`;
     panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', `academic-tab-176-${index}`);
+    panel.setAttribute('aria-labelledby', `academic-tab-${sectionNumber}-${index}`);
     panel.tabIndex = 0;
     panel.hidden = index !== 2;
     panel.append(element('h3', '', stage.title));
@@ -82,7 +82,7 @@
   });
   viewport.replaceChildren(...panels);
   tabs.forEach((tab, index) => {
-    tab.id = `academic-tab-176-${index}`;
+    tab.id = `academic-tab-${sectionNumber}-${index}`;
     tab.setAttribute('aria-controls', panels[index].id);
     tab.tabIndex = index === 2 ? 0 : -1;
   });
@@ -141,4 +141,6 @@
       select(target);
     });
   });
+  }
+  document.querySelectorAll('#academic-path-176, #academic-path-176b').forEach(initialize);
 })();

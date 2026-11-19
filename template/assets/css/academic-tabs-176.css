@@ -1,22 +1,22 @@
 @media (min-width: 992px) {
-  #academic-path-176 {
+  :is(#academic-path-176, #academic-path-176b) {
     padding-left: 0;
     padding-right: 0;
   }
 
-  #academic-path-176 .academic-programs {
+  :is(#academic-path-176, #academic-path-176b) .academic-programs {
     width: 100%;
   }
 
-  #academic-path-176 header {
+  :is(#academic-path-176, #academic-path-176b) header {
     margin-bottom: 0;
   }
 
-  #academic-path-176 header h2 {
+  :is(#academic-path-176, #academic-path-176b) header h2 {
     margin-bottom: 24px;
   }
 
-  #academic-path-176 .academic-tabs {
+  :is(#academic-path-176, #academic-path-176b) .academic-tabs {
     display: flex;
     align-items: stretch;
     width: fit-content;
@@ -26,7 +26,7 @@
     gap: 0;
   }
 
-  #academic-path-176 .academic-tabs button {
+  :is(#academic-path-176, #academic-path-176b) .academic-tabs button {
     display: flex;
     flex: 0 0 auto;
     width: auto;
@@ -42,7 +42,7 @@
     text-align: left;
   }
 
-  #academic-path-176 .academic-tabs__icon {
+  :is(#academic-path-176, #academic-path-176b) .academic-tabs__icon {
     display: flex;
     flex: 0 0 32px;
     align-items: center;
@@ -50,56 +50,56 @@
     width: 32px;
   }
 
-  #academic-path-176 .academic-tabs__label {
+  :is(#academic-path-176, #academic-path-176b) .academic-tabs__label {
     display: block;
     padding: 0;
     line-height: 1.4;
   }
 
-  #academic-path-176 .academic-tabs small {
+  :is(#academic-path-176, #academic-path-176b) .academic-tabs small {
     display: block;
     margin: 0;
     line-height: 1.5;
   }
 
-  #academic-path-176 .academic-subjects {
+  :is(#academic-path-176, #academic-path-176b) .academic-subjects {
     margin: 0;
     padding: 24px;
     border-radius: 4px;
     box-shadow: 0 8px 28px rgb(16 28 84 / 12%);
   }
 
-  #academic-path-176 .academic-subjects > h3 {
+  :is(#academic-path-176, #academic-path-176b) .academic-subjects > h3 {
     margin-bottom: 44px;
   }
 
-  #academic-path-176 .academic-subjects li {
+  :is(#academic-path-176, #academic-path-176b) .academic-subjects li {
     padding: 12px 0 12px 36px;
   }
 
-  #academic-path-176 .academic-subjects li::before {
+  :is(#academic-path-176, #academic-path-176b) .academic-subjects li::before {
     top: 18px;
     border-radius: 4px;
   }
 
-  #academic-path-176 .academic-subjects li small {
+  :is(#academic-path-176, #academic-path-176b) .academic-subjects li small {
     margin-top: 4px;
   }
 
-  #academic-path-176 .academic-subjects i.card-image-mask,
-  #academic-path-176 .academic-subjects > a {
+  :is(#academic-path-176, #academic-path-176b) .academic-subjects i.card-image-mask,
+  :is(#academic-path-176, #academic-path-176b) .academic-subjects > a {
     border-radius: 4px;
   }
 
-  #academic-path-176 .academic-subjects > a {
+  :is(#academic-path-176, #academic-path-176b) .academic-subjects > a {
     margin-top: 24px;
   }
 
-  #academic-path-176 .academic-stage[hidden] {
+  :is(#academic-path-176, #academic-path-176b) .academic-stage[hidden] {
     display: none;
   }
 
-  #academic-path-176 .academic-stage > h3 {
+  :is(#academic-path-176, #academic-path-176b) .academic-stage > h3 {
     position: relative;
     margin: 0 0 44px;
     color: #101c54;
@@ -108,7 +108,7 @@
     text-align: center;
   }
 
-  #academic-path-176 .academic-stage > h3::after {
+  :is(#academic-path-176, #academic-path-176b) .academic-stage > h3::after {
     position: absolute;
     bottom: -17px;
     left: 46%;
@@ -118,11 +118,11 @@
     content: "";
   }
 
-  #academic-path-176 .academic-subject {
+  :is(#academic-path-176, #academic-path-176b) .academic-subject {
     text-align: left;
   }
 
-  #academic-path-176 .academic-subject__badge {
+  :is(#academic-path-176, #academic-path-176b) .academic-subject__badge {
     --academic-badge-source: url("../images/benefit-badge-4699201.png");
     position: relative;
     display: grid;
@@ -133,7 +133,7 @@
     isolation: isolate;
   }
 
-  #academic-path-176 .academic-subject__badge::before {
+  :is(#academic-path-176, #academic-path-176b) .academic-subject__badge::before {
     position: absolute;
     z-index: -1;
     inset: 0;
@@ -143,7 +143,7 @@
     content: "";
   }
 
-  #academic-path-176 .academic-subject__badge > i.card-image-mask {
+  :is(#academic-path-176, #academic-path-176b) .academic-subject__badge > i.card-image-mask {
     display: grid;
     margin: 0;
     width: 48px;
@@ -154,17 +154,17 @@
     font-size: 48px !important;
   }
 
-  #academic-path-176 .academic-subject h4 {
+  :is(#academic-path-176, #academic-path-176b) .academic-subject h4 {
     margin: 0 0 12px;
     font-size: 28px !important;
   }
 
-  #academic-path-176 .academic-subject li {
+  :is(#academic-path-176, #academic-path-176b) .academic-subject li {
     font-size: 18px !important;
     line-height: 1.8;
   }
 
-  #academic-path-176 .academic-stage > a {
+  :is(#academic-path-176, #academic-path-176b) .academic-stage > a {
     display: flex;
     width: fit-content;
     margin: 24px auto 0;
