@@ -38,6 +38,10 @@
         width: min(172px, 54%);
         margin-left: -52px;
     }
+    html body > main > section[data-reference-section="95"] .school-events__visual img,
+    html body > main > section[data-reference-section="95c"] .school-events__item:not(.school-events__item--compact) .school-events__visual img {
+        margin-left: -64px;
+    }
     html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__details {
         padding: 0;
         border: 0;
