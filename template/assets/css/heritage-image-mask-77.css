@@ -1,4 +1,21 @@
 @media (min-width: 992px) {
+    html body section[data-reference-section="77"] .heritage-story__copy > p {
+        margin-bottom: 0;
+    }
+
+    html body section[data-reference-section="77"] .heritage-story__copy > .heritage-story__benefits {
+        margin-top: 24px;
+        margin-bottom: 0;
+    }
+
+    html body section[data-reference-section="77"] .heritage-story__benefits > li + li {
+        margin-top: 24px;
+    }
+
+    html body section[data-reference-section="77"] .heritage-story__copy > a[href] {
+        margin-top: 24px;
+    }
+
     html body section[data-reference-section="77"] .heritage-story__image {
         --heritage-image-mask: url("../images/benefit-badge-4699201.png");
         position: relative;
