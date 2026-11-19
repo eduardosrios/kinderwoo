@@ -1,4 +1,8 @@
 @media (min-width: 992px) {
+    body > main > section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__panel {
+        border-left: 12px solid var(--progress-badge-color);
+    }
+
     section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__open-badge {
         display: grid;
         position: absolute;
