@@ -1,6 +1,6 @@
 @media (min-width: 992px) {
     section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__open-badge {
-        display: none;
+        display: grid;
         position: absolute;
         z-index: 3;
         top: 16px;
@@ -11,10 +11,15 @@
         isolation: isolate;
         color: #143c2b;
         pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 500ms ease, visibility 0s linear 500ms;
     }
 
     section:is([data-reference-section="155"], [data-reference-section="155b"]) .is-open > .parent-progress__open-badge {
-        display: grid;
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
     }
 
     section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__open-badge::before {
@@ -24,7 +29,13 @@
         background-color: var(--progress-badge-color);
         -webkit-mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
         mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
+        transform: rotate(-90deg);
+        transition: transform 500ms ease;
         content: "";
+    }
+
+    section:is([data-reference-section="155"], [data-reference-section="155b"]) .is-open > .parent-progress__open-badge::before {
+        transform: rotate(0deg);
     }
 
     section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__open-badge > i {
