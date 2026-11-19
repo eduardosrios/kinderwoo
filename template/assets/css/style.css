@@ -827,18 +827,21 @@ sub, sup {
     justify-content: center;
     width: 120px;
     height: 120px;
-    padding: 0;
+    box-sizing: border-box;
+    padding: 20px;
     border-radius: 50%;
-    line-height: 1.8;
+    line-height: 1.35;
   }
   body > main > section.recent-update[data-reference-section="170"] time > span {
     display: block;
     font-size: 16px;
+    line-height: inherit;
   }
   body > main > section.recent-update[data-reference-section="170"] time > strong {
     display: block;
     font-size: 24px;
     font-weight: 800;
+    line-height: inherit;
   }
 }
 
