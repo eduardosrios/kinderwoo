@@ -1,0 +1,27 @@
+@media (min-width: 992px) {
+    html body section[data-reference-section="77"] .heritage-story__image {
+        --heritage-image-mask: url("../images/benefit-badge-4699201.png");
+        position: relative;
+        display: inline-block;
+        width: min(470px, 100%);
+        aspect-ratio: 1;
+        vertical-align: middle;
+        background: #fff;
+        -webkit-mask: var(--heritage-image-mask) center / contain no-repeat;
+        mask: var(--heritage-image-mask) center / contain no-repeat;
+    }
+
+    html body section[data-reference-section="77"] .heritage-story__photo .heritage-story__image > img {
+        position: absolute;
+        inset: 10px;
+        width: calc(100% - 20px);
+        height: calc(100% - 20px);
+        max-width: none;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+        object-fit: cover;
+        -webkit-mask: var(--heritage-image-mask) center / contain no-repeat;
+        mask: var(--heritage-image-mask) center / contain no-repeat;
+    }
+}
