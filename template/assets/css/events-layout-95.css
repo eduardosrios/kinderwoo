@@ -47,7 +47,7 @@
     html body > main > section[data-reference-section="95"] .school-events__visual img,
     html body > main > section[data-reference-section="95c"] .school-events__item:not(.school-events__item--compact) .school-events__visual img {
         /* Preserve the visible overlap after sizing the badge in normal flow. */
-        margin-left: calc(min(7.84px, 2.48%) - 69px);
+        margin-left: calc(min(7.84px, 2.48%) - 84px);
     }
     html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__details {
         padding: 0;
