@@ -1,0 +1,17 @@
+@media (min-width: 992px) {
+  .scroll-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10000;
+    color: #fff;
+    background: var(--hero-green);
+  }
+
+  .scroll-header[hidden] {
+    display: none;
+  }
+
+  .scroll-header .site-header {
+    margin-block: 0;
+  }
+}
