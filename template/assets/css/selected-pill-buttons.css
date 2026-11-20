@@ -13,7 +13,8 @@ html body :is(.site-button-filled, .site-button-outline):is(.site-button-filled,
     border-radius: 500px !important;
     background: var(--pill-fill, #306fa8) !important;
     color: var(--pill-text, #fff) !important;
-    box-shadow: 8px 8px #ffff00 !important;
+    box-shadow: var(--site-button-shadow, 8px 8px #ffff00) !important;
+    transition: box-shadow 300ms ease, background-color 300ms ease, color 300ms ease, transform 300ms ease !important;
     font-family: 'DM Sans', sans-serif !important;
     font-size: 16px !important;
     font-weight: 700 !important;
@@ -24,6 +25,10 @@ html body :is(.site-button-filled, .site-button-outline):is(.site-button-filled,
     text-decoration: none !important;
     white-space: normal !important;
     vertical-align: middle;
+}
+
+html body :is(.site-button-filled, .site-button-outline):hover {
+    --site-button-shadow: 0 0 #ffff00;
 }
 
 html body .site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline.site-button-outline {
