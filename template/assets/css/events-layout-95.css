@@ -32,7 +32,13 @@
         color: #fff;
     }
     html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__visual time {
-        width: min(196px, 62%);
+        width: min(180.32px, 57.04%);
+        padding: clamp(22.08px, 2.208vw, 33.12px);
+        font-size: clamp(29.44px, 2.576vw, 40.48px);
+    }
+    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__visual time small {
+        margin-bottom: 3.68px;
+        font-size: clamp(14.72px, 1.242vw, 18.4px);
     }
     html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__visual img {
         width: min(172px, 54%);
@@ -40,7 +46,8 @@
     }
     html body > main > section[data-reference-section="95"] .school-events__visual img,
     html body > main > section[data-reference-section="95c"] .school-events__item:not(.school-events__item--compact) .school-events__visual img {
-        margin-left: -64px;
+        /* Preserve the visible overlap after sizing the badge in normal flow. */
+        margin-left: calc(min(7.84px, 2.48%) - 69px);
     }
     html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__details {
         padding: 0;
@@ -87,35 +94,28 @@
         text-decoration: none;
     }
     html body > main > section[data-reference-section="95b"] .school-events__visual time {
-        width: min(144px, 75%);
-        padding: 24px;
-        font-size: 28px;
+        width: min(132.48px, 69%);
+        padding: 22.08px;
+        font-size: 25.76px;
     }
-    html body > main > section[data-reference-section="95b"] .school-events__visual time small { font-size: 16px; }
+    html body > main > section[data-reference-section="95b"] .school-events__visual time small { font-size: 14.72px; }
     html body > main > section[data-reference-section="95b"] .school-events__visual img {
         width: min(128px, 65%);
-        margin-left: -76px;
+        margin-left: calc(min(5.76px, 3%) - 70px);
     }
     html body > main > section[data-reference-section="95b"] .school-events__details h3 { font-size: 22px; }
 }
 
 @media (min-width: 992px) {
-    html body > main > section:is([data-reference-section="95"], [data-reference-section="95b"], [data-reference-section="95c"]) .school-events__visual time {
-        transform: translateX(5px) scale(.92);
-    }
-    html body > main > section[data-reference-section="95b"] .school-events__visual time,
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual time {
-        transform: translateX(-6px) scale(.92);
+        width: min(132.48px, 69%);
+        padding: 22.08px;
+        font-size: 25.76px;
     }
-    html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual time {
-        width: min(144px, 75%);
-        padding: 24px;
-        font-size: 28px;
-    }
-    html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual time small { font-size: 16px; }
+    html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual time small { font-size: 14.72px; }
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual img {
         width: min(128px, 65%);
-        margin-left: -76px;
+        margin-left: calc(min(5.76px, 3%) - 70px);
     }
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__details h3 { font-size: 22px; }
 }
