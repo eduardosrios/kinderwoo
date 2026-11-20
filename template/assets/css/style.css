@@ -821,12 +821,14 @@ sub, sup {
 /* Give article dates room for month, day, and year. */
 @media (min-width: 992px) {
   body > main > section.recent-update[data-reference-section="170"] time {
+    left: var(--bs-gutter-x);
+    bottom: var(--bs-gutter-y);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 120px;
-    height: 120px;
+    width: 114px;
+    height: 114px;
     box-sizing: border-box;
     padding: 20px;
     border-radius: 50%;
