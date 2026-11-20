@@ -87,28 +87,28 @@
         text-decoration: none;
     }
     html body > main > section[data-reference-section="95b"] .school-events__visual time {
-        width: min(112px, 58%);
+        width: min(144px, 75%);
         padding: 24px;
         font-size: 28px;
     }
     html body > main > section[data-reference-section="95b"] .school-events__visual time small { font-size: 16px; }
     html body > main > section[data-reference-section="95b"] .school-events__visual img {
         width: min(128px, 65%);
-        margin-left: -44px;
+        margin-left: -76px;
     }
     html body > main > section[data-reference-section="95b"] .school-events__details h3 { font-size: 22px; }
 }
 
 @media (min-width: 992px) {
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual time {
-        width: min(112px, 58%);
+        width: min(144px, 75%);
         padding: 24px;
         font-size: 28px;
     }
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual time small { font-size: 16px; }
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual img {
         width: min(128px, 65%);
-        margin-left: -44px;
+        margin-left: -76px;
     }
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__details h3 { font-size: 22px; }
 }
