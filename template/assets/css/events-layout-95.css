@@ -107,6 +107,22 @@
 }
 
 @media (min-width: 992px) {
+    /* Auto columns leave only Bootstrap's g-4 gutter beside the artwork.
+       Keep asset sizing on the original quarter-row basis as the column shrinks. */
+    html body > main > section.school-events:is([data-reference-section="95"], [data-reference-section="95c"]) .school-events__item:not(.school-events__item--compact) {
+        container-type: inline-size;
+        --event-visual-basis: calc(25cqw - var(--bs-gutter-x));
+    }
+    html body > main > section.school-events:is([data-reference-section="95"], [data-reference-section="95c"]) .school-events__item:not(.school-events__item--compact) .school-events__visual {
+        width: max-content;
+    }
+    html body > main > section.school-events:is([data-reference-section="95"], [data-reference-section="95c"]) .school-events__item:not(.school-events__item--compact) .school-events__visual time {
+        width: min(180.32px, calc(var(--event-visual-basis) * .5704));
+    }
+    html body > main > section.school-events:is([data-reference-section="95"], [data-reference-section="95c"]) .school-events__item:not(.school-events__item--compact) .school-events__visual img {
+        width: min(172px, calc(var(--event-visual-basis) * .54));
+        margin-left: calc(min(7.84px, calc(var(--event-visual-basis) * .0248)) - 84px);
+    }
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__visual time {
         width: min(132.48px, 69%);
         padding: 22.08px;
