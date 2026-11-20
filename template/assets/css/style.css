@@ -904,8 +904,9 @@ sub, sup {
     z-index: 1;
     bottom: 12px;
     left: 50%;
-    display: grid;
-    grid-template-columns: repeat(2, 44px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 4px;
     width: 92px;
     margin: 0;
