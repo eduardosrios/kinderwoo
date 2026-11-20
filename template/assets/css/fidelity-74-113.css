@@ -200,7 +200,7 @@ body > main > section:is([data-reference-section="95"], [data-reference-section=
 body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) header p{color:#db1454;font:500 1.05rem/var(--text-leading) "DM Sans", sans-serif;letter-spacing:0.02em}
 body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) h2{color:#4c125d;font:900 clamp(2.2rem,3.2vw,3.7rem)/var(--text-leading) "DM Sans", sans-serif;letter-spacing:0.02em}
 body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) header span{max-width:760px;font:400 16px/var(--text-leading) "DM Sans", sans-serif}
-body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) header>a{background:#ff6942;box-shadow:2px 2px 0 #151515;outline:1px solid #151515;outline-offset:3px;font:800 16px/var(--text-leading) "DM Sans", sans-serif}
+body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) header>a{background:#EE0049;box-shadow:2px 2px 0 #151515;outline:1px solid #151515;outline-offset:3px;font:800 16px/var(--text-leading) "DM Sans", sans-serif}
 body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) .school-events__list{max-width:none;gap:30px}
 body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) .school-events__item{grid-template-columns:12% 1fr;gap:20px}
 body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) .school-events__item time{width:100%;height:13vw;border-radius:28%;font:800 clamp(2rem,4vw,4rem)/var(--text-leading) "DM Sans", sans-serif}
