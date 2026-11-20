@@ -46,7 +46,7 @@
   section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-lost { --emotion-color: #a65af9; }
   section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-calm { --emotion-color: #9edb7a; }
   section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-tired { --emotion-color: #e5da1f; }
-  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-angry { --emotion-color: #ff3b00; }
+  section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-angry { --emotion-color: #EE0049; }
   section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-sad { --emotion-color: #bb72fa; }
   section.emotion-checkin:is([data-reference-section="150"], [data-reference-section="150b"]) .emotion-other { --emotion-color: #c5c4c3; }
 

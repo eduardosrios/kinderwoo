@@ -7,7 +7,7 @@
 
   #program-overview-89c .column-content > p {
     margin-bottom: 28px;
-    color: #ee555c;
+    color: #EE0049;
     font-size: 1.65rem;
     font-weight: 900;
     text-decoration-color: #f6d370;
@@ -18,7 +18,7 @@
     font-weight: 800;
   }
 
-  #program-overview-89c h2 em { color: #e94e55; }
+  #program-overview-89c h2 em { color: #EE0049; }
 
   #program-overview-89c .column-content > span {
     max-width: 1000px;
@@ -30,7 +30,7 @@
 
   #program-overview-89c nav { gap: 24px; }
 
-  #program-overview-89c .program-overview__toddler { --program-color: #e94e55; }
+  #program-overview-89c .program-overview__toddler { --program-color: #EE0049; }
   #program-overview-89c .program-overview__junior { --program-color: #3c80f3; }
   #program-overview-89c .program-overview__senior { --program-color: #34a65c; }
 

@@ -17,10 +17,10 @@
 [data-reference-section="11"] .programs-showcase__card strong { font-size:32px !important; line-height:var(--text-leading) !important; letter-spacing:0.02em; }
 [data-reference-section="11"] .programs-showcase__card small { max-width:none; font-size:19px !important; line-height:var(--text-leading) !important; }
 [data-reference-section="11"] .programs-showcase__card--orange span { background:#f16432; }
-[data-reference-section="11"] .programs-showcase__card--red span { background:#f02622; }
+[data-reference-section="11"] .programs-showcase__card--red span { background:#EE0049; }
 [data-reference-section="11"] .programs-showcase__card--blue span { background:#04569e; }
 [data-reference-section="11"] .programs-showcase__button { width:188px; max-width:100%; min-width:176px; min-height:60px; margin:46px auto 0; background:#f79415; box-shadow:none; font-size:24px !important; }
-[data-reference-section="11"] .programs-showcase__sun { color:#df726d; }
+[data-reference-section="11"] .programs-showcase__sun { color:#EE0049; }
 [data-reference-section="11"] .programs-showcase__pencil { color:#9775b1; }
 
 [data-reference-section="12"].family-match { display:grid; grid-template-columns:50% 50%; background:#eda0a5 !important; color:#fff9e9; }
@@ -100,8 +100,8 @@
 [data-reference-section="25"] .montessori-philosophy__paths article:last-child { margin-bottom:0; }
 [data-reference-section="25"] .montessori-philosophy__paths h3 { font-family:"DM Sans", sans-serif; font-size:max(16px, 1.1vw); font-weight:400; }
 [data-reference-section="25"] .montessori-philosophy__paths p { max-width:390px; font-family:"DM Sans", sans-serif; color:#999; font-size:max(16px, .9vw) !important; font-weight:300; }
-[data-reference-section="25"]::after { content:""; display:block; height:5.5vw; margin:4.8vw -28px 0; background:#ff3346; }
-[data-reference-section="25"] .montessori-philosophy__icon { width:6vw; height:5.3vw; color:#ff3346; font-size:max(16px, 6vw) !important; }
+[data-reference-section="25"]::after { content:""; display:block; height:5.5vw; margin:4.8vw -28px 0; background:#EE0049; }
+[data-reference-section="25"] .montessori-philosophy__icon { width:6vw; height:5.3vw; color:#EE0049; font-size:max(16px, 6vw) !important; }
 [data-reference-section="25"] .montessori-philosophy__icon i { width:100%; line-height:1; }
 [data-reference-section="25"] .montessori-philosophy__icon b { width:100%; font-size:max(16px, 2vw) !important; }
 

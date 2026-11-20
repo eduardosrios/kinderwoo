@@ -157,7 +157,7 @@ body > main > section[data-reference-section="130"] blockquote{color:#6b6b68}
 body > main > section[data-reference-section="130"] blockquote>p{font-size:max(16px, 2.6vw);line-height:var(--text-leading);letter-spacing:0.02em}
 body > main > section[data-reference-section="130"] cite{color:#000;font-size:max(16px, 1.55vw)}
 body > main > section[data-reference-section="130"] cite small{color:#666;font-size:max(16px, 1.2vw)}
-body > main > section[data-reference-section="130"] blockquote span{color:#f01428}
+body > main > section[data-reference-section="130"] blockquote span{color:#EE0049}
 body > main > section[data-reference-section="130"] .is-muted{color:#ccc}
 body > main > section[data-reference-section="130"] nav>i{background:#dec1f8}
 body > main > section[data-reference-section="130"] nav button{background:#ee83e5}
@@ -280,7 +280,7 @@ body > main > section[data-reference-section="147"] article>i{margin-bottom:2.5v
 body > main > section[data-reference-section="147"] h3{font:500 max(16px, 3.25vw)/var(--text-leading) "DM Sans", sans-serif;letter-spacing:0.02em;margin-bottom:1.8vw}
 body > main > section[data-reference-section="147"] h3 em{font-family:"DM Sans", sans-serif;font-size:1.2em}
 body > main > section[data-reference-section="147"] article p{font:400 max(16px, 1.2vw)/var(--text-leading) "DM Sans", sans-serif}
-body > main > section[data-reference-section="147"] .feature-videos{background:#ef7074;color:#fff}
+body > main > section[data-reference-section="147"] .feature-videos{background:#EE0049;color:#fff}
 body > main > section[data-reference-section="147"] .feature-quiz{background:#f0e270;color:#222}
 body > main > section[data-reference-section="147"] .feature-creative{grid-column:2;background:#acf16a;color:#222}
 body > main > section[data-reference-section="147"] .feature-games{grid-column:3;background:#b86beb;color:#fff}
@@ -311,7 +311,7 @@ body > main > section[data-reference-section="150"] .emotion-checkin-content{max
 body > main > section[data-reference-section="150"] .emotion-options{gap:2.5vw 3.5vw}
 body > main > section[data-reference-section="150"] .emotion-options button{font-size:max(16px, 1.25vw)}
 body > main > section[data-reference-section="150"] .emotion-options button i{font-size:7vw}
-body > main > section[data-reference-section="150"] .emotion-happy i,body > main > section[data-reference-section="150"] .emotion-angry i{color:#ff3b00}
+body > main > section[data-reference-section="150"] .emotion-happy i,body > main > section[data-reference-section="150"] .emotion-angry i{color:#EE0049}
 body > main > section[data-reference-section="150"] .emotion-stressed i{color:#ff64be}
 body > main > section[data-reference-section="150"] .emotion-lost i{color:#a65af9}
 body > main > section[data-reference-section="150"] .emotion-calm i{color:#9edb7a}

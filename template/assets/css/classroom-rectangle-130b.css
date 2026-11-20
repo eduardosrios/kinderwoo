@@ -133,7 +133,7 @@ body > main > section:is([data-reference-section="130b"], [data-reference-sectio
 body > main > section:is([data-reference-section="130b"], [data-reference-section="130c"]) blockquote>p {font-size:max(16px, 2.6vw);line-height:var(--text-leading);letter-spacing:0.02em}
 body > main > section:is([data-reference-section="130b"], [data-reference-section="130c"]) cite {color:#000;font-size:max(16px, 1.55vw)}
 body > main > section:is([data-reference-section="130b"], [data-reference-section="130c"]) cite small {color:#666;font-size:max(16px, 1.2vw)}
-body > main > section:is([data-reference-section="130b"], [data-reference-section="130c"]) blockquote span {color:#f01428}
+body > main > section:is([data-reference-section="130b"], [data-reference-section="130c"]) blockquote span {color:#EE0049}
 body > main > section:is([data-reference-section="130b"], [data-reference-section="130c"]) .is-muted {color:#ccc}
 body > main > section:is([data-reference-section="130b"], [data-reference-section="130c"]) nav>i {background:#dec1f8}
 body > main > section:is([data-reference-section="130b"], [data-reference-section="130c"]) nav button {background:#ee83e5}

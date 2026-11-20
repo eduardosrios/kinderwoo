@@ -1,7 +1,7 @@
 /* Section-specific presentation. Keep overrides confined to their own surface. */
 [data-reference-section="H1"].hero-section {
   --hero-green: #08735e;
-  --accent: #ff4c24;
+  --accent: #EE0049;
   --sun: #ffe922;
   min-height: 1044px;
   background: #08735e !important;
@@ -13,13 +13,13 @@
 [data-reference-section="H1"] .primary-nav__item { display: flex; align-items: center; }
 [data-reference-section="H1"] .primary-nav a { display: inline-flex; align-items: center; font-size: 16px !important; }
 [data-reference-section="H1"] .submenu-toggle { display: none; }
-[data-reference-section="H1"] .header-cta { background: #ff4c24; color: #fff; }
+[data-reference-section="H1"] .header-cta { background: #EE0049; color: #fff; }
 [data-reference-section="H1"] .hero-content { max-width: 1100px; padding-top: 38px; }
 [data-reference-section="H1"] .hero-content .col-lg-11 { width: 100%; }
 [data-reference-section="H1"] h1 { max-width: 1050px; margin: 33px auto 18px; font-size: 74px; line-height: var(--text-leading); letter-spacing: 0.02em; }
 [data-reference-section="H1"] .hero-copy { max-width: 760px; font-size: 17px !important; line-height: var(--text-leading) !important; }
 [data-reference-section="H1"] .hero-actions { margin-top: 35px; }
-[data-reference-section="H1"] .button-primary { background: #ff4c24; }
+[data-reference-section="H1"] .button-primary { background: #EE0049; }
 [data-reference-section="H1"] .button-secondary { border-color: #ff6d3f; }
 [data-reference-section="H1"] .hero-photo-stack { bottom: -5px; height: 463px; }
 [data-reference-section="H1"] .photo-card { border: 0; box-shadow: none; }

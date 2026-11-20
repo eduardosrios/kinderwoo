@@ -99,7 +99,7 @@ body > main > section[data-reference-section="86"] header p{margin:24px 0 28px;c
 body > main > section[data-reference-section="86"] .milestone-learning__grid{max-width:none;grid-template-columns:1fr 2.08fr 1fr;gap:24px}
 body > main > section[data-reference-section="86"] .milestone-learning__card{padding:8px 8px 0;border-radius:25px}
 body > main > section[data-reference-section="86"] .milestone-learning__card--toddler{background:#006c50;color:#fff}
-body > main > section[data-reference-section="86"] .milestone-learning__card--preschool{background:#ff4829;color:#fff}
+body > main > section[data-reference-section="86"] .milestone-learning__card--preschool{background:#EE0049;color:#fff}
 body > main > section[data-reference-section="86"] .milestone-learning__card--prep{background:#88dbcf;color:#110638}
 body > main > section[data-reference-section="86"] .milestone-learning__card img{height:27vw;border-radius:17px}
 body > main > section[data-reference-section="86"] .milestone-learning__card>div{padding:16px 12px 21px}
@@ -124,10 +124,10 @@ body > main > section[data-reference-section="87"] p{color:#555;font:400 max(16p
 body > main > section[data-reference-section="89"].program-overview{padding:8.8vw 5vw 3.5vw;background:#fbf8ff;color:#222734}
 body > main > section[data-reference-section="89"]>p{margin-bottom:28px;color:#ee555c;font:900 1.35rem/var(--text-leading) "DM Sans", sans-serif;text-decoration-color:#f6d370}
 body > main > section[data-reference-section="89"] h2{font:900 clamp(2.4rem,4.5vw,4.4rem)/var(--text-leading) "DM Sans", sans-serif;letter-spacing:0.02em}
-body > main > section[data-reference-section="89"] h2 em{color:#e94e55}
+body > main > section[data-reference-section="89"] h2 em{color:#EE0049}
 body > main > section[data-reference-section="89"]>span{max-width:850px;margin:25px auto 35px;color:#807878;font:400 clamp(1rem,1.6vw,1.3rem)/var(--text-leading) "DM Sans", sans-serif}
 body > main > section[data-reference-section="89"] nav a{min-width:0;padding:17px 30px;font:800 1.25rem/var(--text-leading) "DM Sans", sans-serif}
-body > main > section[data-reference-section="89"] .program-overview__toddler{background:#e94e55;box-shadow:inset 0 0 0 3px #fbf8ff,0 0 0 1px #e94e55}
+body > main > section[data-reference-section="89"] .program-overview__toddler{background:#EE0049;box-shadow:inset 0 0 0 3px #EE0049,0 0 0 1px #EE0049}
 body > main > section[data-reference-section="89"] .program-overview__junior{background:#3c80f3}
 body > main > section[data-reference-section="89"] .program-overview__senior{background:#34a65c}
 
@@ -145,18 +145,18 @@ body > main > section[data-reference-section="90"] li:nth-child(3):before{backgr
 body > main > section[data-reference-section="90"] li:nth-child(4):before{background:#ef3a96}
 body > main > section[data-reference-section="90"] li:nth-child(5):before{background:#3a9ed1}
 body > main > section[data-reference-section="90"] li:nth-child(6):before{background:#4347e7}
-body > main > section[data-reference-section="90"] .toddler-spotlight__copy>a{margin-top:48px;border-color:#e95057;color:#e95057;font:900 1.3rem/var(--text-leading) "DM Sans", sans-serif}
-body > main > section[data-reference-section="90"] .toddler-spotlight__copy>a i{background:#e95057}
+body > main > section[data-reference-section="90"] .toddler-spotlight__copy>a{margin-top:48px;border-color:#EE0049;color:#EE0049;font:900 1.3rem/var(--text-leading) "DM Sans", sans-serif}
+body > main > section[data-reference-section="90"] .toddler-spotlight__copy>a i{background:#EE0049}
 
 body > main > section[data-reference-section="91"].daily-learning{display:grid;max-width:none;padding:8.8vw 5.6vw 7.4vw;grid-template-columns:1.5fr 1fr 1fr;gap:24px;align-items:start;background:#fbf8ff;color:#252b38}
-body > main > section[data-reference-section="91"] .daily-learning__intro>p{color:#ed575e;font:900 1.3rem/var(--text-leading) "DM Sans", sans-serif;text-decoration-color:#f6d370}
+body > main > section[data-reference-section="91"] .daily-learning__intro>p{color:#EE0049;font:900 1.3rem/var(--text-leading) "DM Sans", sans-serif;text-decoration-color:#EE0049}
 body > main > section[data-reference-section="91"] h2{font:900 clamp(2.1rem,3.05vw,3.6rem)/var(--text-leading) "DM Sans", sans-serif;letter-spacing:0.02em}
-body > main > section[data-reference-section="91"] h2 em{color:#e94e55}
+body > main > section[data-reference-section="91"] h2 em{color:#EE0049}
 body > main > section[data-reference-section="91"] .daily-learning__intro>span{margin:27px 0;color:#807878;font:400 max(16px, clamp(.95rem,1.05vw,1.2rem))/var(--text-leading) "DM Sans", sans-serif}
-body > main > section[data-reference-section="91"] .daily-learning__intro>a{border-color:#e95057;color:#e95057;font:900 1.2rem/var(--text-leading) "DM Sans", sans-serif}
-body > main > section[data-reference-section="91"] .daily-learning__intro>a i,body > main > section[data-reference-section="91"] .daily-learning__creative>a{background:#e95057}
+body > main > section[data-reference-section="91"] .daily-learning__intro>a{border-color:#EE0049;color:#EE0049;font:900 1.2rem/var(--text-leading) "DM Sans", sans-serif}
+body > main > section[data-reference-section="91"] .daily-learning__intro>a i,body > main > section[data-reference-section="91"] .daily-learning__creative>a{background:#EE0049}
 body > main > section[data-reference-section="91"] .daily-learning__creative{padding:22px;background:#fff1f2;border-radius:25px}
-body > main > section[data-reference-section="91"] .daily-learning__creative h3{margin-bottom:22px;color:#e95057;font:800 1.45rem/var(--text-leading) "DM Sans", sans-serif}
+body > main > section[data-reference-section="91"] .daily-learning__creative h3{margin-bottom:22px;color:#EE0049;font:800 1.45rem/var(--text-leading) "DM Sans", sans-serif}
 body > main > section[data-reference-section="91"] .daily-learning__creative img{height:19vw;min-height:230px}
 body > main > section[data-reference-section="91"] .daily-learning__creative>a{width:72px;height:72px;right:15px;bottom:15px;box-shadow:0 0 0 7px #fff1f2}
 body > main > section[data-reference-section="91"] .daily-learning__side{gap:24px}
@@ -167,12 +167,12 @@ body > main > section[data-reference-section="91"] .daily-learning__side img{hei
 
 body > main > section[data-reference-section="92"].moments-gallery{padding:5.5vw 5vw 7vw;background:#fbf8ff;color:#252b38}
 body > main > section[data-reference-section="92"] header{max-width:none;margin-bottom:4.8vw}
-body > main > section[data-reference-section="92"] header p{color:#ed575e;font:900 1.3rem/var(--text-leading) "DM Sans", sans-serif;text-decoration-color:#f6d370}
+body > main > section[data-reference-section="92"] header p{color:#EE0049;font:900 1.3rem/var(--text-leading) "DM Sans", sans-serif;text-decoration-color:#EE0049}
 body > main > section[data-reference-section="92"] h2{font:900 clamp(2.5rem,3.15vw,3.6rem)/var(--text-leading) "DM Sans", sans-serif;letter-spacing:0.02em}
-body > main > section[data-reference-section="92"] h2 em{color:#e94e55}
+body > main > section[data-reference-section="92"] h2 em{color:#EE0049}
 body > main > section[data-reference-section="92"] header span{color:#807878;font:400 max(16px, clamp(.95rem,1.1vw,1.2rem))/var(--text-leading) "DM Sans", sans-serif}
-body > main > section[data-reference-section="92"] header>a{border-color:#e95057;color:#e95057;font:900 1.2rem/var(--text-leading) "DM Sans", sans-serif}
-body > main > section[data-reference-section="92"] header>a i{background:#e95057}
+body > main > section[data-reference-section="92"] header>a{border-color:#EE0049;color:#EE0049;font:900 1.2rem/var(--text-leading) "DM Sans", sans-serif}
+body > main > section[data-reference-section="92"] header>a i{background:#EE0049}
 body > main > section[data-reference-section="92"] .moments-gallery__grid{max-width:none;gap:2.1vw}
 body > main > section[data-reference-section="92"] .moments-gallery__grid img{height:27vw;border-radius:40px;transform:rotate(-2deg)}
 body > main > section[data-reference-section="92"] .moments-gallery__grid img:nth-child(2){height:30vw;transform:none}
@@ -193,7 +193,7 @@ body > main > section[data-reference-section="94"] h2 img{width:6.4vw;height:6.4
 body > main > section[data-reference-section="94"] h2 img:nth-of-type(2){width:18vw;height:5vw;border-radius:100px}
 body > main > section[data-reference-section="94"] h2 em{color:#0eaaa5}
 body > main > section[data-reference-section="94"] h2 strong{color:#ff6041}
-body > main > section[data-reference-section="94"] h2 b{color:#e90046}
+body > main > section[data-reference-section="94"] h2 b{color:#EE0049}
 
 body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]).school-events{padding:6vw 6.25vw 4vw;color:#3e3e3e;background:#fff}
 body > main > section:is([data-reference-section="95"], [data-reference-section="95c"]) header{max-width:none;margin-bottom:4.6vw}
