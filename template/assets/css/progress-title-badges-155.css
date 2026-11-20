@@ -45,6 +45,8 @@
     section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__open-badge > i {
         font-size: 26px;
         line-height: 1;
+        color: #fff;
+        text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
     }
 
     section:is([data-reference-section="155"], [data-reference-section="155b"]) .parent-progress__accordion > :nth-child(1) { --progress-badge-color: #ffd43d; }
