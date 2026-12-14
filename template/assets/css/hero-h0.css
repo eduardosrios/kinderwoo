@@ -860,13 +860,13 @@
   }
 
   .hero-h0 .hero-h0__feature h3 {
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     text-align: right;
   }
 
   .hero-h0__slide-subtitle {
     display: block;
-    grid-area: 2 / 1;
+    grid-area: 1 / 1;
     justify-self: end;
     margin: 0;
     font-size: 16px;
