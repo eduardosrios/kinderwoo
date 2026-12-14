@@ -266,6 +266,10 @@
 
   .hero-h0__brand {
     font-size: clamp(25px, 3.3cqi, 43px);
+    font-weight: 800;
+    font-kerning: normal;
+    letter-spacing: -.035em;
+    line-height: 1.05;
   }
 
   .hero-h0__store-actions {
