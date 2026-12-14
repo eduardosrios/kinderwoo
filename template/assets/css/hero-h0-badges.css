@@ -195,7 +195,8 @@
 
   .hero-h0__badge-arc {
     --h0-badge-arc-width: 8px;
-    --h0-badge-arc-outset: calc(var(--h0-badge-border-width) + var(--h0-badge-arc-width) / 2);
+    /* Overlap the circle slightly so the two antialiased edges meet. */
+    --h0-badge-arc-outset: calc(var(--h0-badge-border-width) + var(--h0-badge-arc-width) / 2 - 1.5px);
     position: absolute;
     inset: calc(-1 * var(--h0-badge-arc-outset)) auto auto calc(-1 * var(--h0-badge-arc-outset));
     display: block;
@@ -324,10 +325,6 @@
   .hero-h0__badge-deck {
     --h0-badge-spin: 90deg;
     --h0-badge-spin-time: 720ms;
-  }
-
-  .hero-h0__badge-arc {
-    transition: none;
   }
 }
 
