@@ -11,6 +11,7 @@
     [colors[index], colors[other]] = [colors[other], colors[index]];
   }
   badges.forEach((badge, index) => badge.style.setProperty('--ribbon-badge-color', colors[index]));
+  enableBadgeMotion();
 
   const svg = ribbon.querySelector('svg');
   const tracks = svg.querySelectorAll('.hero-h0-ribbon__track');
@@ -39,4 +40,106 @@
     });
     observer.observe(svg);
   });
+
+  function enableBadgeMotion() {
+    const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const states = badges.map(badge => ({ badge, x: 0, y: 0, vx: 0, vy: 0, reboundFrom: null }));
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    let pointer = null;
+    let frame = 0;
+    let previousTime = 0;
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function update(time) {
+      const dt = previousTime ? Math.min((time - previousTime) / 1000, 0.032) : 1 / 60;
+      const damping = Math.exp(-11 * dt);
+      const bounds = ribbon.getBoundingClientRect();
+      const anchors = states.map(state => ({
+        state,
+        x: state.badge.offsetLeft,
+        y: state.badge.offsetTop,
+        radius: state.badge.offsetWidth / 2
+      }));
+      frame = 0;
+      previousTime = time;
+      let moving = false;
+
+      for (const { state, x, y, radius } of anchors) {
+        const limit = Math.min(44, radius * 0.36);
+        const minX = Math.min(0, radius - x);
+        const maxX = Math.max(0, bounds.width - radius - x);
+        const minY = Math.min(0, radius - y);
+        const maxY = Math.max(0, bounds.height - radius - y);
+        const displacement = Math.hypot(state.x, state.y);
+        const speed = Math.hypot(state.vx, state.vy);
+        let targetX = 0;
+        let targetY = 0;
+
+        if (state.reboundFrom && displacement < 0.2 && speed < 3 &&
+          (!pointer || Math.hypot(pointer.x - state.reboundFrom.x, pointer.y - state.reboundFrom.y) >= 12)) {
+          state.reboundFrom = null;
+        }
+
+        if (pointer && !state.reboundFrom && limit) {
+          const dx = bounds.left + x + state.x - pointer.x;
+          const dy = bounds.top + y + state.y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          const pressure = clamp((radius + limit * 1.15 - distance) / (limit * 1.7), 0, 1);
+
+          if (pressure > 0 && displacement >= limit * 0.84) {
+            // Release the spring. Wait for a fresh approach before repelling again.
+            state.reboundFrom = pointer;
+          } else {
+            targetX = clamp(limit * pressure * (distance ? dx / distance : 1), minX, maxX);
+            targetY = clamp(limit * pressure * (distance ? dy / distance : 0), minY, maxY);
+          }
+        }
+
+        state.vx = (state.vx + (targetX - state.x) * 240 * dt) * damping;
+        state.vy = (state.vy + (targetY - state.y) * 240 * dt) * damping;
+        const nextX = clamp(state.x + state.vx * dt, minX, maxX);
+        const nextY = clamp(state.y + state.vy * dt, minY, maxY);
+        const distance = Math.hypot(nextX, nextY);
+        const scale = distance > limit ? limit / distance : 1;
+        state.x = nextX * scale;
+        state.y = nextY * scale;
+
+        if (Math.hypot(targetX - state.x, targetY - state.y) < 0.2 && Math.hypot(state.vx, state.vy) < 3) {
+          Object.assign(state, { x: targetX, y: targetY, vx: 0, vy: 0 });
+        } else {
+          moving = true;
+        }
+        state.badge.style.translate = state.x || state.y ? `${state.x}px ${state.y}px` : '';
+      }
+
+      if (moving) schedule();
+      else previousTime = 0;
+    }
+
+    function release() {
+      pointer = null;
+      if (motion.matches) schedule();
+    }
+
+    ribbon.addEventListener('pointermove', event => {
+      if (!motion.matches || event.pointerType !== 'mouse') return;
+      pointer = { x: event.clientX, y: event.clientY };
+      schedule();
+    });
+    ribbon.addEventListener('pointerleave', release);
+    ribbon.addEventListener('pointercancel', release);
+    motion.addEventListener('change', () => {
+      pointer = null;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+      states.forEach(state => {
+        Object.assign(state, { x: 0, y: 0, vx: 0, vy: 0, reboundFrom: null });
+        state.badge.style.translate = '';
+      });
+    });
+  }
 })();
