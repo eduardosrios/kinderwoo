@@ -69,7 +69,7 @@
       let moving = false;
 
       for (const { state, x, y, radius } of anchors) {
-        const limit = reduced ? Math.min(28, radius * 0.28) : Math.min(44, radius * 0.36);
+        const limit = reduced ? Math.min(50, radius * 0.44) : Math.min(80, radius * 0.66);
         const minX = Math.min(0, radius - x);
         const maxX = Math.max(0, bounds.width - radius - x);
         const minY = Math.min(0, radius - y);
