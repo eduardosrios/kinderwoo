@@ -41,6 +41,7 @@
     grid-template-columns: clamp(40px, 4vw, 72px) minmax(0, 1fr);
     align-items: center;
     gap: clamp(10px, 1vw, 18px);
+    z-index: 1;
   }
 
   .hero-h0__intro-icon {
