@@ -726,7 +726,8 @@
   font-size: clamp(35px, 3.44vw, 69px);
 }
 
-.hero-h0__slide-subtitle {
+.hero-h0__slide-subtitle,
+.hero-h0__slide-divider {
   display: none;
 }
 
@@ -879,11 +880,11 @@
 
   .hero-h0__feature {
     display: grid;
-    grid-template-columns: minmax(0, 50%) minmax(0, max-content);
+    grid-template-columns: minmax(0, 50%) auto minmax(0, max-content);
     grid-template-rows: 1fr auto;
     align-items: end;
     justify-content: end;
-    gap: clamp(12px, .85vw, 17px) 24px;
+    gap: clamp(12px, .85vw, 17px) clamp(8px, .65vw, 12px);
   }
 
   .hero-h0 .hero-h0__feature h3 {
@@ -902,8 +903,17 @@
     text-align: right;
   }
 
-  .hero-h0__actions {
+  .hero-h0__slide-divider {
+    display: block;
     grid-area: 1 / 2 / 3 / 3;
+    inline-size: clamp(18px, 1.4vw, 24px);
+    block-size: clamp(144px, 12vw, 200px);
+    margin-block-end: clamp(-18px, -1vw, -10px);
+    pointer-events: none;
+  }
+
+  .hero-h0__actions {
+    grid-area: 1 / 3 / 3 / 4;
     align-items: flex-end;
     gap: clamp(15px, 1.7vw, 34px) clamp(8px, 0.65vw, 14px);
     margin-block: 0 clamp(-24px, -1.3vw, -12px);
