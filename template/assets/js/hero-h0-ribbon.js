@@ -43,8 +43,9 @@
 
   function enableBadgeMotion() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const states = badges.map(badge => ({ badge, x: 0, y: 0, vx: 0, vy: 0, reboundFrom: null }));
+    const states = badges.map(badge => ({ badge, x: 0, y: 0, vx: 0, vy: 0, rebound: null }));
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const roomAlong = (direction, min, max) => direction ? (direction < 0 ? min : max) / direction : Infinity;
     let pointer = null;
     let frame = 0;
     let previousTime = 0;
@@ -69,35 +70,48 @@
       let moving = false;
 
       for (const { state, x, y, radius } of anchors) {
-        const limit = reduced ? Math.min(50, radius * 0.44) : Math.min(80, radius * 0.66);
+        const limit = reduced ? Math.min(72, radius * 0.63) : Math.min(120, radius * 1.03);
         const minX = Math.min(0, radius - x);
         const maxX = Math.max(0, bounds.width - radius - x);
         const minY = Math.min(0, radius - y);
         const maxY = Math.max(0, bounds.height - radius - y);
-        const displacement = Math.hypot(state.x, state.y);
-        const speed = Math.hypot(state.vx, state.vy);
         let targetX = 0;
         let targetY = 0;
 
-        if (state.reboundFrom && displacement < 0.2 && speed < 3 &&
-          (!pointer || Math.hypot(pointer.x - state.reboundFrom.x, pointer.y - state.reboundFrom.y) >= 12)) {
-          state.reboundFrom = null;
+        if (state.rebound) {
+          const [x, y] = state.rebound;
+          // Resume dodging as soon as the badge reaches the opposite side.
+          if (state.x * x + state.y * y >= (x * x + y * y) * 0.9) state.rebound = null;
         }
 
-        if (pointer && !state.reboundFrom && limit) {
+        if (pointer && !state.rebound && limit) {
           const dx = bounds.left + x + state.x - pointer.x;
           const dy = bounds.top + y + state.y - pointer.y;
           const distance = Math.hypot(dx, dy);
-          const pressure = clamp((radius + limit * 1.15 - distance) / (limit * 1.7), 0, 1);
+          const directionX = distance ? dx / distance : 1;
+          const directionY = distance ? dy / distance : 0;
+          const reach = Math.min(limit, roomAlong(directionX, minX, maxX), roomAlong(directionY, minY, maxY));
+          const pressure = clamp((radius + limit * 1.32 - distance) / (limit * 1.05), 0, 1);
+          const dodge = Math.min(limit * pressure, reach);
 
-          if (pressure > 0 && displacement >= limit * 0.84) {
-            // Release the spring. Wait for a fresh approach before repelling again.
-            state.reboundFrom = pointer;
-          } else {
-            targetX = clamp(limit * pressure * (distance ? dx / distance : 1), minX, maxX);
-            targetY = clamp(limit * pressure * (distance ? dy / distance : 0), minY, maxY);
+          targetX = directionX * dodge;
+          targetY = directionY * dodge;
+          if (reach > 2 && dodge === reach && state.x * directionX + state.y * directionY >= reach * 0.98) {
+            let reboundX = clamp(-state.x * 0.82, minX, maxX);
+            let reboundY = clamp(-state.y * 0.82, minY, maxY);
+            // Use room along the artwork edge if it blocks most of the return.
+            if (Math.hypot(reboundX, reboundY) < reach * 0.35) {
+              if (Math.abs(state.y) > Math.abs(state.x)) {
+                reboundX = clamp((maxX >= -minX ? 1 : -1) * reach * 0.6, minX, maxX);
+              } else {
+                reboundY = clamp((maxY >= -minY ? 1 : -1) * reach * 0.6, minY, maxY);
+              }
+            }
+            state.rebound = [reboundX, reboundY];
           }
         }
+
+        if (state.rebound) [targetX, targetY] = state.rebound;
 
         state.vx = (state.vx + (targetX - state.x) * 240 * dt) * damping;
         state.vy = (state.vy + (targetY - state.y) * 240 * dt) * damping;
@@ -122,6 +136,7 @@
 
     function release() {
       pointer = null;
+      states.forEach(state => { state.rebound = null; });
       schedule();
     }
 
@@ -136,5 +151,6 @@
     ribbon.addEventListener('pointerleave', release);
     ribbon.addEventListener('pointercancel', release);
     reducedMotion.addEventListener('change', release);
+    window.addEventListener('resize', release);
   }
 })();
