@@ -71,13 +71,13 @@
 
 .hero-h0-ribbon__wave use {
   fill: none;
-  stroke: #f9c8e9;
-  stroke-width: 72;
+  stroke: #fff;
+  stroke-width: 60;
 }
 
 .hero-h0-ribbon__wave text {
   fill: #101f50;
-  font: 600 36px var(--bs-font-sans-serif);
+  font: 600 28px var(--bs-font-sans-serif);
   font-kerning: none;
   letter-spacing: .02em;
   white-space: pre;
