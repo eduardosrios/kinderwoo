@@ -61,11 +61,11 @@
     border-block-start-color: transparent;
   }
 
-  .hero-h0__stage--previews .hero-h0__photos {
+  .hero-h0__stage--previews .hero-h0__slides {
     inset-block-start: calc(-1 * var(--h0-photo-border-width));
   }
 
-  .hero-h0__stage--previews .hero-h0__photos > * {
+  .hero-h0__stage--previews .hero-h0__slide {
     border-block-start: var(--h0-photo-border-width) solid var(--h0-photo-border-color);
   }
 

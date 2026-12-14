@@ -552,42 +552,39 @@
 
 .hero-h0__stage {
   --h0-photo-inset: clamp(16px, 3vw, 60px);
+  --h0-photo-bottom-inset: clamp(24px, 2vw, 40px);
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
   aspect-ratio: 1886 / 810;
   min-height: 380px;
-  padding: 0 var(--h0-photo-inset) clamp(24px, 2vw, 40px);
   overflow: hidden;
   border-radius: clamp(18px, 1.5vw, 30px);
   background: #182943;
 }
 
-.hero-h0__photos,
-.hero-h0__stage::after {
+.hero-h0__slides,
+.hero-h0__slide-image,
+.hero-h0__slide::after,
+.hero-h0__feature {
   position: absolute;
   inset: 0;
-  z-index: -2;
 }
 
-.hero-h0__photos .carousel-item,
-.hero-h0__photos img {
+.hero-h0__slide {
+  height: 100%;
+  overflow: hidden;
+  background: #182943;
+}
+
+.hero-h0__slide-image {
   width: 100%;
   height: 100%;
-}
-
-.hero-h0__photos img {
   display: block;
   object-fit: cover;
   object-position: 50% 38%;
 }
 
-.hero-h0__stage::after {
-  z-index: -1;
+.hero-h0__slide::after {
   content: "";
   background: linear-gradient(90deg, rgb(9 19 35 / 78%), transparent 72%),
     linear-gradient(0deg, rgb(9 19 35 / 56%), transparent 56%);
@@ -597,6 +594,7 @@
 .hero-h0__semicircle {
   position: absolute;
   inset: 0 auto auto 50%;
+  z-index: 1;
   display: grid;
   width: clamp(114px, 12.5vw, 250px);
   aspect-ratio: 2 / 1;
@@ -637,6 +635,15 @@
 
 .hero-h0__stamp::after {
   inset: 40%;
+}
+
+.hero-h0__feature {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: end;
+  padding: 0 var(--h0-photo-inset) var(--h0-photo-bottom-inset);
 }
 
 .hero-h0 .hero-h0__feature h3 {
@@ -690,6 +697,13 @@
   transform: rotate(45deg);
 }
 
+.hero-h0__arrows {
+  position: absolute;
+  inset-block-end: var(--h0-photo-bottom-inset);
+  inset-inline-end: var(--h0-photo-inset);
+  z-index: 1;
+}
+
 .hero-h0__arrows button {
   width: clamp(39px, 2.6vw, 52px);
   height: clamp(31px, 1.7vw, 34px);
@@ -719,14 +733,7 @@
     line-height: 1.5;
   }
 
-  .hero-h0__stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
-    grid-template-rows: 1fr auto;
-    gap: clamp(12px, .85vw, 17px) 24px;
-  }
-
-  .hero-h0__stage::after {
+  .hero-h0__slide::after {
     background: linear-gradient(270deg, rgb(9 19 35 / 78%), transparent 72%),
       linear-gradient(0deg, rgb(9 19 35 / 56%), transparent 56%);
   }
@@ -736,21 +743,16 @@
     --h0-slide-duration: 820ms;
     --h0-slide-easing: cubic-bezier(.4, 0, .2, 1);
     overflow: visible;
+    background: transparent;
   }
 
-  .hero-h0__stage--previews .hero-h0__photos {
+  .hero-h0__stage--previews .hero-h0__slides {
     overflow: visible;
     clip-path: inset(0 max(-80%, calc((100% - 100vw) / 2)));
     border-radius: inherit;
-    pointer-events: none;
   }
 
-  .hero-h0__stage--previews::after,
-  .hero-h0__stage--previews .hero-h0__photos > * {
-    border-radius: inherit;
-  }
-
-  .hero-h0__stage--previews .hero-h0__photos > * {
+  .hero-h0__stage--previews .hero-h0__slide {
     position: absolute;
     inset: 0 auto auto 0;
     display: block;
@@ -758,13 +760,13 @@
     width: 100%;
     height: var(--h0-slide-height);
     margin: 0;
-    overflow: hidden;
+    border-radius: inherit;
     transform: none;
     translate: calc(var(--h0-slide-offset) * (100% + var(--h0-slide-gap)));
     transition: none;
   }
 
-  .hero-h0__stage--previews.is-sliding .hero-h0__photos > * {
+  .hero-h0__stage--previews.is-sliding .hero-h0__slide {
     transition: translate var(--h0-slide-duration) var(--h0-slide-easing),
       height var(--h0-slide-duration) var(--h0-slide-easing);
   }
@@ -776,7 +778,11 @@
   }
 
   .hero-h0__feature {
-    display: contents;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: clamp(12px, .85vw, 17px) 24px;
   }
 
   .hero-h0 .hero-h0__feature h3 {
@@ -803,8 +809,8 @@
   }
 
   .hero-h0__arrows {
-    position: absolute;
     inset-block-start: clamp(18px, 2vw, 36px);
+    inset-block-end: auto;
     inset-inline-end: clamp(18px, 1.5vw, 30px);
     flex-direction: column;
   }

@@ -4,10 +4,11 @@
   const gallery = document.querySelector('#hero-h0-gallery');
   if (!gallery) return;
 
-  const photos = gallery.querySelector('.hero-h0__photos');
-  const slides = [...photos.querySelectorAll('.carousel-item')];
-  if (slides.length < 3) return;
+  const track = gallery.querySelector('.hero-h0__slides');
+  const slides = [...track.querySelectorAll('.carousel-item')];
+  if (!slides.length) return;
 
+  const hasPreviews = slides.length >= 3;
   const desktop = window.matchMedia('(min-width: 992px)');
   let enteringPreview;
 
@@ -30,7 +31,11 @@
     slides.forEach((slide, slideIndex) => {
       const offset = slideIndex === index ? 0 : slide === previous ? -1 : slide === next ? 1 : 2;
       position(slide, offset);
-      if (desktop.matches && offset !== 0) slide.setAttribute('aria-hidden', 'true');
+      if (offset !== 0 && slide.contains(document.activeElement)) {
+        gallery.querySelector('[data-bs-slide="next"]').focus({ preventScroll: true });
+      }
+      slide.inert = offset !== 0;
+      if (slide.inert) slide.setAttribute('aria-hidden', 'true');
       else slide.removeAttribute('aria-hidden');
     });
   }
@@ -40,20 +45,21 @@
   }
 
   showNeighbors(activeIndex());
-  gallery.classList.add('hero-h0__stage--previews');
+  gallery.classList.toggle('hero-h0__stage--previews', hasPreviews);
 
   gallery.addEventListener('slide.bs.carousel', event => {
-    if (event.target !== gallery || !desktop.matches || event.defaultPrevented) return;
+    if (event.target !== gallery || !hasPreviews || !desktop.matches || event.defaultPrevented) return;
 
     const direction = slides[event.to] === slideAt(event.from, 1) ? 1 : -1;
     const leavingPreview = slideAt(event.from, -direction);
 
-    // The wrapping photo must enter one edge while its existing frame exits the other.
+    // The wrapping slide must enter one edge while its existing frame exits the other.
     enteringPreview = slideAt(event.to, direction).cloneNode(true);
     enteringPreview.classList.remove('carousel-item');
+    enteringPreview.inert = true;
     enteringPreview.setAttribute('aria-hidden', 'true');
     position(enteringPreview, direction * 2);
-    photos.append(enteringPreview);
+    track.append(enteringPreview);
 
     gallery.classList.add('is-sliding');
     // Resolve the starting positions and transition styles before moving the slides.
