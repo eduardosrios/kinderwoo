@@ -434,7 +434,7 @@ sourceMap['176b'] = { ...sourceMap['176'] };
     const bounds = target.getBoundingClientRect();
     const borderRight = target.offsetWidth - target.clientWidth - target.clientLeft;
     const borderBottom = target.offsetHeight - target.clientHeight - target.clientTop;
-    const interactive = [...target.querySelectorAll('a,button,input,select,textarea,summary,[role="button"],video[controls],audio[controls]')]
+    const interactive = [...target.querySelectorAll('a,button,input,select,textarea,summary,[role="button"],video[controls],audio[controls],[data-controls-obstacle]')]
       .filter((element) => !controls.contains(element) && getComputedStyle(element).visibility !== 'hidden')
       .map((element) => element.getBoundingClientRect()).filter((rect) => rect.width && rect.height);
     const text = [];
