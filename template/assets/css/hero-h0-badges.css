@@ -197,7 +197,7 @@
     background: var(--h0-yellow);
     mask: url("https://cdn-icons-png.flaticon.com/512/11837/11837118.png") center / contain no-repeat;
     translate: -50% -50%;
-    rotate: -18deg;
+    rotate: -28deg;
     transition: inset-block-start var(--h0-badge-slide) ease-in-out,
       inset-inline-start var(--h0-badge-slide) ease-in-out,
       rotate var(--h0-badge-slide) ease-in-out;
