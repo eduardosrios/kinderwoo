@@ -498,9 +498,9 @@
 
   .hero-h0 .hero-h0__actions a,
   .hero-h0 .hero-h0__actions a:hover {
-    width: clamp(146px, 14vw, 236px);
-    height: 146px;
-    padding: 0;
+    width: calc(clamp(146px, 14vw, 236px) + 16px);
+    height: 164px;
+    padding: 18px 8px 0;
     border: 0;
     border-radius: 18px;
     background: transparent;
@@ -511,10 +511,12 @@
 
   .hero-h0__actions a {
     --h0-action-color: #ff6b45;
+    --h0-action-height: 60px;
     --h0-action-angle: 15deg;
     --h0-action-motion: 480ms cubic-bezier(.32, .7, .24, 1);
-    --h0-ball-inset: 27px;
+    --h0-ball-inset: 38px;
     --h0-ball-position: calc(100% - var(--h0-ball-inset));
+    --h0-ball-spin: 0turn;
   }
 
   .hero-h0__actions a + a {
@@ -524,13 +526,14 @@
   .hero-h0__actions a:is(:hover, :focus-visible) {
     --h0-action-angle: -15deg;
     --h0-ball-position: var(--h0-ball-inset);
+    --h0-ball-spin: -1turn;
   }
 
   .hero-h0__action-beam {
     position: relative;
     display: grid;
     width: 100%;
-    height: 60px;
+    height: var(--h0-action-height);
     place-items: center;
     border-radius: 30px;
     background: var(--h0-action-color);
@@ -543,19 +546,14 @@
     top: 0;
     left: var(--h0-ball-position);
     display: grid;
-    width: 44px;
+    width: var(--h0-action-height);
     aspect-ratio: 1;
     place-items: center;
     border-radius: 50%;
     background: var(--h0-action-color);
-    transform: translate(-50%, -100%);
-    transition: left var(--h0-action-motion);
+    transform: translate(-50%, -100%) rotate(calc(var(--h0-ball-spin) - var(--h0-action-angle)));
+    transition: left var(--h0-action-motion), transform var(--h0-action-motion);
     pointer-events: none;
-  }
-
-  .hero-h0__action-ball i {
-    transform: rotate(calc(-1 * var(--h0-action-angle)));
-    transition: transform var(--h0-action-motion);
   }
 
   .hero-h0__action-arrow {
