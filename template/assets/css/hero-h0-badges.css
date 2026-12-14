@@ -241,7 +241,7 @@
     fill: none;
     stroke: var(--h0-photo-border-color);
     stroke-width: var(--h0-badge-arc-width);
-    stroke-linecap: round;
+    stroke-linecap: square;
     pointer-events: none;
   }
 
