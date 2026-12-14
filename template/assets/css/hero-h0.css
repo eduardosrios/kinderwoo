@@ -488,18 +488,14 @@
   }
 
   .hero-h0__home-icon {
-    display: grid;
+    display: block;
     flex: none;
     box-sizing: border-box;
     inline-size: clamp(38px, 2.2vw, 44px);
     aspect-ratio: 1;
     padding: 8px;
-  }
-
-  .hero-h0__home-icon::before {
     background: #fff;
-    mask: url("https://cdn-icons-png.flaticon.com/512/6997/6997164.png") center / contain no-repeat;
-    content: "";
+    mask: url("https://cdn-icons-png.flaticon.com/512/6997/6997164.png") center / contain no-repeat content-box;
   }
 
   .hero-h0__desktop-nav .hero-h0__nav-link {
