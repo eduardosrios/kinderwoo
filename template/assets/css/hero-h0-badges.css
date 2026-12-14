@@ -168,7 +168,7 @@
     grid-column: 1;
     justify-self: start;
     width: min(100%, var(--h0-badge-size));
-    background: #0b264e;
+    background: #002274;
     color: #fff;
   }
 
