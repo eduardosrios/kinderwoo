@@ -1077,13 +1077,13 @@
     inset-inline-start: 50%;
     z-index: 1;
     translate: -50% 0;
-    inline-size: clamp(72px, 4.8vw, 96px);
+    inline-size: clamp(78px, 5.15vw, 104px);
     aspect-ratio: 1;
     grid-template: 1fr / 1fr;
     place-items: center;
     border-radius: 50%;
     color: #fff;
-    font-size: clamp(28px, 2.2vw, 42px);
+    font-size: clamp(25px, 1.95vw, 36px);
   }
 
   .hero-h0__action-shorts > * {
@@ -1092,13 +1092,13 @@
 
   .hero-h0__action-shorts > .fa-brands {
     z-index: 1;
-    color: #fff;
+    color: var(--h0-blue);
   }
 
   .hero-h0__action-shorts-shape {
     inline-size: 100%;
     aspect-ratio: 1;
-    background: #ef0d70;
+    background: var(--h0-yellow);
     mask: url("../images/classroom-flower-mask-7583572.png") center / contain no-repeat;
   }
 }
