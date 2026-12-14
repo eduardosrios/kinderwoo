@@ -485,7 +485,11 @@
   }
 
   .hero-h0__desktop-nav.is-measuring > div.hero-h0__nav-item[hidden] {
-    display: block;
+    display: block !important;
+  }
+
+  .hero-h0__desktop-nav.is-measuring > :is(a.hero-h0__nav-item, .hero-h0__nav-more)[hidden] {
+    display: flex !important;
   }
 
   .hero-h0__nav-more {
@@ -493,6 +497,7 @@
     flex: none;
     align-items: center;
     padding-block-start: clamp(5px, .53vw, 10px);
+    padding-inline-start: 24px;
   }
 
   .hero-h0__nav-more-toggle {
