@@ -60,7 +60,7 @@
   }
 
   .hero-h0__surface:has(.hero-h0__badge-deck.is-expanded) .hero-h0__intro > :is(h2, .hero-h0__intro-description) {
-    opacity: 0.35;
+    opacity: 0.2;
     translate: 0 clamp(-44px, -2.4vw, -24px);
     transition-delay: 0s;
   }
