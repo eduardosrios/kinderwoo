@@ -239,6 +239,7 @@
   const heroCrop = 'referencias/references-used/hero/cutted-section/cutted-01.jpg';
   const footerCrop = 'referencias/references-used/footer/cutted-section/cutted-03.jpg';
   const sourceMap = {
+    H0: { c: 'referencias/final-references/top 20/top 5/hero/auWek9nHD7WH.jpg', omitOriginal: true },
     H1: { c: heroCrop, o: heroCrop, hasOriginal: false },
     H2: { c: heroCrop, o: heroCrop, hasOriginal: false },
     F1: { c: footerCrop, o: footerCrop, hasOriginal: false },
@@ -376,11 +377,13 @@ sourceMap['176b'] = { ...sourceMap['176'] };
     const originalDescription = paths.hasOriginal
       ? `Open original image for ${description}`
       : `Open supplied source image for ${description}; separate original unavailable`;
-    const originalLink = makeLink('O', toLocalUrl(paths.o), 'reference-control--original', originalDescription);
-    originalLink.title = originalDescription;
-    originalLink.dataset.originalAvailable = String(paths.hasOriginal);
     controls.append(cropLink);
-    if (!paths.omitOriginal) controls.append(originalLink);
+    if (!paths.omitOriginal) {
+      const originalLink = makeLink('O', toLocalUrl(paths.o), 'reference-control--original', originalDescription);
+      originalLink.title = originalDescription;
+      originalLink.dataset.originalAvailable = String(paths.hasOriginal);
+      controls.append(originalLink);
+    }
     const numberButton = makeButton(number, 'reference-control--number', `Copy section code ${number}`);
     const multiButton = makeButton('C+', 'reference-control--multi', 'Toggle multi-copy for section codes');
     multiButton.setAttribute('aria-pressed', 'false');
