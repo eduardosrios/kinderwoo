@@ -886,7 +886,8 @@
     align-content: end;
     align-items: end;
     justify-content: end;
-    gap: clamp(12px, .85vw, 17px) var(--bs-gutter-x);
+    row-gap: clamp(12px, .85vw, 17px);
+    column-gap: calc(var(--bs-gutter-x) + clamp(12px, .85vw, 16px));
     padding-inline-end: calc(var(--h0-photo-inset) + 12px);
     padding-block-end: calc(var(--h0-photo-bottom-inset) + 12px);
   }
