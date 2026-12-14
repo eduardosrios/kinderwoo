@@ -575,9 +575,3 @@
     display: none;
   }
 }
-
-@media (min-width: 992px) and (prefers-reduced-motion: reduce) {
-  .hero-h0__actions a {
-    --h0-action-motion: 0s;
-  }
-}
