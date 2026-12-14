@@ -409,6 +409,14 @@
     border-top: clamp(5px, .53vw, 10px) solid var(--nav-accent);
   }
 
+  .hero-h0__desktop-nav > .hero-h0__nav-item:first-child {
+    --h0-nav-padding-start: 0px;
+  }
+
+  .hero-h0__desktop-nav:not(.is-measuring) > :nth-last-child(1 of .hero-h0__nav-item:not([hidden])) {
+    --h0-nav-padding-end: 0px;
+  }
+
   .hero-h0__desktop-nav > .hero-h0__nav-item:is(:nth-child(2), :nth-child(5), :nth-last-child(2)) {
     --nav-accent: var(--nav-coral);
   }
@@ -442,7 +450,8 @@
     justify-content: center;
     gap: clamp(3px, .4vw, 8px);
     min-height: 0 !important;
-    padding: 0 12px;
+    padding-block: 0;
+    padding-inline: var(--h0-nav-padding-start, 12px) var(--h0-nav-padding-end, 12px);
     color: inherit;
     font-size: 18px;
     font-weight: 600;

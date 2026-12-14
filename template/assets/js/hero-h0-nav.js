@@ -44,12 +44,14 @@
 
     nav.classList.add('is-measuring');
     const widths = items.map(item => item.getBoundingClientRect().width);
+    const endPadding = parseFloat(getComputedStyle(controls[0] ?? nav).paddingInlineEnd);
     const moreWidth = more.getBoundingClientRect().width;
     nav.classList.remove('is-measuring');
 
     const totalWidth = widths.reduce((sum, width) => sum + width, 0);
-    const needsOverflow = items.length > maxVisibleItems || totalWidth > available;
-    let remaining = available - (needsOverflow ? moreWidth : 0);
+    // Only the last visible item gives up its trailing padding.
+    const needsOverflow = items.length > maxVisibleItems || totalWidth - endPadding > available;
+    let remaining = available + endPadding - (needsOverflow ? moreWidth : 0);
     let count = 0;
     while (count < Math.min(maxVisibleItems, items.length) && widths[count] <= remaining) {
       remaining -= widths[count];
