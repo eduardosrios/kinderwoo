@@ -164,7 +164,29 @@
   }
 
   .hero-h0__header-links {
+    flex-wrap: nowrap;
+    gap: 0;
     font-size: clamp(16px, 1.6cqi, 22px);
+  }
+
+  .hero-h0__header-links > a {
+    display: grid;
+    flex: none;
+    inline-size: clamp(44px, 4.5cqi, 60px);
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--h0-blue);
+  }
+
+  .hero-h0__header-links > a + a {
+    margin-inline-start: -6px;
+  }
+
+  .hero-h0__header-links > a:focus-visible {
+    z-index: 1;
+    outline-offset: -3px;
   }
 
   .hero-h0__menu {
