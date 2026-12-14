@@ -836,8 +836,7 @@
   }
 
   .hero-h0__slide::after {
-    background: linear-gradient(270deg, rgb(9 19 35 / 78%), transparent 72%),
-      linear-gradient(0deg, rgb(9 19 35 / 56%), transparent 56%);
+    background: linear-gradient(to top, rgb(9 19 35 / 88%), transparent 72%);
   }
 
   .hero-h0__stage--previews {
