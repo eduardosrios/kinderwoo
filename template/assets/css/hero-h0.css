@@ -131,6 +131,10 @@
 }
 
 @media (min-width: 992px) {
+  .hero-h0 > .hero-h0__surface {
+    border-radius: 0;
+  }
+
   .hero-h0__header {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
