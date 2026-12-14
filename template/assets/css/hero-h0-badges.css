@@ -1,5 +1,10 @@
-.hero-h0__badges {
+.hero-h0__badges,
+.hero-h0__intro-icon {
   display: none;
+}
+
+.hero-h0__intro-description {
+  display: contents;
 }
 
 @media (min-width: 992px) {
@@ -31,19 +36,33 @@
     font-size: clamp(27px, 3.2cqi, 41px);
   }
 
-  .hero-h0__intro p {
+  .hero-h0__intro-description {
+    display: grid;
     grid-column: 3;
+    grid-template-columns: clamp(40px, 4vw, 72px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(10px, 1vw, 18px);
+  }
+
+  .hero-h0__intro-icon {
+    display: block;
+    aspect-ratio: 1;
+    background: #fff;
+    mask: url("https://cdn-icons-png.flaticon.com/512/2919/2919363.png") center / contain no-repeat;
+  }
+
+  .hero-h0__intro-description p {
     font-size: 16px;
   }
 
-  .hero-h0__intro > :is(h2, p) {
+  .hero-h0__intro > :is(h2, .hero-h0__intro-description) {
     /* Travel the text width plus the gutter outside the centered intro. */
     --h0-intro-shift: calc(100% + (100vw - 100cqi) / 2 + 1px);
     transition: translate var(--h0-intro-slide) ease-in-out,
       opacity var(--h0-intro-fade) ease-in-out var(--h0-intro-return-delay);
   }
 
-  .hero-h0__surface:has(.hero-h0__badge-deck.is-expanded) .hero-h0__intro > :is(h2, p) {
+  .hero-h0__surface:has(.hero-h0__badge-deck.is-expanded) .hero-h0__intro > :is(h2, .hero-h0__intro-description) {
     opacity: 0;
     translate: calc(var(--h0-intro-shift) * var(--h0-intro-direction, 1)) 0;
     transition-delay: 0s;
