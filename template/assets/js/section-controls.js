@@ -434,6 +434,17 @@ sourceMap['176b'] = { ...sourceMap['176'] };
     const bounds = target.getBoundingClientRect();
     const borderRight = target.offsetWidth - target.clientWidth - target.clientLeft;
     const borderBottom = target.offsetHeight - target.clientHeight - target.clientTop;
+    const container = target.querySelector('[data-controls-container]');
+    const containerStyle = container && getComputedStyle(container);
+    const containerBounds = containerStyle && containerStyle.maxWidth !== 'none'
+      ? container.getBoundingClientRect()
+      : null;
+    const contentLeft = containerBounds
+      ? containerBounds.left + parseFloat(containerStyle.paddingLeft)
+      : bounds.left + target.clientLeft;
+    const contentRight = containerBounds
+      ? containerBounds.right - parseFloat(containerStyle.paddingRight)
+      : bounds.right - borderRight;
     const interactive = [...target.querySelectorAll('a,button,input,select,textarea,summary,[role="button"],video[controls],audio[controls],[data-controls-obstacle]')]
       .filter((element) => !controls.contains(element) && getComputedStyle(element).visibility !== 'hidden')
       .map((element) => element.getBoundingClientRect()).filter((rect) => rect.width && rect.height);
@@ -461,15 +472,25 @@ sourceMap['176b'] = { ...sourceMap['176'] };
       const inset = size === 32 ? 0 : 4;
       const width = columns * size + (columns - 1) * gap;
       const height = rows * size + (rows - 1) * gap;
-      const left = Math.max(bounds.left + target.clientLeft, 0) - bounds.left + inset;
-      const right = Math.min(bounds.right - borderRight, window.innerWidth) - bounds.left - width - inset;
+      const left = Math.max(contentLeft, 0) - bounds.left + inset;
+      const right = Math.min(contentRight, window.innerWidth) - bounds.left - width - inset;
       const top = target.clientTop + inset;
       const bottom = bounds.height - borderBottom - height - inset;
       if (right < left || bottom < top) continue;
       const middle = (top + bottom) / 2;
       const center = (left + right) / 2;
-      const positions = [[right,middle],[right,top],[right,bottom],[left,top],[left,middle],[left,bottom],[center,top],[center,bottom]];
-      for (let y = top; y <= bottom; y += 24) positions.push([right,y],[left,y],[center,y]);
+      const positions = [[right,middle],[right,top],[right,bottom]];
+      if (containerBounds) {
+        const edgePositions = [];
+        for (let y = top; y <= bottom; y += 24) edgePositions.push([right,y]);
+        edgePositions.sort(([, first], [, second]) => Math.abs(first - middle) - Math.abs(second - middle));
+        positions.push(...edgePositions);
+      }
+      positions.push([left,top],[left,middle],[left,bottom],[center,top],[center,bottom]);
+      for (let y = top; y <= bottom; y += 24) {
+        if (!containerBounds) positions.push([right,y]);
+        positions.push([left,y],[center,y]);
+      }
       if (bounds.height < 400) {
         for (let y = top; y <= bottom; y += 12) {
           for (let x = left; x <= right; x += 12) positions.push([x,y]);

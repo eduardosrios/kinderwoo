@@ -32,15 +32,12 @@
     pointer-events: none;
   }
 
-  .hero-h0__badges > .container {
-    position: absolute;
-    inset: 0 0 auto;
-  }
-
   .hero-h0__badge-deck {
     --h0-badge-slide: 560ms;
     --h0-badge-spin: 1.5turn;
     --h0-badge-spin-time: 1400ms;
+    position: absolute;
+    inset: 0 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
     place-items: center;
