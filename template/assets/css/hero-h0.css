@@ -154,6 +154,10 @@
     block-size: 60px;
   }
 
+  .hero-h0__strip-action {
+    font-size: 16px;
+  }
+
   .hero-h0__strip > p,
   .hero-h0__quick-links {
     display: none;
