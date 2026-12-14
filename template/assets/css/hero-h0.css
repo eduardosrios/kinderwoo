@@ -323,6 +323,23 @@
     pointer-events: none;
   }
 
+  .hero-h0__basket-count {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: -4px;
+    inset-inline-end: 4px;
+    display: grid;
+    inline-size: 24px;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--h0-blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1;
+  }
+
   .hero-h0__store-actions {
     --h0-store-icon-track: 56px;
     --h0-store-icon-size: 38px;
