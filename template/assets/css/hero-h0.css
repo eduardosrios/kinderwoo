@@ -378,12 +378,13 @@
     --nav-green: #63f52b;
     display: flex;
     align-self: stretch;
+    gap: 48px;
     margin-block: clamp(8px, .63vw, 12px);
   }
 
   .hero-h0__nav-item {
     --nav-accent: var(--nav-cyan);
-    flex: 1 0 auto;
+    flex: none;
     min-width: max-content;
     border-top: clamp(5px, .53vw, 10px) solid var(--nav-accent);
   }
@@ -463,10 +464,6 @@
     display: none;
   }
 
-  .hero-h0__desktop-nav.is-measuring > .hero-h0__nav-item {
-    flex-grow: 0;
-  }
-
   .hero-h0__desktop-nav.is-measuring > div.hero-h0__nav-item[hidden] {
     display: block;
   }
@@ -475,7 +472,6 @@
     display: flex;
     flex: none;
     align-items: center;
-    margin-inline-start: clamp(6px, .65cqi, 12px);
     padding-block-start: clamp(5px, .53vw, 10px);
   }
 
