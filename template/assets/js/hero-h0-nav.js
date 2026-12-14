@@ -4,6 +4,18 @@
   const nav = document.querySelector('.hero-h0__desktop-nav');
   if (!nav) return;
 
+  const storeActions = document.querySelector('.hero-h0__store-actions');
+  if (storeActions) {
+    const labels = [...storeActions.querySelectorAll('.hero-h0__store-label-text')];
+    const reserveStoreWidth = () => {
+      const widestLabel = Math.max(0, ...labels.map(label => label.getBoundingClientRect().width));
+      storeActions.style.setProperty('--h0-store-max-label-width', `${widestLabel}px`);
+    };
+    const labelObserver = new ResizeObserver(reserveStoreWidth);
+    labels.forEach(label => labelObserver.observe(label));
+    reserveStoreWidth();
+  }
+
   const maxVisibleItems = 5;
   const items = [...nav.querySelectorAll(':scope > .hero-h0__nav-item')];
   const controls = items.map(item => item.matches('a') ? item : item.querySelector('button'));

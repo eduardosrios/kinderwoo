@@ -326,17 +326,21 @@
   .hero-h0__store-actions {
     --h0-store-icon-track: 56px;
     --h0-store-icon-size: 38px;
+    --h0-store-expanded-label-padding: 16px;
     --h0-store-duration: 480ms;
     display: grid;
     grid-template-columns: repeat(2, max-content);
+    inline-size: calc(2 * var(--h0-store-icon-track) + var(--h0-store-max-label-width) + var(--h0-store-expanded-label-padding));
     margin-inline: calc(36px - var(--h0-header-gap));
   }
 
-  .hero-h0__store-actions:not(:has(> :is(:hover, :focus-visible))) > :first-child,
-  .hero-h0__store-actions > :hover,
-  .hero-h0__store-actions:not(:has(> :hover)) > :focus-visible {
+  /* Keep Enroll open when its animation leaves the pointer over the reserved space. */
+  .hero-h0__store-actions:hover:not(:has(> :first-child:hover)) > :last-child,
+  .hero-h0__store-actions > :first-child:hover,
+  .hero-h0__store-actions:not(:hover, :has(> :focus-visible)) > :first-child,
+  .hero-h0__store-actions:not(:hover) > :focus-visible {
     --h0-store-label-track: 1fr;
-    --h0-store-label-padding: 16px;
+    --h0-store-label-padding: var(--h0-store-expanded-label-padding);
     --h0-store-label-opacity: 1;
   }
 
@@ -404,6 +408,11 @@
     opacity: var(--h0-store-label-opacity, 0);
     white-space: nowrap;
     transition: opacity var(--h0-store-duration) ease-in-out;
+  }
+
+  .hero-h0__store-label-text {
+    display: block;
+    inline-size: max-content;
   }
 
   @media (prefers-reduced-motion: reduce) {
