@@ -28,7 +28,7 @@
     align-items: center;
     gap: 0 clamp(14px, 2vw, 32px);
     min-height: calc(var(--h0-badge-size) / 2 + clamp(16px, 1.35vw, 24px));
-    padding-block: clamp(48px, calc(2.2vw + 20px), 62px);
+    padding-block: clamp(58px, calc(2.2vw + 30px), 72px);
   }
 
   .hero-h0 .hero-h0__intro h2 {
