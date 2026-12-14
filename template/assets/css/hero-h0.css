@@ -523,6 +523,10 @@
   font-size: clamp(35px, 3.44vw, 69px);
 }
 
+.hero-h0__slide-subtitle {
+  display: none;
+}
+
 .hero-h0__actions,
 .hero-h0__arrows {
   display: flex;
@@ -612,6 +616,18 @@
     text-align: right;
   }
 
+  .hero-h0__slide-subtitle {
+    display: block;
+    grid-area: 2 / 2;
+    justify-self: end;
+    max-inline-size: 38ch;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: right;
+  }
+
   .hero-h0__actions {
     grid-area: 1 / 1 / 3 / 2;
     gap: clamp(15px, 1.7vw, 34px) clamp(8px, 0.65vw, 14px);
@@ -620,8 +636,10 @@
   }
 
   .hero-h0__arrows {
-    grid-area: 2 / 2;
-    justify-self: end;
+    position: absolute;
+    inset-block-start: clamp(18px, 2vw, 36px);
+    inset-inline-end: clamp(18px, 1.5vw, 30px);
+    flex-direction: column;
   }
 
   .hero-h0 .hero-h0__actions a,
