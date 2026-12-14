@@ -819,6 +819,7 @@
 
   .hero-h0__actions {
     grid-area: 1 / 1 / 3 / 2;
+    align-items: flex-end;
     gap: clamp(15px, 1.7vw, 34px) clamp(8px, 0.65vw, 14px);
     margin-block: 0 clamp(-24px, -1.3vw, -12px);
     margin-inline-start: calc(clamp(16px, 1.4vw, 26px) - var(--h0-photo-inset));
@@ -833,9 +834,9 @@
 
   .hero-h0 .hero-h0__actions a,
   .hero-h0 .hero-h0__actions a:hover {
-    width: calc(clamp(146px, 14vw, 236px) + 16px);
-    height: 164px;
-    padding: 18px 8px 0;
+    min-inline-size: calc(2 * var(--h0-ball-inset) + 32px);
+    max-inline-size: 100%;
+    padding: 44px 8px 18px;
     border: 0;
     border-radius: 18px;
     background: transparent;
@@ -865,7 +866,10 @@
     position: relative;
     display: grid;
     width: 100%;
-    height: var(--h0-action-height);
+    min-height: var(--h0-action-height);
+    /* Reserve space for the ends of the beam at either 15° tilt. */
+    margin-block: 13%;
+    padding: 10px clamp(16px, 1.25vw, 24px);
     place-items: center;
     border-radius: calc(var(--h0-action-height) / 2);
     background: #fff;
@@ -874,6 +878,8 @@
     transition: transform var(--h0-action-motion);
     font-size: 16px;
     font-weight: 600;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 
   .hero-h0__actions a + a .hero-h0__action-beam {
