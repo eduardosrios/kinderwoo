@@ -1,0 +1,84 @@
+.hero-h0-ribbon {
+  background: #012a8c;
+}
+
+.hero-h0-ribbon__art {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.hero-h0-ribbon__badge {
+  position: absolute;
+  top: var(--ribbon-badge-y);
+  left: var(--ribbon-badge-x);
+  display: grid;
+  width: var(--ribbon-badge-size);
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.hero-h0-ribbon__badge::before,
+.hero-h0-ribbon__badge::after {
+  grid-area: 1 / 1;
+  aspect-ratio: 1;
+  content: "";
+}
+
+.hero-h0-ribbon__badge::before {
+  width: 100%;
+  background: var(--ribbon-badge-color);
+  mask: var(--ribbon-badge-mask) center / contain no-repeat;
+}
+
+.hero-h0-ribbon__badge::after {
+  width: 31%;
+  background: #fff;
+  mask: url("https://cdn-icons-png.flaticon.com/512/1687/1687878.png") center / contain no-repeat;
+}
+
+.hero-h0-ribbon__badge:nth-child(1) {
+  --ribbon-badge-mask: url("https://cdn-icons-png.flaticon.com/512/107/107245.png");
+}
+
+.hero-h0-ribbon__badge:nth-child(2) {
+  --ribbon-badge-mask: url("https://cdn-icons-png.flaticon.com/512/4751/4751174.png");
+}
+
+.hero-h0-ribbon__badge:nth-child(3) {
+  --ribbon-badge-mask: url("../images/classroom-flower-mask-7583572.png");
+}
+
+.hero-h0-ribbon__badge:nth-child(4) {
+  --ribbon-badge-mask: url("../images/benefit-badge-4699201.png");
+}
+
+.hero-h0-ribbon__badge:nth-child(5) {
+  --ribbon-badge-mask: url("https://cdn-icons-png.flaticon.com/512/1587/1587988.png");
+}
+
+.hero-h0-ribbon__badge:nth-child(6) {
+  --ribbon-badge-mask: url("../images/benefit-badge-16081196.png");
+}
+
+.hero-h0-ribbon__wave {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-h0-ribbon__wave use {
+  fill: none;
+  stroke: #f9c8e9;
+  stroke-width: 106;
+}
+
+.hero-h0-ribbon__wave text {
+  fill: #101f50;
+  font: 600 49px "DM Sans", sans-serif;
+  font-kerning: none;
+  letter-spacing: .02em;
+  white-space: pre;
+}
