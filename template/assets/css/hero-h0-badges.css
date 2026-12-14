@@ -33,6 +33,7 @@
 
   .hero-h0__intro p {
     grid-column: 3;
+    font-size: 16px;
   }
 
   .hero-h0__intro > :is(h2, p) {
