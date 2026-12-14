@@ -82,3 +82,11 @@
   letter-spacing: .02em;
   white-space: pre;
 }
+
+.hero-h0-ribbon__track--pink use {
+  stroke: #ef0d70;
+}
+
+.hero-h0-ribbon__track--pink text {
+  fill: #fff;
+}

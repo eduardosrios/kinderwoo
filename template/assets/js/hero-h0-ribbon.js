@@ -13,25 +13,29 @@
   badges.forEach((badge, index) => badge.style.setProperty('--ribbon-badge-color', colors[index]));
 
   const svg = ribbon.querySelector('svg');
-  const path = svg.querySelector('defs path');
-  const textPath = svg.querySelector('textPath');
-  const animation = svg.querySelector('animate');
-  const phrase = `${textPath.textContent.trim()} • `;
+  const tracks = svg.querySelectorAll('.hero-h0-ribbon__track');
 
   document.fonts.ready.then(() => {
     const observer = new ResizeObserver(([entry]) => {
       if (!entry.contentRect.width) return;
       observer.disconnect();
 
-      textPath.textContent = phrase.repeat(2);
-      const phraseLength = textPath.getComputedTextLength() / 2;
-      if (!phraseLength) return;
-      // Fill the whole path even after the text has advanced one complete phrase.
-      const copies = Math.ceil(path.getTotalLength() / phraseLength) + 2;
-      textPath.textContent = phrase.repeat(copies);
-      animation.setAttribute('to', String(-phraseLength));
-      animation.setAttribute('dur', `${phraseLength / 62}s`);
-      animation.beginElement();
+      tracks.forEach(track => {
+        const textPath = track.querySelector('textPath');
+        const path = svg.getElementById(textPath.getAttribute('href').slice(1));
+        const animation = track.querySelector('animate');
+        const phrase = `${textPath.textContent.trim()} • `;
+
+        textPath.textContent = phrase.repeat(2);
+        const phraseLength = textPath.getComputedTextLength() / 2;
+        if (!phraseLength) return;
+        // Fill the whole path even after the text has advanced one complete phrase.
+        const copies = Math.ceil(path.getTotalLength() / phraseLength) + 2;
+        textPath.textContent = phrase.repeat(copies);
+        animation.setAttribute('to', String(-phraseLength));
+        animation.setAttribute('dur', `${phraseLength / 62}s`);
+        animation.beginElement();
+      });
     });
     observer.observe(svg);
   });
