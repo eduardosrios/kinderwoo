@@ -127,7 +127,8 @@
 }
 
 .hero-h0__desktop-nav,
-.hero-h0__store-actions {
+.hero-h0__store-actions,
+.hero-h0__basket {
   display: none;
 }
 
@@ -260,7 +261,7 @@
   .hero-h0__header {
     --h0-header-gap: clamp(12px, .84vw, 17px);
     container-type: inline-size;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
     column-gap: var(--h0-header-gap);
     min-height: calc(clamp(76px, 5.75vw, 114px) - 1px);
   }
@@ -273,18 +274,21 @@
     line-height: 1.05;
   }
 
-  .hero-h0__store-actions {
+  :is(.hero-h0__store-actions, .hero-h0__basket) {
     --h0-store-icon-track: 56px;
     --h0-store-icon-size: 38px;
-    --h0-store-label-track: 112px;
-    --h0-store-duration: 480ms;
     display: grid;
-    grid-template-columns: var(--h0-store-label-track) var(--h0-store-icon-track);
-    gap: 8px;
-    margin-inline: calc(36px - var(--h0-header-gap));
     padding: 6px;
     border-radius: 8px;
     background: #59c6e0;
+  }
+
+  .hero-h0__store-actions {
+    --h0-store-label-track: 112px;
+    --h0-store-duration: 480ms;
+    grid-template-columns: var(--h0-store-label-track) var(--h0-store-icon-track);
+    gap: 8px;
+    margin-inline: calc(36px - var(--h0-header-gap));
     transition: grid-template-columns var(--h0-store-duration) ease-in-out;
   }
 
@@ -293,12 +297,12 @@
     grid-template-columns: var(--h0-store-icon-track) var(--h0-store-label-track);
   }
 
-  .hero-h0__store-actions > :is(a, button) {
+  .hero-h0__store-actions > :is(a, button),
+  .hero-h0__basket > button {
     display: grid;
-    grid-template-columns: var(--h0-store-icon-track) minmax(0, 1fr);
     align-items: center;
     min-inline-size: 0;
-    block-size: 56px;
+    block-size: var(--h0-store-icon-track);
     padding: 0;
     overflow: hidden;
     border: 0;
@@ -311,12 +315,21 @@
     text-decoration: none;
   }
 
+  .hero-h0__store-actions > :is(a, button) {
+    grid-template-columns: var(--h0-store-icon-track) minmax(0, 1fr);
+  }
+
+  .hero-h0__basket > button {
+    inline-size: var(--h0-store-icon-track);
+  }
+
   .hero-h0__store-actions > [aria-disabled="true"] {
     grid-area: 1 / 1;
     cursor: default;
   }
 
   .hero-h0__store-actions > a > i,
+  .hero-h0__basket > button > i,
   .hero-h0__store-icon {
     display: grid;
     inline-size: var(--h0-store-icon-size);
