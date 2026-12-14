@@ -260,7 +260,7 @@
   .hero-h0__header {
     --h0-header-gap: clamp(12px, .84vw, 17px);
     container-type: inline-size;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
     column-gap: var(--h0-header-gap);
     min-height: calc(clamp(76px, 5.75vw, 114px) - 1px);
   }
@@ -281,7 +281,7 @@
     display: grid;
     grid-template-columns: var(--h0-store-label-track) var(--h0-store-icon-track);
     gap: 8px;
-    margin-inline-start: calc(36px - var(--h0-header-gap));
+    margin-inline: calc(36px - var(--h0-header-gap));
     padding: 6px;
     border-radius: 8px;
     background: #59c6e0;
