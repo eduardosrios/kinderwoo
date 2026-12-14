@@ -305,7 +305,6 @@
     --h0-store-label-track: 112px;
     --h0-store-duration: 480ms;
     grid-template-columns: var(--h0-store-label-track) var(--h0-store-icon-track);
-    gap: 8px;
     margin-inline: calc(36px - var(--h0-header-gap));
     transition: grid-template-columns var(--h0-store-duration) ease-in-out;
   }
