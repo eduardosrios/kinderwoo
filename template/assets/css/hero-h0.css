@@ -425,20 +425,31 @@
   }
 
   .hero-h0__desktop-nav {
+    --h0-nav-inset: clamp(8px, .63vw, 12px);
     --nav-cyan: #00e5ff;
     --nav-coral: #ff9a28;
     --nav-yellow: #ffe500;
     --nav-green: #63f52b;
     display: flex;
     align-self: stretch;
-    margin-block: clamp(8px, .63vw, 12px);
+    margin-block: var(--h0-nav-inset);
   }
 
   .hero-h0__nav-item {
     --nav-accent: var(--nav-cyan);
+    position: relative;
     flex: none;
     min-width: max-content;
-    border-top: clamp(5px, .53vw, 10px) solid var(--nav-accent);
+  }
+
+  .hero-h0__nav-item::after {
+    position: absolute;
+    inset-block-start: calc(100% + var(--h0-nav-inset) + 1px);
+    inset-inline: 0;
+    block-size: clamp(5px, .53vw, 10px);
+    background: var(--nav-accent);
+    pointer-events: none;
+    content: "";
   }
 
   .hero-h0__desktop-nav > .hero-h0__nav-item:first-child {
@@ -537,7 +548,6 @@
     display: flex;
     flex: none;
     align-items: center;
-    padding-block-start: clamp(5px, .53vw, 10px);
     padding-inline-start: 24px;
   }
 
