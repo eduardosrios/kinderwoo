@@ -789,11 +789,13 @@
     inset-inline-start: 0;
     translate: 0 -50%;
     color: #ef0d70;
-    font-size: 4.5em;
+    font-size: 3.6em;
     line-height: 1;
     text-box: trim-both cap alphabetic;
     pointer-events: none;
     user-select: none;
+    left: -10px;
+    white-space: nowrap;
   }
 
   .hero-h0__intro p {
