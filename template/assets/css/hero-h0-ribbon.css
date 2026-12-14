@@ -77,7 +77,7 @@
 
 .hero-h0-ribbon__wave text {
   fill: #101f50;
-  font: 600 26px var(--bs-font-sans-serif);
+  font: 500 24px var(--bs-font-sans-serif);
   font-kerning: none;
   letter-spacing: .02em;
   white-space: pre;
