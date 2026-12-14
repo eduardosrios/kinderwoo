@@ -858,7 +858,7 @@
     grid-template-rows: 1fr auto;
     align-items: end;
     justify-content: end;
-    gap: clamp(12px, .85vw, 17px) clamp(8px, .65vw, 12px);
+    gap: clamp(12px, .85vw, 17px) var(--bs-gutter-x);
     padding-inline-end: calc(var(--h0-photo-inset) + 12px);
     padding-block-end: calc(var(--h0-photo-bottom-inset) + 12px);
   }
@@ -882,7 +882,7 @@
   .hero-h0__slide-divider {
     display: block;
     grid-area: 1 / 2 / 3 / 3;
-    inline-size: clamp(18px, 1.4vw, 24px);
+    inline-size: clamp(24px, 1.65vw, 32px);
     block-size: clamp(144px, 12vw, 200px);
     margin-block-end: clamp(-18px, -1vw, -10px);
     pointer-events: none;
