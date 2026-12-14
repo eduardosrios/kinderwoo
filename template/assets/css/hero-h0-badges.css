@@ -9,7 +9,7 @@
     --h0-badge-count-overlap: clamp(8px, 1vw, 18px);
     --h0-badge-slide: 560ms;
     --h0-photo-border-color: #59c6e0;
-    --h0-photo-border-width: 12px;
+    --h0-photo-border-width: 9px;
     --h0-intro-fade: 220ms;
     --h0-intro-shift: clamp(48px, 7vw, 112px);
   }
