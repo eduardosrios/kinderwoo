@@ -404,7 +404,15 @@
   padding-inline: clamp(14px, 1.15vw, 23px);
 }
 
-.hero-h0__actions i {
+.hero-h0__action-beam {
+  line-height: inherit;
+}
+
+.hero-h0__action-ball {
+  display: none;
+}
+
+.hero-h0__action-arrow {
   transform: rotate(45deg);
 }
 
@@ -421,4 +429,110 @@
 
 .hero-h0 :is(.hero-h0__actions a, .hero-h0__arrows button):focus-visible {
   outline-color: #fff;
+}
+
+@media (min-width: 992px) {
+  .hero-h0__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
+    gap: clamp(12px, .85vw, 17px) 24px;
+  }
+
+  .hero-h0__stage::after {
+    background: linear-gradient(270deg, rgb(9 19 35 / 78%), transparent 72%),
+      linear-gradient(0deg, rgb(9 19 35 / 56%), transparent 56%);
+  }
+
+  .hero-h0__feature {
+    display: contents;
+  }
+
+  .hero-h0 .hero-h0__feature h3 {
+    grid-area: 1 / 2;
+    text-align: right;
+  }
+
+  .hero-h0__actions {
+    grid-area: 1 / 1 / 3 / 2;
+    gap: clamp(15px, 1.7vw, 34px);
+    margin-top: 0;
+  }
+
+  .hero-h0__arrows {
+    grid-area: 2 / 2;
+    justify-self: end;
+  }
+
+  .hero-h0 .hero-h0__actions a,
+  .hero-h0 .hero-h0__actions a:hover {
+    width: clamp(146px, 14vw, 236px);
+    height: 146px;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    color: #162648;
+    font-size: clamp(13px, .9vw, 18px);
+    font-weight: 800;
+  }
+
+  .hero-h0__actions a {
+    --h0-action-color: #ff6b45;
+    --h0-action-angle: 15deg;
+    --h0-action-motion: 480ms cubic-bezier(.32, .7, .24, 1);
+    --h0-ball-inset: 27px;
+    --h0-ball-position: calc(100% - var(--h0-ball-inset));
+  }
+
+  .hero-h0__actions a + a {
+    --h0-action-color: #32c6f4;
+  }
+
+  .hero-h0__actions a:is(:hover, :focus-visible) {
+    --h0-action-angle: -15deg;
+    --h0-ball-position: var(--h0-ball-inset);
+  }
+
+  .hero-h0__action-beam {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 60px;
+    place-items: center;
+    border-radius: 30px;
+    background: var(--h0-action-color);
+    transform: rotate(var(--h0-action-angle));
+    transition: transform var(--h0-action-motion);
+  }
+
+  .hero-h0__action-ball {
+    position: absolute;
+    top: 0;
+    left: var(--h0-ball-position);
+    display: grid;
+    width: 44px;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--h0-action-color);
+    transform: translate(-50%, -100%);
+    transition: left var(--h0-action-motion);
+    pointer-events: none;
+  }
+
+  .hero-h0__action-ball i {
+    transform: rotate(calc(-1 * var(--h0-action-angle)));
+    transition: transform var(--h0-action-motion);
+  }
+
+  .hero-h0__action-arrow {
+    display: none;
+  }
+}
+
+@media (min-width: 992px) and (prefers-reduced-motion: reduce) {
+  .hero-h0__actions a {
+    --h0-action-motion: 0s;
+  }
 }
