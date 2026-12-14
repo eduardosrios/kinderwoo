@@ -188,6 +188,29 @@
     opacity: var(--h0-badge-opacity);
   }
 
+  .hero-h0__badge-crown {
+    position: absolute;
+    inset-block-start: 0%;
+    inset-inline-start: 14%;
+    inline-size: clamp(36px, 24%, 56px);
+    aspect-ratio: 1;
+    background: var(--h0-yellow);
+    mask: url("https://cdn-icons-png.flaticon.com/512/11837/11837118.png") center / contain no-repeat;
+    translate: -50% -50%;
+    rotate: -18deg;
+    transition: inset-block-start var(--h0-badge-slide) ease-in-out,
+      inset-inline-start var(--h0-badge-slide) ease-in-out,
+      rotate var(--h0-badge-slide) ease-in-out;
+    pointer-events: none;
+  }
+
+  .hero-h0__badge-deck.is-expanded .hero-h0__badge-crown,
+  [data-badge-center]:hover > .hero-h0__badge-crown {
+    inset-block-start: -19%;
+    inset-inline-start: 50%;
+    rotate: 0deg;
+  }
+
   .hero-h0__badge-group:has(> :is(:hover, :focus-visible)) > .hero-h0__badge {
     --h0-badge-opacity: .6;
   }
