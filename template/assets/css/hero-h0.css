@@ -632,7 +632,6 @@
     border: 0;
     border-radius: 18px;
     background: transparent;
-    color: #162648;
     font-size: clamp(13px, .9vw, 18px);
     font-weight: 800;
   }
@@ -664,9 +663,17 @@
     height: var(--h0-action-height);
     place-items: center;
     border-radius: calc(var(--h0-action-height) / 2);
-    background: var(--h0-action-color);
+    background: #fff;
+    color: #111;
     transform: rotate(var(--h0-action-angle));
     transition: transform var(--h0-action-motion);
+  }
+
+  .hero-h0__actions a + a .hero-h0__action-beam {
+    background: transparent;
+    color: #fff;
+    outline: 2px dashed currentColor;
+    outline-offset: -2px;
   }
 
   .hero-h0__action-ball {
@@ -679,6 +686,7 @@
     place-items: center;
     border-radius: 50%;
     background: var(--h0-action-color);
+    color: #fff;
     transform: translate(-50%, -100%) rotate(calc(var(--h0-ball-spin) - var(--h0-action-angle)));
     transition: left var(--h0-action-motion), transform var(--h0-action-motion);
     pointer-events: none;
