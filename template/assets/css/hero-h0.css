@@ -317,9 +317,9 @@
     inline-size: 100%;
     block-size: 100%;
     fill: none;
-    stroke: #59c6e0;
+    stroke: #36D5F0;
     stroke-width: var(--h0-basket-arc-width);
-    stroke-linecap: round;
+    stroke-linecap: square;
     pointer-events: none;
   }
 
