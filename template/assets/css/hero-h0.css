@@ -293,6 +293,9 @@
     --h0-store-icon-track: 56px;
     --h0-store-icon-size: 38px;
     display: grid;
+  }
+
+  .hero-h0__basket {
     padding: 6px;
     border-radius: 8px;
     background: #59c6e0;
