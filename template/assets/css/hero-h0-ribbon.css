@@ -23,6 +23,7 @@
 .hero-h0-ribbon__badge::after {
   grid-area: 1 / 1;
   aspect-ratio: 1;
+  transform: scale(.92);
   content: "";
 }
 
