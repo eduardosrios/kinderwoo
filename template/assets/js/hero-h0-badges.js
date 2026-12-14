@@ -30,12 +30,28 @@
     sides.forEach(badge => { badge.inert = !expanded; });
   }
 
+  function moveBadgeArc(event) {
+    if (event.pointerType === 'touch') return;
+
+    const arc = event.currentTarget.querySelector('.hero-h0__badge-arc');
+    const angle = Number.parseFloat(getComputedStyle(arc).rotate);
+    const stop = event.type === 'pointerenter' ? -180 : 0;
+    // Use the next matching position counterclockwise, even if the arc is still moving.
+    const turns = Math.floor((angle - stop) / 360);
+    arc.style.rotate = `${stop + turns * 360}deg`;
+  }
+
   updateOffsets();
   // Apply the initial offsets before enabling the reveal transitions.
   deck.getBoundingClientRect();
   deck.classList.add('is-ready');
   const observer = new ResizeObserver(updateOffsets);
   [deck, center, ...sides].forEach(badge => observer.observe(badge));
+
+  deck.querySelectorAll('.hero-h0__badge').forEach(badge => {
+    badge.addEventListener('pointerenter', moveBadgeArc);
+    badge.addEventListener('pointerleave', moveBadgeArc);
+  });
 
   center.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'touch') setExpanded(true);
