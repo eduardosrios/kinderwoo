@@ -17,12 +17,6 @@
   const textPath = svg.querySelector('textPath');
   const animation = svg.querySelector('animate');
   const phrase = `${textPath.textContent.trim()} • `;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function setMotion() {
-    if (reducedMotion.matches) animation.endElement();
-    else animation.beginElement();
-  }
 
   document.fonts.ready.then(() => {
     const observer = new ResizeObserver(([entry]) => {
@@ -37,8 +31,7 @@
       textPath.textContent = phrase.repeat(copies);
       animation.setAttribute('to', String(-phraseLength));
       animation.setAttribute('dur', `${phraseLength / 62}s`);
-      setMotion();
-      reducedMotion.addEventListener('change', setMotion);
+      animation.beginElement();
     });
     observer.observe(svg);
   });
