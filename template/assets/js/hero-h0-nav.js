@@ -45,17 +45,14 @@
     nav.classList.add('is-measuring');
     const widths = items.map(item => item.getBoundingClientRect().width);
     const moreWidth = more.getBoundingClientRect().width;
-    const gap = parseFloat(getComputedStyle(nav).columnGap);
     nav.classList.remove('is-measuring');
 
-    const totalWidth = widths.reduce((sum, width) => sum + width, 0) + Math.max(0, widths.length - 1) * gap;
+    const totalWidth = widths.reduce((sum, width) => sum + width, 0);
     const needsOverflow = items.length > maxVisibleItems || totalWidth > available;
     let remaining = available - (needsOverflow ? moreWidth : 0);
     let count = 0;
-    while (count < Math.min(maxVisibleItems, items.length)) {
-      const required = widths[count] + (count > 0 || needsOverflow ? gap : 0);
-      if (required > remaining) break;
-      remaining -= required;
+    while (count < Math.min(maxVisibleItems, items.length) && widths[count] <= remaining) {
+      remaining -= widths[count];
       count++;
     }
     if (count === visibleCount) return;

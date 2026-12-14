@@ -378,7 +378,6 @@
     --nav-green: #63f52b;
     display: flex;
     align-self: stretch;
-    gap: 48px;
     margin-block: clamp(8px, .63vw, 12px);
   }
 
@@ -422,7 +421,7 @@
     justify-content: center;
     gap: clamp(3px, .4vw, 8px);
     min-height: 0 !important;
-    padding: 0 2px;
+    padding: 0 12px;
     color: inherit;
     font-size: 18px;
     font-weight: 600;
