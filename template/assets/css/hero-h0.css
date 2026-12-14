@@ -890,6 +890,10 @@
     padding-block-end: calc(var(--h0-photo-bottom-inset) + 12px);
   }
 
+  .hero-h0__feature:has(.hero-h0__action-shorts) {
+    grid-template-columns: minmax(0, 50%) auto max-content;
+  }
+
   .hero-h0 .hero-h0__feature h3 {
     grid-area: 2 / 1;
     text-align: right;
@@ -921,6 +925,10 @@
     align-items: flex-end;
     gap: clamp(15px, 1.7vw, 34px) clamp(8px, 0.65vw, 14px);
     margin-block: 0 clamp(-24px, -1.3vw, -12px);
+  }
+
+  .hero-h0__actions:has(> .hero-h0__action-shorts) {
+    flex-wrap: nowrap;
   }
 
   .hero-h0__stage--previews .hero-h0__slide:not(.active) .hero-h0__actions,
@@ -1035,5 +1043,37 @@
 
   .hero-h0__action-arrow {
     display: none;
+  }
+
+  .hero-h0 .hero-h0__actions a.hero-h0__action-shorts {
+    flex: none;
+    align-self: center;
+    inline-size: clamp(48px, 4vw, 64px);
+    min-inline-size: 0;
+    min-block-size: 0;
+    aspect-ratio: 1;
+    margin-block-start: 24px;
+    padding: 0;
+    grid-template: 1fr / 1fr;
+    place-items: center;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    font-size: clamp(19px, 1.6vw, 25px);
+  }
+
+  .hero-h0__action-shorts > * {
+    grid-area: 1 / 1;
+  }
+
+  .hero-h0__action-shorts > .fa-brands {
+    z-index: 1;
+  }
+
+  .hero-h0__action-shorts-shape {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    background: #ef0d70;
+    mask: url("../images/classroom-flower-mask-7583572.png") center / contain no-repeat;
   }
 }
