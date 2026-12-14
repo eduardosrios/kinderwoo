@@ -882,7 +882,8 @@
   .hero-h0__feature {
     display: grid;
     grid-template-columns: minmax(0, 50%) auto minmax(0, max-content);
-    grid-template-rows: 1fr auto;
+    grid-template-rows: auto auto;
+    align-content: end;
     align-items: end;
     justify-content: end;
     gap: clamp(12px, .85vw, 17px) var(--bs-gutter-x);
@@ -890,12 +891,10 @@
     padding-block-end: calc(var(--h0-photo-bottom-inset) + 12px);
   }
 
-  .hero-h0__feature:has(.hero-h0__action-shorts) {
-    grid-template-columns: minmax(0, 50%) auto max-content;
-  }
-
   .hero-h0 .hero-h0__feature h3 {
     grid-area: 2 / 1;
+    justify-self: end;
+    max-inline-size: 7.7em;
     text-align: right;
   }
 
@@ -911,12 +910,19 @@
   }
 
   .hero-h0__slide-divider {
+    position: relative;
     display: block;
-    grid-area: 1 / 2 / 3 / 3;
+    grid-area: 2 / 2;
+    align-self: stretch;
     inline-size: clamp(24px, 1.65vw, 32px);
-    block-size: clamp(144px, 12vw, 200px);
     margin-inline-start: 8px;
-    margin-block-end: clamp(-18px, -1vw, -10px);
+  }
+
+  .hero-h0__slide-divider > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
     pointer-events: none;
   }
 
@@ -927,12 +933,8 @@
     margin-block: 0 clamp(-24px, -1.3vw, -12px);
   }
 
-  .hero-h0__actions:has(> .hero-h0__action-shorts) {
-    flex-wrap: nowrap;
-  }
-
-  .hero-h0__stage--previews .hero-h0__slide:not(.active) .hero-h0__actions,
-  .hero-h0__stage--previews.is-sliding .hero-h0__actions {
+  .hero-h0__stage--previews .hero-h0__slide:not(.active) :is(.hero-h0__actions, .hero-h0__action-shorts),
+  .hero-h0__stage--previews.is-sliding :is(.hero-h0__actions, .hero-h0__action-shorts) {
     visibility: hidden;
   }
 
@@ -1045,21 +1047,19 @@
     display: none;
   }
 
-  .hero-h0 .hero-h0__actions a.hero-h0__action-shorts {
-    flex: none;
-    align-self: center;
-    inline-size: clamp(48px, 4vw, 64px);
-    min-inline-size: 0;
-    min-block-size: 0;
+  .hero-h0__action-shorts {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-start: 50%;
+    z-index: 1;
+    translate: -50% 0;
+    inline-size: clamp(72px, 4.8vw, 96px);
     aspect-ratio: 1;
-    margin-block-start: 24px;
-    padding: 0;
     grid-template: 1fr / 1fr;
     place-items: center;
     border-radius: 50%;
-    background: transparent;
     color: #fff;
-    font-size: clamp(19px, 1.6vw, 25px);
+    font-size: clamp(28px, 2.2vw, 42px);
   }
 
   .hero-h0__action-shorts > * {
@@ -1068,6 +1068,7 @@
 
   .hero-h0__action-shorts > .fa-brands {
     z-index: 1;
+    color: #fff;
   }
 
   .hero-h0__action-shorts-shape {
