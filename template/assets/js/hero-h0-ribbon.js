@@ -42,7 +42,7 @@
   });
 
   function enableBadgeMotion() {
-    const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const states = badges.map(badge => ({ badge, x: 0, y: 0, vx: 0, vy: 0, reboundFrom: null }));
     const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
     let pointer = null;
@@ -55,7 +55,8 @@
 
     function update(time) {
       const dt = previousTime ? Math.min((time - previousTime) / 1000, 0.032) : 1 / 60;
-      const damping = Math.exp(-11 * dt);
+      const reduced = reducedMotion.matches;
+      const damping = Math.exp(-(reduced ? 14 : 11) * dt);
       const bounds = ribbon.getBoundingClientRect();
       const anchors = states.map(state => ({
         state,
@@ -68,7 +69,7 @@
       let moving = false;
 
       for (const { state, x, y, radius } of anchors) {
-        const limit = Math.min(44, radius * 0.36);
+        const limit = reduced ? Math.min(28, radius * 0.28) : Math.min(44, radius * 0.36);
         const minX = Math.min(0, radius - x);
         const maxX = Math.max(0, bounds.width - radius - x);
         const minY = Math.min(0, radius - y);
@@ -121,25 +122,19 @@
 
     function release() {
       pointer = null;
-      if (motion.matches) schedule();
+      schedule();
     }
 
-    ribbon.addEventListener('pointermove', event => {
-      if (!motion.matches || event.pointerType !== 'mouse') return;
+    function trackPointer(event) {
+      if (event.pointerType !== 'mouse') return;
       pointer = { x: event.clientX, y: event.clientY };
       schedule();
-    });
+    }
+
+    ribbon.addEventListener('pointerenter', trackPointer);
+    ribbon.addEventListener('pointermove', trackPointer);
     ribbon.addEventListener('pointerleave', release);
     ribbon.addEventListener('pointercancel', release);
-    motion.addEventListener('change', () => {
-      pointer = null;
-      cancelAnimationFrame(frame);
-      frame = 0;
-      previousTime = 0;
-      states.forEach(state => {
-        Object.assign(state, { x: 0, y: 0, vx: 0, vy: 0, reboundFrom: null });
-        state.badge.style.translate = '';
-      });
-    });
+    reducedMotion.addEventListener('change', release);
   }
 })();
