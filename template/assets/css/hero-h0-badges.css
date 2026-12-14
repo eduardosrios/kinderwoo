@@ -194,6 +194,7 @@
     inset-inline-start: 14%;
     inline-size: clamp(36px, 24%, 56px);
     aspect-ratio: 1;
+    opacity: 0;
     background: var(--h0-yellow);
     mask: url("https://cdn-icons-png.flaticon.com/512/11837/11837118.png") center / contain no-repeat;
     translate: -50% -50%;
@@ -204,8 +205,12 @@
     pointer-events: none;
   }
 
-  .hero-h0__badge-deck.is-expanded .hero-h0__badge-crown,
-  [data-badge-center]:hover > .hero-h0__badge-crown {
+  .hero-h0__badge-deck:not(.is-expanded) [data-badge-center] > .hero-h0__badge-crown,
+  .hero-h0__badge:hover > .hero-h0__badge-crown {
+    opacity: 1;
+  }
+
+  .hero-h0__badge:hover > .hero-h0__badge-crown {
     inset-block-start: -19%;
     inset-inline-start: 50%;
     rotate: 0deg;
