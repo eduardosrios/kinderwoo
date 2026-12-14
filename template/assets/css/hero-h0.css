@@ -314,7 +314,7 @@
   font-weight: 900;
   line-height: 1.02;
   letter-spacing: -.035em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .hero-h0 .hero-h0__intro h2 {
