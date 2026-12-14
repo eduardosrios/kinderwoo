@@ -275,6 +275,7 @@
 
   .hero-h0__store-actions {
     --h0-store-icon-track: 56px;
+    --h0-store-icon-size: 38px;
     --h0-store-label-track: 112px;
     --h0-store-duration: 480ms;
     display: grid;
@@ -311,13 +312,15 @@
   }
 
   .hero-h0__store-actions > [aria-disabled="true"] {
+    grid-area: 1 / 1;
     cursor: default;
   }
 
-  .hero-h0__store-actions > :is(a, button) > i {
+  .hero-h0__store-actions > a > i,
+  .hero-h0__store-icon {
     display: grid;
-    inline-size: 38px;
-    block-size: 38px;
+    inline-size: var(--h0-store-icon-size);
+    block-size: var(--h0-store-icon-size);
     justify-self: center;
     place-items: center;
     border-radius: 50%;
@@ -325,7 +328,23 @@
     color: #fff;
   }
 
+  .hero-h0__store-icon {
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: start;
+    margin-inline-start: calc((var(--h0-store-icon-track) - var(--h0-store-icon-size)) / 2);
+    pointer-events: none;
+  }
+
+  .hero-h0__store-glyph {
+    inline-size: 26px;
+    aspect-ratio: 1;
+    background: currentColor;
+    mask: url("https://cdn-icons-png.flaticon.com/512/9165/9165804.png") center / contain no-repeat;
+  }
+
   .hero-h0__store-actions > :is(a, button) > span {
+    grid-column: 2;
     opacity: 0;
     white-space: nowrap;
     transition: opacity var(--h0-store-duration) ease-in-out;
