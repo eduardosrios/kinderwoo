@@ -17,7 +17,7 @@
   .skin-priority-179__line + .skin-priority-179__line { margin-top: 1.7rem; }
   .skin-priority-179__line--last { margin-top: 1.6rem !important; }
   .skin-priority-179 em, .skin-priority-179 strong {
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--bs-font-sans-serif);
     font-size: 3.6rem;
     letter-spacing: .02em;
     line-height: 1.8;

@@ -52,7 +52,7 @@
     width: max-content;
     transform: rotate(-90deg) translateY(50%);
     transform-origin: left bottom;
-    font: 700 22px/1.3 "DM Sans", sans-serif !important;
+    font: 700 22px/1.3 var(--bs-font-sans-serif) !important;
     white-space: nowrap;
   }
   body > main > section[data-reference-section="155b"] .is-open .parent-progress__label {

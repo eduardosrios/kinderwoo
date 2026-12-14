@@ -1,7 +1,7 @@
 /* Preserve the benefit layout while varying only its colored badge shapes. */
 @media (min-width: 992px) {
 body > main > section[data-reference-section="87b"].safe-space { padding: 8vw 2vw 5vw; background: rgb(252, 248, 208); color: rgb(17, 6, 56); }
-body > main > section[data-reference-section="87b"] h2 { font: 800 clamp(3rem,5.2vw,5.6rem)/var(--text-leading) "DM Sans", sans-serif; letter-spacing: 0.02em; }
+body > main > section[data-reference-section="87b"] h2 { font: 800 clamp(3rem,5.2vw,5.6rem)/var(--text-leading) var(--bs-font-sans-serif); letter-spacing: 0.02em; }
 body > main > section[data-reference-section="87b"] h2 em { text-decoration-color: rgb(104, 57, 239); }
 body > main > section[data-reference-section="87b"] .safe-space__grid article > i { background: rgb(255, 223, 0); color: rgb(0, 113, 90); }
 body > main > section[data-reference-section="87b"] .safe-space__grid article:is(:last-child:not(:where(.section-column, .bootstrap-column) > :where(.column-content) > *), :where(.section-column, .bootstrap-column):last-child > :where(.column-content) > *) > i { background: rgb(140, 221, 210); color: rgb(0, 113, 90); }
@@ -10,8 +10,8 @@ body > main > section[data-reference-section="87b"] .safe-space__focus img { hei
 body > main > section[data-reference-section="87b"] .safe-space__photo-pair { position: relative; isolation: isolate; width: 270px; height: 235px; margin: auto; }
 body > main > section[data-reference-section="87b"] .safe-space__photo-pair img { position: absolute; left: 0px; top: 0px; width: 165px; height: 210px; border-radius: 12px; object-fit: cover; transform: rotate(-7deg); }
 body > main > section[data-reference-section="87b"] .safe-space__photo-pair img + img { left: 105px; top: 20px; width: 150px; height: 205px; transform: rotate(8deg); z-index: -1; }
-body > main > section[data-reference-section="87b"] h3 { color: rgb(24, 24, 24); font: 700 clamp(1.2rem,2vw,1.8rem)/var(--text-leading) "DM Sans", sans-serif; letter-spacing: 0.02em; }
-body > main > section[data-reference-section="87b"] p { color: rgb(85, 85, 85); font: 400 max(16px, clamp(.9rem,1.35vw,1.1rem))/var(--text-leading) "DM Sans", sans-serif; }
+body > main > section[data-reference-section="87b"] h3 { color: rgb(24, 24, 24); font: 700 clamp(1.2rem,2vw,1.8rem)/var(--text-leading) var(--bs-font-sans-serif); letter-spacing: 0.02em; }
+body > main > section[data-reference-section="87b"] p { color: rgb(85, 85, 85); font: 400 max(16px, clamp(.9rem,1.35vw,1.1rem))/var(--text-leading) var(--bs-font-sans-serif); }
 body > main > section[data-reference-section="87b"] .safe-space__grid article > i { width: 154px; height: 154px; }
 body > main > section[data-reference-section="87b"] .safe-space__focus > i { width: 160px; height: 160px; margin-top: -50px; margin-bottom: 26px; border-width: 10px; }
 body > main > section[data-reference-section="87b"] .safe-space__photo-pair { width: min(345px, 100%); height: 300px; }

@@ -27,7 +27,7 @@
   }
 
   body > main > section[data-reference-section="100"] .quiz-promo__experience > strong {
-    font: 400 44px/1.1 "DM Sans", sans-serif !important;
+    font: 400 44px/1.1 var(--bs-font-sans-serif) !important;
   }
 
   body > main > section[data-reference-section="100"] .quiz-promo__experience-caption {

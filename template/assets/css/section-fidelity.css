@@ -50,7 +50,7 @@
 
 [data-reference-section="6"].happy-words { min-height: 850px; background: #fafafa !important; color: #282828; }
 [data-reference-section="6"] .happy-words__heading p { background: #ff920c; font-size: 18px !important; }
-[data-reference-section="6"] .happy-words__heading h2 { color: #7963ff; font-family: "DM Sans", sans-serif; font-size: 34px; font-weight: 400; letter-spacing: 0.02em; }
+[data-reference-section="6"] .happy-words__heading h2 { color: #7963ff; font-family: var(--bs-font-sans-serif); font-size: 34px; font-weight: 400; letter-spacing: 0.02em; }
 [data-reference-section="6"] .happy-words__heading > span { font-size: 19px !important; line-height: var(--text-leading) !important; }
 [data-reference-section="6"] .happy-words__stars { gap: 49px; color: #ffbe3c; font-size: 86px; }
 [data-reference-section="6"] .happy-words__rating { margin-top: 60px; }

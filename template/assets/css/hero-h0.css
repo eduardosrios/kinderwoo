@@ -4,7 +4,7 @@
   --h0-gutter: 2.85%;
   background: var(--h0-yellow);
   color: #fff;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--bs-font-sans-serif);
 }
 
 .hero-h0 :is(a, button, summary) {
