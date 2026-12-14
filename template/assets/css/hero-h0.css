@@ -250,12 +250,12 @@
   .hero-h0__header-links > a {
     display: grid;
     flex: none;
-    inline-size: clamp(44px, 4.5cqi, 60px);
+    inline-size: 56px;
     aspect-ratio: 1;
     place-items: center;
     border-radius: 50%;
-    background: #fff;
-    color: var(--h0-blue);
+    background: #012A8C;
+    color: #fff;
   }
 
   .hero-h0__header-links > a + a {
