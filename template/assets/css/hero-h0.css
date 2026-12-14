@@ -211,11 +211,11 @@
     --nav-accent: var(--nav-coral);
   }
 
-  :is(.hero-h0__desktop-nav--left > :nth-child(3), .hero-h0__desktop-nav--right > :nth-child(2)) {
+  .hero-h0__desktop-nav--left > :nth-child(3) {
     --nav-accent: var(--nav-yellow);
   }
 
-  :is(.hero-h0__desktop-nav--left > :nth-child(4), .hero-h0__desktop-nav--right > :nth-child(3)) {
+  :is(.hero-h0__desktop-nav--left > :nth-child(4), .hero-h0__desktop-nav--right > :nth-child(2)) {
     --nav-accent: var(--nav-green);
   }
 
