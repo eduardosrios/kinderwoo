@@ -529,13 +529,13 @@
     padding: 0;
     place-items: center;
     border: 0;
-    border-radius: 8px;
-    background: var(--h0-blue);
-    font-size: 18px;
+    border-radius: 50px;
+    background: rgba(0, 0, 0, 0.15);
+    font-size: 16px;
   }
 
   .hero-h0__nav-more-toggle:is(:hover, [aria-expanded="true"]) {
-    background: #001e64;
+    background: rgba(0, 0, 0, 0.22);
   }
 
   .hero-h0__nav-more > .dropdown-menu {
