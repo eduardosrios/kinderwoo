@@ -5,18 +5,43 @@
 @media (min-width: 992px) {
   .hero-h0 {
     --h0-badge-size: calc(clamp(145px, 11.66vw, 215px) * 1.05);
+    --h0-badge-count-size: clamp(36px, 4vw, 76px);
+    --h0-badge-count-overlap: clamp(8px, 1vw, 18px);
+    --h0-badge-slide: 560ms;
+    --h0-intro-fade: 220ms;
+    --h0-intro-shift: clamp(48px, 7vw, 112px);
   }
 
   .hero-h0__intro {
-    padding-block-end: calc(var(--h0-badge-size) / 2 + 15px);
+    --h0-badge-clearance: calc(var(--h0-badge-size) + 2 * (var(--h0-badge-count-size) - var(--h0-badge-count-overlap)));
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--h0-badge-clearance) minmax(0, 1fr);
+    align-items: center;
+    gap: 0 clamp(14px, 2vw, 32px);
+    min-height: calc(var(--h0-badge-size) / 2 + clamp(16px, 1.35vw, 24px));
+    padding-block: clamp(16px, 1.35vw, 24px) 0;
+    overflow: clip;
+  }
+
+  .hero-h0 .hero-h0__intro h2 {
+    --h0-intro-direction: -1;
+    font-size: clamp(27px, 3.2cqi, 41px);
+  }
+
+  .hero-h0__intro p {
+    grid-column: 3;
   }
 
   .hero-h0__intro > :is(h2, p) {
-    transition: translate 360ms ease-in-out;
+    transition: translate 360ms ease calc(var(--h0-badge-slide) - 140ms),
+      opacity var(--h0-intro-fade) ease-out var(--h0-badge-slide);
   }
 
   .hero-h0__surface:has(.hero-h0__badge-deck.is-expanded) .hero-h0__intro > :is(h2, p) {
-    translate: 0 -15px;
+    opacity: 0;
+    translate: calc(var(--h0-intro-shift) * var(--h0-intro-direction, 1)) 0;
+    transition-delay: 0s;
   }
 
   .hero-h0__semicircle {
@@ -33,7 +58,6 @@
   }
 
   .hero-h0__badge-deck {
-    --h0-badge-slide: 560ms;
     --h0-badge-spin: 1.5turn;
     --h0-badge-spin-time: 1400ms;
     position: absolute;
@@ -71,7 +95,7 @@
   }
 
   .hero-h0__badge-deck.is-ready.is-expanded [data-badge-side] {
-    transition-delay: 0s;
+    transition-delay: var(--h0-intro-fade), var(--h0-intro-fade), 0s;
   }
 
   .hero-h0__badge-deck.is-ready:not(.is-expanded) .hero-h0__badge-spf {
@@ -137,9 +161,9 @@
   .hero-h0__badge-count:not([hidden]) {
     position: absolute;
     inset-block-start: 50%;
-    inset-inline-start: calc(100% - clamp(8px, 1vw, 18px));
+    inset-inline-start: calc(100% - var(--h0-badge-count-overlap));
     display: grid;
-    width: clamp(36px, 4vw, 76px);
+    width: var(--h0-badge-count-size);
     aspect-ratio: 1;
     place-items: center;
     transform: translateY(-50%);
@@ -250,6 +274,7 @@
   [data-h0-badge-reveal].is-expanded [data-badge-side] :is(svg, .hero-h0__badge-spf-shape) {
     transform: rotate(0turn);
     transition-duration: var(--h0-badge-spin-time);
+    transition-delay: var(--h0-intro-fade);
     transition-timing-function: cubic-bezier(.25, .25, .55, 1);
   }
 
@@ -259,12 +284,17 @@
 }
 
 @media (min-width: 992px) and (prefers-reduced-motion: reduce) {
+  .hero-h0 {
+    --h0-badge-slide: 280ms;
+    --h0-intro-fade: 0ms;
+    --h0-intro-shift: 0px;
+  }
+
   .hero-h0__intro > :is(h2, p) {
-    transition: none;
+    transition: opacity 0s linear var(--h0-badge-slide);
   }
 
   .hero-h0__badge-deck {
-    --h0-badge-slide: 280ms;
     --h0-badge-spin: 90deg;
     --h0-badge-spin-time: 720ms;
   }
