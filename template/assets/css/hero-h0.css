@@ -755,12 +755,12 @@
   }
 
   .hero-h0 :is(.hero-h0__intro h2, .hero-h0__feature h3) {
-    line-height: 1.12;
+    line-height: 1.25;
     letter-spacing: -0.025em;
   }
 
   .hero-h0__intro p {
-    line-height: 1.5;
+    line-height: 1.7;
   }
 
   .hero-h0__slide::after {
@@ -827,7 +827,7 @@
     margin: 0;
     font-size: 16px;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.7;
     text-align: right;
   }
 
