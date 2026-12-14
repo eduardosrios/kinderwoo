@@ -332,8 +332,7 @@
     box-sizing: border-box;
     inline-size: clamp(38px, 2.2vw, 44px);
     aspect-ratio: 1;
-    border: 8px solid var(--nav-accent);
-    border-radius: 50%;
+    padding: 8px;
   }
 
   .hero-h0__home-icon::before {
