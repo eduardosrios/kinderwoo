@@ -354,6 +354,7 @@
     border-radius: 50%;
     background: var(--h0-blue);
     color: #fff;
+    font-size: 18px;
   }
 
   .hero-h0__store-icon {
