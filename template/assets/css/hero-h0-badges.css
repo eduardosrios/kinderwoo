@@ -32,7 +32,7 @@
   }
 
   .hero-h0 .hero-h0__intro h2 {
-    font-size: clamp(27px, 3.2cqi, 41px);
+    font-size: clamp(25px, 2.95cqi, 38px);
   }
 
   .hero-h0__intro-description {
