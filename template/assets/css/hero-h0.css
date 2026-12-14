@@ -726,7 +726,7 @@
 
   .hero-h0__stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
     grid-template-rows: 1fr auto;
     gap: clamp(12px, .85vw, 17px) 24px;
   }
@@ -793,7 +793,6 @@
     display: block;
     grid-area: 2 / 2;
     justify-self: end;
-    max-inline-size: 38ch;
     margin: 0;
     font-size: 16px;
     font-weight: 500;
