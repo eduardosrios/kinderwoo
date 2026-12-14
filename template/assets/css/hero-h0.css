@@ -122,6 +122,115 @@
   font-size: clamp(16px, 1.15vw, 23px);
 }
 
+.hero-h0__header-side {
+  display: contents;
+}
+
+.hero-h0__desktop-nav {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .hero-h0__header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .hero-h0__header-side {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-self: stretch;
+    align-items: center;
+    gap: clamp(8px, .9vw, 18px);
+  }
+
+  .hero-h0__header-side--right {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .hero-h0__desktop-nav {
+    --nav-cyan: #80c3d1;
+    --nav-coral: #ff8155;
+    --nav-yellow: #f1cb31;
+    --nav-green: #88c77c;
+    display: flex;
+    align-self: stretch;
+    margin-block: 5px;
+    color: var(--h0-blue);
+  }
+
+  .hero-h0__nav-item {
+    --nav-accent: var(--nav-cyan);
+    flex: 1 1 0;
+    min-width: 0;
+    border-top: clamp(4px, .3vw, 6px) solid var(--nav-accent);
+    background: #fff;
+  }
+
+  .hero-h0__nav-item + .hero-h0__nav-item {
+    border-inline-start: 1px solid #e9eef0;
+  }
+
+  :is(.hero-h0__desktop-nav--left > :nth-child(2), .hero-h0__desktop-nav--right > :is(:first-child, :last-child)) {
+    --nav-accent: var(--nav-coral);
+  }
+
+  :is(.hero-h0__desktop-nav--left > :nth-child(3), .hero-h0__desktop-nav--right > :nth-child(2)) {
+    --nav-accent: var(--nav-yellow);
+  }
+
+  :is(.hero-h0__desktop-nav--left > :nth-child(4), .hero-h0__desktop-nav--right > :nth-child(3)) {
+    --nav-accent: var(--nav-green);
+  }
+
+  .hero-h0__nav-item--current {
+    background: var(--nav-accent);
+  }
+
+  .hero-h0__desktop-nav .hero-h0__nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(3px, .4vw, 8px);
+    min-height: 0 !important;
+    padding: 0 2px;
+    color: var(--h0-blue);
+    font-size: clamp(11px, 1vw, 20px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .hero-h0__desktop-nav button.hero-h0__nav-link {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  .hero-h0__nav-link i {
+    font-size: .62em;
+  }
+
+  .hero-h0__nav-link.dropdown-toggle::after {
+    display: none;
+  }
+
+  .hero-h0__desktop-nav .hero-h0__nav-link:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .hero-h0__nav-item:hover,
+  .hero-h0__nav-item:has(> .show) {
+    background: color-mix(in srgb, var(--nav-accent) 38%, white);
+  }
+
+  .hero-h0__desktop-nav .dropdown-menu {
+    color: var(--h0-blue);
+  }
+}
+
 .hero-h0__intro {
   display: flex;
   align-items: end;
