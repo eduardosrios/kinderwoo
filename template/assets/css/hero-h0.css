@@ -895,6 +895,11 @@
     margin-block: 0 clamp(-24px, -1.3vw, -12px);
   }
 
+  .hero-h0__stage--previews .hero-h0__slide:not(.active) .hero-h0__actions,
+  .hero-h0__stage--previews.is-sliding .hero-h0__actions {
+    visibility: hidden;
+  }
+
   .hero-h0__arrows {
     inset-block-start: clamp(18px, 2vw, 36px);
     inset-block-end: auto;
