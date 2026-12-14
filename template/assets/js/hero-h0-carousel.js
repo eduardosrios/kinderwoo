@@ -54,9 +54,10 @@
     enteringPreview.setAttribute('aria-hidden', 'true');
     position(enteringPreview, direction * 2);
     photos.append(enteringPreview);
-    enteringPreview.getBoundingClientRect();
 
     gallery.classList.add('is-sliding');
+    // Resolve the starting positions and transition styles before moving the slides.
+    enteringPreview.getBoundingClientRect();
     position(leavingPreview, -direction * 2);
     position(slides[event.from], -direction);
     position(slides[event.to], 0);
