@@ -172,7 +172,10 @@
   }
 
   .hero-h0__menu summary {
-    height: clamp(30px, 1.95vw, 38px);
+    width: clamp(48px, 3vw, 62px);
+    height: clamp(44px, 2.6vw, 54px);
+    border: 0;
+    font-size: clamp(24px, 1.7vw, 34px);
   }
 
   .hero-h0__header-side {
