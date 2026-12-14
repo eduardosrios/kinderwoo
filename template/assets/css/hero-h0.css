@@ -903,6 +903,7 @@
     grid-area: 1 / 2 / 3 / 3;
     inline-size: clamp(24px, 1.65vw, 32px);
     block-size: clamp(144px, 12vw, 200px);
+    margin-inline-start: 8px;
     margin-block-end: clamp(-18px, -1vw, -10px);
     pointer-events: none;
   }
