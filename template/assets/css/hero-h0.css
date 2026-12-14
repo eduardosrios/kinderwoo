@@ -776,6 +776,10 @@
     line-height: 1.7;
   }
 
+  .hero-h0__stage {
+    aspect-ratio: 2 / 1;
+  }
+
   .hero-h0__slide::after {
     background: linear-gradient(270deg, rgb(9 19 35 / 78%), transparent 72%),
       linear-gradient(0deg, rgb(9 19 35 / 56%), transparent 56%);
