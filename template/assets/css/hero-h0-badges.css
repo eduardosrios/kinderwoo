@@ -8,6 +8,7 @@
     --h0-badge-count-size: clamp(36px, 4vw, 76px);
     --h0-badge-count-overlap: clamp(8px, 1vw, 18px);
     --h0-badge-slide: 560ms;
+    --h0-photo-border-color: #59c6e0;
     --h0-photo-border-width: 12px;
     --h0-intro-fade: 220ms;
     --h0-intro-shift: clamp(48px, 7vw, 112px);
@@ -50,7 +51,7 @@
   }
 
   .hero-h0__stage {
-    border-block-start: var(--h0-photo-border-width) solid #59c6e0;
+    border-block-start: var(--h0-photo-border-width) solid var(--h0-photo-border-color);
   }
 
   .hero-h0__badges {
@@ -122,9 +123,10 @@
   }
 
   .hero-h0__badge {
+    --h0-badge-border-width: 2px;
     position: relative;
     aspect-ratio: 1;
-    border: 2px solid transparent;
+    border: var(--h0-badge-border-width) solid transparent;
     border-radius: 50%;
     background: #fff;
     pointer-events: auto;
@@ -161,6 +163,7 @@
   .hero-h0__badge-group:has(> :hover) > .hero-h0__badge:hover,
   .hero-h0__badge-group:not(:has(> :hover)) > .hero-h0__badge:focus-visible {
     --h0-badge-opacity: 1;
+    z-index: 2;
   }
 
   .hero-h0__badge-count:not([hidden]) {
@@ -184,10 +187,26 @@
     display: none;
   }
 
-  .hero-h0__badge svg {
+  .hero-h0__badge-face {
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  .hero-h0__badge-arc {
+    --h0-badge-arc-width: 8px;
+    --h0-badge-arc-outset: calc(var(--h0-badge-border-width) + var(--h0-badge-arc-width) / 2);
+    position: absolute;
+    inset: calc(-1 * var(--h0-badge-arc-outset)) auto auto calc(-1 * var(--h0-badge-arc-outset));
+    display: block;
+    width: calc(100% + 2 * var(--h0-badge-arc-outset));
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke: var(--h0-photo-border-color);
+    stroke-width: var(--h0-badge-arc-width);
+    stroke-linecap: round;
+    pointer-events: none;
   }
 
   .hero-h0__badge textPath {
@@ -268,15 +287,15 @@
     --h0-badge-spin-direction: 1;
   }
 
-  [data-h0-badge-reveal] [data-badge-side] :is(svg, .hero-h0__badge-spf-shape) {
+  [data-h0-badge-reveal] [data-badge-side] :is(.hero-h0__badge-face, .hero-h0__badge-spf-shape) {
     transform: rotate(calc(var(--h0-badge-spin-direction) * var(--h0-badge-spin)));
   }
 
-  [data-h0-badge-reveal].is-ready [data-badge-side] :is(svg, .hero-h0__badge-spf-shape) {
+  [data-h0-badge-reveal].is-ready [data-badge-side] :is(.hero-h0__badge-face, .hero-h0__badge-spf-shape) {
     transition: transform var(--h0-badge-slide) ease-out;
   }
 
-  [data-h0-badge-reveal].is-expanded [data-badge-side] :is(svg, .hero-h0__badge-spf-shape) {
+  [data-h0-badge-reveal].is-expanded [data-badge-side] :is(.hero-h0__badge-face, .hero-h0__badge-spf-shape) {
     transform: rotate(0turn);
     transition-duration: var(--h0-badge-spin-time);
     transition-delay: var(--h0-intro-fade);
