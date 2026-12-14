@@ -425,31 +425,14 @@
   }
 
   .hero-h0__desktop-nav {
-    --h0-nav-inset: clamp(8px, .63vw, 12px);
-    --nav-cyan: #00e5ff;
-    --nav-coral: #ff9a28;
-    --nav-yellow: #ffe500;
-    --nav-green: #63f52b;
     display: flex;
     align-self: stretch;
-    margin-block: var(--h0-nav-inset);
+    margin-block: clamp(8px, .63vw, 12px);
   }
 
   .hero-h0__nav-item {
-    --nav-accent: var(--nav-cyan);
-    position: relative;
     flex: none;
     min-width: max-content;
-  }
-
-  .hero-h0__nav-item::after {
-    position: absolute;
-    inset-block-start: calc(100% + var(--h0-nav-inset) + 1px);
-    inset-inline: 0;
-    block-size: clamp(5px, .53vw, 10px);
-    background: var(--nav-accent);
-    pointer-events: none;
-    content: "";
   }
 
   .hero-h0__desktop-nav > .hero-h0__nav-item:first-child {
@@ -458,18 +441,6 @@
 
   .hero-h0__desktop-nav:not(.is-measuring) > :nth-last-child(1 of .hero-h0__nav-item:not([hidden])) {
     --h0-nav-padding-end: 0px;
-  }
-
-  .hero-h0__desktop-nav > .hero-h0__nav-item:is(:nth-child(2), :nth-child(5), :nth-last-child(2)) {
-    --nav-accent: var(--nav-coral);
-  }
-
-  .hero-h0__desktop-nav > :nth-child(3) {
-    --nav-accent: var(--nav-yellow);
-  }
-
-  .hero-h0__desktop-nav > :is(:nth-child(4), :nth-child(6)) {
-    --nav-accent: var(--nav-green);
   }
 
   .hero-h0__home-icon {
