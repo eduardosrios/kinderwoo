@@ -302,16 +302,17 @@
   }
 
   .hero-h0__store-actions {
-    --h0-store-label-track: 112px;
     --h0-store-duration: 480ms;
-    grid-template-columns: var(--h0-store-label-track) var(--h0-store-icon-track);
+    grid-template-columns: repeat(2, max-content);
     margin-inline: calc(36px - var(--h0-header-gap));
-    transition: grid-template-columns var(--h0-store-duration) ease-in-out;
   }
 
-  .hero-h0__store-actions:has(> :last-child:hover),
-  .hero-h0__store-actions:not(:has(> :hover)):has(> :last-child:focus-visible) {
-    grid-template-columns: var(--h0-store-icon-track) var(--h0-store-label-track);
+  .hero-h0__store-actions:not(:has(> :is(:hover, :focus-visible))) > :first-child,
+  .hero-h0__store-actions > :hover,
+  .hero-h0__store-actions:not(:has(> :hover)) > :focus-visible {
+    --h0-store-label-track: 1fr;
+    --h0-store-label-padding: 16px;
+    --h0-store-label-opacity: 1;
   }
 
   .hero-h0__store-actions > :is(a, button),
@@ -333,7 +334,11 @@
   }
 
   .hero-h0__store-actions > :is(a, button) {
-    grid-template-columns: var(--h0-store-icon-track) minmax(0, 1fr);
+    grid-template-columns: var(--h0-store-icon-track) minmax(0, var(--h0-store-label-track, 0fr));
+    inline-size: max-content;
+    padding-inline-end: var(--h0-store-label-padding, 0px);
+    transition: grid-template-columns var(--h0-store-duration) ease-in-out,
+      padding-inline-end var(--h0-store-duration) ease-in-out;
   }
 
   .hero-h0__basket > button {
@@ -376,15 +381,10 @@
 
   .hero-h0__store-actions > :is(a, button) > span {
     grid-column: 2;
-    opacity: 0;
+    overflow: hidden;
+    opacity: var(--h0-store-label-opacity, 0);
     white-space: nowrap;
     transition: opacity var(--h0-store-duration) ease-in-out;
-  }
-
-  .hero-h0__store-actions:not(:has(> :is(:hover, :focus-visible))) > :first-child > span,
-  .hero-h0__store-actions > :hover > span,
-  .hero-h0__store-actions:not(:has(> :hover)) > :focus-visible > span {
-    opacity: 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
