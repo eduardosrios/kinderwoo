@@ -408,7 +408,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hero-h0__store-actions {
-      --h0-store-duration: 0ms;
+      --h0-store-duration: 280ms;
     }
   }
 
