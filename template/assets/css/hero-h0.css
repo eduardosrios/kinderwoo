@@ -616,6 +616,10 @@
   font-size: clamp(27px, 2.9vw, 58px);
 }
 
+.hero-h0__intro-initial {
+  display: none;
+}
+
 .hero-h0__intro p {
   flex: 0 1 clamp(230px, 26vw, 550px);
   font-size: clamp(14px, .9vw, 18px);
@@ -799,6 +803,26 @@
   .hero-h0 :is(.hero-h0__intro h2, .hero-h0__feature h3) {
     line-height: 1.25;
     letter-spacing: -0.025em;
+  }
+
+  .hero-h0__intro h2 {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-h0__intro-initial {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    translate: 0 -50%;
+    color: #ef0d70;
+    font-size: 4.5em;
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+    pointer-events: none;
+    user-select: none;
   }
 
   .hero-h0__intro p {
