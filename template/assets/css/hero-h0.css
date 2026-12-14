@@ -979,7 +979,7 @@
   }
 
   .hero-h0__actions a {
-    --h0-action-color: #ff6b45;
+    --h0-action-color: #ef0d70;
     --h0-action-height: 56px;
     --h0-action-angle: 15deg;
     --h0-action-motion: 480ms cubic-bezier(.32, .7, .24, 1);
@@ -989,7 +989,7 @@
   }
 
   .hero-h0__actions a + a {
-    --h0-action-color: #32c6f4;
+    --h0-action-color: #36d5f0;
   }
 
   .hero-h0__actions a:is(:hover, :focus-visible) {
