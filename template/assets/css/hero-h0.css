@@ -126,7 +126,8 @@
   font-size: clamp(16px, 1.15vw, 23px);
 }
 
-.hero-h0__desktop-nav {
+.hero-h0__desktop-nav,
+.hero-h0__store-actions {
   display: none;
 }
 
@@ -258,13 +259,87 @@
 
   .hero-h0__header {
     container-type: inline-size;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
     column-gap: clamp(12px, .84vw, 17px);
     min-height: calc(clamp(76px, 5.75vw, 114px) - 1px);
   }
 
   .hero-h0__brand {
     font-size: clamp(25px, 3.3cqi, 43px);
+  }
+
+  .hero-h0__store-actions {
+    --h0-store-icon-track: 56px;
+    --h0-store-label-track: 207px;
+    --h0-store-duration: 480ms;
+    display: grid;
+    grid-template-columns: var(--h0-store-label-track) var(--h0-store-icon-track) var(--h0-store-icon-track);
+    gap: 8px;
+    padding: 6px;
+    border-radius: 8px;
+    background: var(--h0-photo-border-color);
+    transition: grid-template-columns var(--h0-store-duration) ease-in-out;
+  }
+
+  .hero-h0__store-actions:has(> :nth-child(2):hover),
+  .hero-h0__store-actions:not(:has(> :hover)):has(> :nth-child(2):focus-visible) {
+    grid-template-columns: var(--h0-store-icon-track) var(--h0-store-label-track) var(--h0-store-icon-track);
+  }
+
+  .hero-h0__store-actions:has(> :nth-child(3):hover),
+  .hero-h0__store-actions:not(:has(> :hover)):has(> :nth-child(3):focus-visible) {
+    grid-template-columns: var(--h0-store-icon-track) var(--h0-store-icon-track) var(--h0-store-label-track);
+  }
+
+  .hero-h0__store-actions > :is(a, button) {
+    display: grid;
+    grid-template-columns: var(--h0-store-icon-track) minmax(0, 1fr);
+    align-items: center;
+    min-inline-size: 0;
+    block-size: 56px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: #111;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: start;
+    text-decoration: none;
+  }
+
+  .hero-h0__store-actions > [aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .hero-h0__store-actions > :is(a, button) > i {
+    display: grid;
+    inline-size: 38px;
+    block-size: 38px;
+    justify-self: center;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--h0-blue);
+    color: #fff;
+  }
+
+  .hero-h0__store-actions > :is(a, button) > span {
+    opacity: 0;
+    white-space: nowrap;
+    transition: opacity var(--h0-store-duration) ease-in-out;
+  }
+
+  .hero-h0__store-actions:not(:has(> :is(:hover, :focus-visible))) > :first-child > span,
+  .hero-h0__store-actions > :hover > span,
+  .hero-h0__store-actions:not(:has(> :hover)) > :focus-visible > span {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-h0__store-actions {
+      --h0-store-duration: 0ms;
+    }
   }
 
   .hero-h0__header-links {
