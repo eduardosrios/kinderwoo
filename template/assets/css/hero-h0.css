@@ -885,6 +885,8 @@
     align-items: end;
     justify-content: end;
     gap: clamp(12px, .85vw, 17px) clamp(8px, .65vw, 12px);
+    padding-inline-end: calc(var(--h0-photo-inset) + 12px);
+    padding-block-end: calc(var(--h0-photo-bottom-inset) + 12px);
   }
 
   .hero-h0 .hero-h0__feature h3 {
