@@ -556,6 +556,15 @@
 }
 
 @media (min-width: 992px) {
+  .hero-h0 :is(.hero-h0__intro h2, .hero-h0__feature h3) {
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-h0__intro p {
+    line-height: 1.5;
+  }
+
   .hero-h0__stage {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
