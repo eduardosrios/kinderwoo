@@ -812,7 +812,6 @@
     color: transparent;
     font-size: 3.6em;
     line-height: 1;
-    text-box: trim-both cap alphabetic;
     pointer-events: none;
     user-select: none;
     left: -10px;
