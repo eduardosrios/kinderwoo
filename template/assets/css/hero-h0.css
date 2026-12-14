@@ -274,10 +274,10 @@
 
   .hero-h0__store-actions {
     --h0-store-icon-track: 56px;
-    --h0-store-label-track: 207px;
+    --h0-store-label-track: 112px;
     --h0-store-duration: 480ms;
     display: grid;
-    grid-template-columns: var(--h0-store-label-track) var(--h0-store-icon-track) var(--h0-store-icon-track);
+    grid-template-columns: var(--h0-store-label-track) var(--h0-store-icon-track);
     gap: 8px;
     padding: 6px;
     border-radius: 8px;
@@ -285,14 +285,9 @@
     transition: grid-template-columns var(--h0-store-duration) ease-in-out;
   }
 
-  .hero-h0__store-actions:has(> :nth-child(2):hover),
-  .hero-h0__store-actions:not(:has(> :hover)):has(> :nth-child(2):focus-visible) {
-    grid-template-columns: var(--h0-store-icon-track) var(--h0-store-label-track) var(--h0-store-icon-track);
-  }
-
-  .hero-h0__store-actions:has(> :nth-child(3):hover),
-  .hero-h0__store-actions:not(:has(> :hover)):has(> :nth-child(3):focus-visible) {
-    grid-template-columns: var(--h0-store-icon-track) var(--h0-store-icon-track) var(--h0-store-label-track);
+  .hero-h0__store-actions:has(> :last-child:hover),
+  .hero-h0__store-actions:not(:has(> :hover)):has(> :last-child:focus-visible) {
+    grid-template-columns: var(--h0-store-icon-track) var(--h0-store-label-track);
   }
 
   .hero-h0__store-actions > :is(a, button) {
