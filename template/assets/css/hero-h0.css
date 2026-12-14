@@ -289,20 +289,45 @@
     line-height: 1.05;
   }
 
-  :is(.hero-h0__store-actions, .hero-h0__basket) {
-    --h0-store-icon-track: 56px;
-    --h0-store-icon-size: 38px;
+  .hero-h0__basket {
+    --h0-basket-size: 64px;
+    --h0-basket-arc-width: 8px;
+    position: relative;
     display: grid;
+    padding-inline-end: var(--h0-basket-arc-width);
   }
 
-  .hero-h0__basket {
-    padding: 6px;
-    border-radius: 8px;
-    background: #59c6e0;
+  .hero-h0__basket > button {
+    display: grid;
+    inline-size: var(--h0-basket-size);
+    block-size: var(--h0-basket-size);
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--h0-blue);
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .hero-h0__basket-arc {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: none;
+    stroke: #59c6e0;
+    stroke-width: var(--h0-basket-arc-width);
+    stroke-linecap: round;
+    pointer-events: none;
   }
 
   .hero-h0__store-actions {
+    --h0-store-icon-track: 56px;
+    --h0-store-icon-size: 38px;
     --h0-store-duration: 480ms;
+    display: grid;
     grid-template-columns: repeat(2, max-content);
     margin-inline: calc(36px - var(--h0-header-gap));
   }
@@ -315,8 +340,7 @@
     --h0-store-label-opacity: 1;
   }
 
-  .hero-h0__store-actions > :is(a, button),
-  .hero-h0__basket > button {
+  .hero-h0__store-actions > :is(a, button) {
     display: grid;
     align-items: center;
     min-inline-size: 0;
@@ -341,17 +365,12 @@
       padding-inline-end var(--h0-store-duration) ease-in-out;
   }
 
-  .hero-h0__basket > button {
-    inline-size: var(--h0-store-icon-track);
-  }
-
   .hero-h0__store-actions > [aria-disabled="true"] {
     grid-area: 1 / 1;
     cursor: default;
   }
 
   .hero-h0__store-actions > a > i,
-  .hero-h0__basket > button > i,
   .hero-h0__store-icon {
     display: grid;
     inline-size: var(--h0-store-icon-size);
