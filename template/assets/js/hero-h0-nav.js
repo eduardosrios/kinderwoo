@@ -38,6 +38,46 @@
     window.bootstrap?.Dropdown.getInstance(control)?.hide();
   }
 
+  const dropdownToggles = nav.querySelectorAll(':scope > .dropdown > [data-bs-toggle="dropdown"]');
+  for (const button of dropdownToggles) {
+    const dropdown = button.parentElement;
+    const menu = button.nextElementSibling;
+    let closeTimer;
+    let openedByHover = false;
+
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || button.classList.contains('show')) return;
+      const Dropdown = window.bootstrap?.Dropdown;
+      if (!Dropdown) return;
+
+      const previousFocus = document.activeElement;
+      for (const other of dropdownToggles) {
+        if (other !== button) closeDropdown(other);
+      }
+      Dropdown.getOrCreateInstance(button).show();
+      openedByHover = button.classList.contains('show');
+
+      // Bootstrap focuses the toggle on open. Hover should preserve keyboard focus.
+      if (document.activeElement === button && previousFocus !== button) {
+        if (previousFocus === document.body) button.blur();
+        else previousFocus?.focus({preventScroll: true});
+      }
+    });
+
+    dropdown.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+    dropdown.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse' || !openedByHover) return;
+      // Let the pointer cross the small gap between the toggle and Popper's menu.
+      closeTimer = setTimeout(() => {
+        if (!menu.contains(document.activeElement)) closeDropdown(button);
+      }, 180);
+    });
+    button.addEventListener('hidden.bs.dropdown', () => {
+      clearTimeout(closeTimer);
+      openedByHover = false;
+    });
+  }
+
   function fitNavigation() {
     const available = nav.getBoundingClientRect().width;
     if (!available) return;
