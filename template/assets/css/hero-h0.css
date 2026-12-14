@@ -588,8 +588,9 @@
 
   .hero-h0__actions {
     grid-area: 1 / 1 / 3 / 2;
-    gap: clamp(15px, 1.7vw, 34px);
-    margin-top: 0;
+    gap: clamp(15px, 1.7vw, 34px) clamp(8px, 0.65vw, 14px);
+    margin-block: 0 clamp(-24px, -1.3vw, -12px);
+    margin-inline-start: calc(clamp(16px, 1.4vw, 26px) - var(--h0-photo-inset));
   }
 
   .hero-h0__arrows {
@@ -612,7 +613,7 @@
 
   .hero-h0__actions a {
     --h0-action-color: #ff6b45;
-    --h0-action-height: 60px;
+    --h0-action-height: 56px;
     --h0-action-angle: 15deg;
     --h0-action-motion: 480ms cubic-bezier(.32, .7, .24, 1);
     --h0-ball-inset: 38px;
@@ -636,7 +637,7 @@
     width: 100%;
     height: var(--h0-action-height);
     place-items: center;
-    border-radius: 30px;
+    border-radius: calc(var(--h0-action-height) / 2);
     background: var(--h0-action-color);
     transform: rotate(var(--h0-action-angle));
     transition: transform var(--h0-action-motion);
@@ -647,7 +648,7 @@
     top: 0;
     left: var(--h0-ball-position);
     display: grid;
-    width: var(--h0-action-height);
+    width: 60px;
     aspect-ratio: 1;
     place-items: center;
     border-radius: 50%;
