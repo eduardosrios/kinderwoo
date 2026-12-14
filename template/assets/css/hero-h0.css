@@ -759,7 +759,7 @@
 }
 
 .hero-h0 :is(.hero-h0__actions a, .hero-h0__arrows button):hover {
-  background: var(--h0-yellow);
+  background: var(--h0-arrow-color, var(--h0-yellow));
 }
 
 .hero-h0 :is(.hero-h0__actions a, .hero-h0__arrows button):focus-visible {
@@ -901,10 +901,35 @@
   }
 
   .hero-h0__arrows {
-    inset-block-start: clamp(18px, 2vw, 36px);
-    inset-block-end: auto;
-    inset-inline-end: clamp(18px, 1.5vw, 30px);
-    flex-direction: column;
+    --h0-arrow-radius: clamp(48px, 5.2vw, 100px);
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-h0 .hero-h0__arrows button {
+    position: absolute;
+    inset-block-start: 50%;
+    inline-size: var(--h0-arrow-radius);
+    block-size: calc(2 * var(--h0-arrow-radius));
+    padding: 0;
+    border: 0;
+    background: var(--h0-arrow-color);
+    font-size: clamp(20px, 1.8vw, 34px);
+    pointer-events: auto;
+    translate: 0 -50%;
+  }
+
+  .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
+    --h0-arrow-color: #ef0d70;
+    inset-inline-start: 0;
+    border-radius: 0 var(--h0-arrow-radius) var(--h0-arrow-radius) 0;
+    color: #fff;
+  }
+
+  .hero-h0 .hero-h0__arrows [data-bs-slide="next"] {
+    --h0-arrow-color: #36d5f0;
+    inset-inline-end: 0;
+    border-radius: var(--h0-arrow-radius) 0 0 var(--h0-arrow-radius);
   }
 
   .hero-h0 .hero-h0__actions a,
