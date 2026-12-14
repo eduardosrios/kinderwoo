@@ -833,6 +833,7 @@
 
   .hero-h0__stage--previews {
     --h0-slide-gap: clamp(10px, 2vw, 36px);
+    --h0-arrow-overhang: clamp(12px, 1.2vw, 24px);
     --h0-slide-duration: 820ms;
     --h0-slide-easing: cubic-bezier(.4, 0, .2, 1);
     overflow: visible;
@@ -939,14 +940,14 @@
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
     --h0-arrow-color: #ef0d70;
-    inset-inline-start: 0;
+    inset-inline-start: calc(-1 * var(--h0-arrow-overhang, 0px));
     border-radius: 0 var(--h0-arrow-radius) var(--h0-arrow-radius) 0;
     color: #fff;
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="next"] {
     --h0-arrow-color: #36d5f0;
-    inset-inline-end: 0;
+    inset-inline-end: calc(-1 * var(--h0-arrow-overhang, 0px));
     border-radius: var(--h0-arrow-radius) 0 0 var(--h0-arrow-radius);
   }
 
