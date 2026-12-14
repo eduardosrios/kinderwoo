@@ -183,7 +183,27 @@
   }
 
   .hero-h0__nav-item--current {
-    background: var(--nav-accent);
+    min-width: max-content;
+  }
+
+  .hero-h0__nav-item--current .hero-h0__nav-label {
+    position: relative;
+    isolation: isolate;
+    line-height: inherit;
+    letter-spacing: inherit;
+  }
+
+  .hero-h0__nav-item--current .hero-h0__nav-label::before {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    z-index: -1;
+    width: clamp(27px, 2.2vw, 44px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: var(--h0-yellow);
+    mask: url("https://cdn-icons-png.flaticon.com/512/107/107245.png") center / contain no-repeat;
+    content: "";
+    pointer-events: none;
   }
 
   .hero-h0__desktop-nav .hero-h0__nav-link {
