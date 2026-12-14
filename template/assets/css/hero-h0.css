@@ -311,11 +311,12 @@
     position: absolute;
     inset: 50% auto auto 50%;
     z-index: -1;
+    box-sizing: border-box;
     width: clamp(27px, 2.2vw, 44px);
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
-    background: var(--h0-yellow);
-    mask: url("https://cdn-icons-png.flaticon.com/512/107/107245.png") center / contain no-repeat;
+    border: 8px solid var(--nav-accent);
+    border-radius: 50%;
     content: "";
     pointer-events: none;
   }
