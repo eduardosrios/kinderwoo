@@ -8,6 +8,7 @@
     --h0-badge-count-size: clamp(36px, 4vw, 76px);
     --h0-badge-count-overlap: clamp(8px, 1vw, 18px);
     --h0-badge-slide: 560ms;
+    --h0-photo-border-width: 12px;
     --h0-intro-fade: 220ms;
     --h0-intro-shift: clamp(48px, 7vw, 112px);
   }
@@ -48,6 +49,10 @@
     display: none;
   }
 
+  .hero-h0__stage {
+    border-block-start: var(--h0-photo-border-width) solid #59c6e0;
+  }
+
   .hero-h0__badges {
     position: relative;
     z-index: 2;
@@ -61,7 +66,7 @@
     --h0-badge-spin: 1.5turn;
     --h0-badge-spin-time: 1400ms;
     position: absolute;
-    inset: 0 0 auto;
+    inset: calc(var(--h0-photo-border-width) / 2) 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
     place-items: center;
