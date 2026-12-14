@@ -10,8 +10,9 @@
     --h0-badge-slide: 560ms;
     --h0-photo-border-color: #59c6e0;
     --h0-photo-border-width: 9px;
-    --h0-intro-fade: 220ms;
-    --h0-intro-shift: clamp(48px, 7vw, 112px);
+    --h0-intro-slide: 480ms;
+    --h0-intro-fade: 280ms;
+    --h0-intro-return-delay: 140ms;
   }
 
   .hero-h0__intro {
@@ -23,7 +24,6 @@
     gap: 0 clamp(14px, 2vw, 32px);
     min-height: calc(var(--h0-badge-size) / 2 + clamp(16px, 1.35vw, 24px));
     padding-block: clamp(40px, calc(2.2vw + 12px), 54px);
-    overflow: clip;
   }
 
   .hero-h0 .hero-h0__intro h2 {
@@ -37,8 +37,10 @@
   }
 
   .hero-h0__intro > :is(h2, p) {
-    transition: translate 360ms ease calc(var(--h0-badge-slide) - 140ms),
-      opacity var(--h0-intro-fade) ease-out var(--h0-badge-slide);
+    /* Travel the text width plus the gutter outside the centered intro. */
+    --h0-intro-shift: calc(100% + (100vw - 100cqi) / 2 + 1px);
+    transition: translate var(--h0-intro-slide) ease-in-out,
+      opacity var(--h0-intro-fade) ease-in-out var(--h0-intro-return-delay);
   }
 
   .hero-h0__surface:has(.hero-h0__badge-deck.is-expanded) .hero-h0__intro > :is(h2, p) {
@@ -315,12 +317,9 @@
 @media (min-width: 992px) and (prefers-reduced-motion: reduce) {
   .hero-h0 {
     --h0-badge-slide: 280ms;
-    --h0-intro-fade: 0ms;
-    --h0-intro-shift: 0px;
-  }
-
-  .hero-h0__intro > :is(h2, p) {
-    transition: opacity 0s linear var(--h0-badge-slide);
+    --h0-intro-slide: 280ms;
+    --h0-intro-fade: 140ms;
+    --h0-intro-return-delay: 70ms;
   }
 
   .hero-h0__badge-deck {
