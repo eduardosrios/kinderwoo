@@ -191,10 +191,10 @@
   }
 
   .hero-h0__desktop-nav {
-    --nav-cyan: #80c3d1;
-    --nav-coral: #ff8155;
-    --nav-yellow: #f1cb31;
-    --nav-green: #88c77c;
+    --nav-cyan: #00e5ff;
+    --nav-coral: #ff9a28;
+    --nav-yellow: #ffe500;
+    --nav-green: #63f52b;
     display: flex;
     align-self: stretch;
     margin-block: clamp(8px, .63vw, 12px);
