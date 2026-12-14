@@ -8,7 +8,7 @@
     --h0-badge-count-size: clamp(36px, 4vw, 76px);
     --h0-badge-count-overlap: clamp(8px, 1vw, 18px);
     --h0-badge-slide: 560ms;
-    --h0-photo-border-color: #59c6e0;
+    --h0-photo-border-color: #36d5f0;
     --h0-photo-border-width: 9px;
     --h0-intro-slide: 480ms;
     --h0-intro-fade: 280ms;
@@ -54,6 +54,18 @@
   }
 
   .hero-h0__stage {
+    border-block-start: var(--h0-photo-border-width) solid var(--h0-photo-border-color);
+  }
+
+  .hero-h0__stage--previews {
+    border-block-start-color: transparent;
+  }
+
+  .hero-h0__stage--previews .hero-h0__photos {
+    inset-block-start: calc(-1 * var(--h0-photo-border-width));
+  }
+
+  .hero-h0__stage--previews .hero-h0__photos > * {
     border-block-start: var(--h0-photo-border-width) solid var(--h0-photo-border-color);
   }
 
