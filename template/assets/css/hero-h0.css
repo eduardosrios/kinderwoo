@@ -378,13 +378,13 @@
   .hero-h0__header-links {
     flex-wrap: nowrap;
     gap: 0;
-    font-size: clamp(16px, 1.6cqi, 22px);
+    font-size: clamp(15px, 1.45cqi, 20px);
   }
 
   .hero-h0__header-links > a {
     display: grid;
     flex: none;
-    inline-size: 56px;
+    inline-size: 50px;
     aspect-ratio: 1;
     place-items: center;
     border-radius: 50%;
