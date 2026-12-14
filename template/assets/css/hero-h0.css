@@ -823,8 +823,6 @@
     border: 0;
     border-radius: 18px;
     background: transparent;
-    font-size: clamp(13px, .9vw, 18px);
-    font-weight: 800;
   }
 
   .hero-h0__actions a {
@@ -858,6 +856,8 @@
     color: #111;
     transform: rotate(var(--h0-action-angle));
     transition: transform var(--h0-action-motion);
+    font-size: 16px;
+    font-weight: 600;
   }
 
   .hero-h0__actions a + a .hero-h0__action-beam {
