@@ -22,7 +22,7 @@
     align-items: center;
     gap: 0 clamp(14px, 2vw, 32px);
     min-height: calc(var(--h0-badge-size) / 2 + clamp(16px, 1.35vw, 24px));
-    padding-block: clamp(28px, 2.2vw, 42px);
+    padding-block: clamp(40px, calc(2.2vw + 12px), 54px);
     overflow: clip;
   }
 
