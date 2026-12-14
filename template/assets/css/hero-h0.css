@@ -247,8 +247,8 @@
     min-height: 0 !important;
     padding: 0 2px;
     color: inherit;
-    font-size: clamp(11px, 1.25cqi, 16px);
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: -.025em;
     text-decoration: none;
@@ -281,6 +281,21 @@
 
   .hero-h0__desktop-nav .dropdown-menu {
     color: var(--h0-blue);
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero-h0__header {
+    column-gap: 8px;
+  }
+
+  .hero-h0__brand {
+    font-size: 24px;
+  }
+
+  .hero-h0__desktop-nav .hero-h0__nav-link {
+    gap: 2px;
+    padding-inline: 1px;
   }
 }
 
