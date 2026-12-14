@@ -157,7 +157,22 @@
   }
 
   .hero-h0__strip-action {
+    display: flex;
+    align-items: center;
     font-size: 16px;
+  }
+
+  .hero-h0__strip-action i {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: 8px;
+    border-radius: 32px;
+    background: #fff;
+    color: var(--h0-blue);
+    font-size: 14px;
+    line-height: 40px;
+    text-align: center;
   }
 
   .hero-h0__strip > p,
