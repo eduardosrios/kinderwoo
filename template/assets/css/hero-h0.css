@@ -326,25 +326,20 @@
     --nav-accent: var(--nav-green);
   }
 
-  .hero-h0__nav-item--current .hero-h0__nav-label {
-    position: relative;
-    isolation: isolate;
-    line-height: inherit;
-    letter-spacing: inherit;
-  }
-
-  .hero-h0__nav-item--current .hero-h0__nav-label::before {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    z-index: -1;
+  .hero-h0__home-icon {
+    display: grid;
+    flex: none;
     box-sizing: border-box;
-    width: clamp(27px, 2.2vw, 44px);
+    inline-size: clamp(38px, 2.2vw, 44px);
     aspect-ratio: 1;
-    transform: translate(-50%, -50%);
     border: 8px solid var(--nav-accent);
     border-radius: 50%;
+  }
+
+  .hero-h0__home-icon::before {
+    background: #fff;
+    mask: url("https://cdn-icons-png.flaticon.com/512/6997/6997164.png") center / contain no-repeat;
     content: "";
-    pointer-events: none;
   }
 
   .hero-h0__desktop-nav .hero-h0__nav-link {
