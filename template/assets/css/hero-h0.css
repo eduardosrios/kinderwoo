@@ -1094,15 +1094,6 @@
     pointer-events: none;
   }
 
-  .hero-h0__action-ball::before {
-    position: absolute;
-    z-index: -1;
-    inset: 8px;
-    border-radius: inherit;
-    background: rgb(0 0 0 / 12%);
-    content: "";
-  }
-
   .hero-h0__action-arrow {
     display: none;
   }
