@@ -418,7 +418,7 @@
     inline-size: 22px;
     aspect-ratio: 1;
     background: currentColor;
-    mask: url("https://cdn-icons-png.flaticon.com/512/11949/11949179.png") center / contain no-repeat;
+    mask: url("https://cdn-icons-png.flaticon.com/512/7044/7044191.png") center / contain no-repeat;
   }
 
   .hero-h0__store-actions > :is(a, button) > span {
