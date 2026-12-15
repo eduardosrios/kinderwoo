@@ -536,11 +536,6 @@
     outline-offset: -3px;
   }
 
-  .hero-h0__nav-item:hover,
-  .hero-h0__nav-item:has(> .show) {
-    background: rgb(0 0 0 / 14%);
-  }
-
   .hero-h0__desktop-nav .dropdown-menu {
     color: var(--h0-blue);
   }
