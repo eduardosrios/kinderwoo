@@ -62,6 +62,7 @@
   }
 
   .hero-h0__intro-description p {
+    color: rgb(255 255 255 / 85%);
     font-size: 16px;
     letter-spacing: 0.025em;
   }
@@ -95,8 +96,12 @@
     vertical-align: middle;
   }
 
-  .hero-h0__intro-link:hover .hero-h0__intro-chevron {
-    background: var(--h0-photo-border-color);
+  .hero-h0__intro-link {
+    transition: opacity var(--h0-intro-fade) ease-in-out;
+  }
+
+  .hero-h0__intro-link:hover {
+    opacity: 0.88;
   }
 
   .hero-h0__intro > :is(h2, .hero-h0__intro-description) {
