@@ -1085,7 +1085,7 @@
     inset-inline-start: 50%;
     z-index: 1;
     translate: -50% 0;
-    inline-size: clamp(84px, 5.55vw, 112px);
+    inline-size: clamp(90px, 5.9vw, 120px);
     aspect-ratio: 1;
     grid-template: 1fr / 1fr;
     place-items: center;
@@ -1106,7 +1106,7 @@
   .hero-h0__action-shorts-shape {
     inline-size: 100%;
     aspect-ratio: 1;
-    background: var(--h0-yellow);
-    mask: url("https://cdn-icons-png.flaticon.com/512/6318/6318094.png") center / 106% no-repeat;
+    background: #fff;
+    mask: url("https://cdn-icons-png.flaticon.com/512/6318/6318094.png") center / 109% no-repeat;
   }
 }
