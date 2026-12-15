@@ -929,6 +929,7 @@
     column-gap: calc(var(--bs-gutter-x) + clamp(12px, .85vw, 16px));
     margin-inline: auto;
     padding: 0 0 calc(var(--h0-photo-bottom-inset) + 12px);
+    translate: var(--h0-footer-offset, 0px) 0;
   }
 
   .hero-h0__slide-heading {

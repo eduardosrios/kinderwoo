@@ -10,7 +10,33 @@
 
   const hasPreviews = slides.length >= 3;
   const desktop = window.matchMedia('(min-width: 992px)');
+  const footers = [...track.querySelectorAll('.hero-h0__feature')];
+  const footerTextSelector = '.hero-h0__slide-heading h3, .hero-h0__slide-subtitle';
   let enteringPreview;
+
+  function centerFooters() {
+    if (!desktop.matches) return;
+
+    const range = document.createRange();
+    const positions = footers.map(footer => {
+      const frame = footer.getBoundingClientRect();
+      const actions = footer.querySelector('.hero-h0__actions');
+      const lines = [...footer.querySelectorAll(footerTextSelector)].flatMap(text => {
+        range.selectNodeContents(text);
+        return [...range.getClientRects()];
+      });
+      if (!actions || !lines.length) return 0;
+
+      // Text boxes can include empty space before right-aligned lines.
+      const left = Math.min(...lines.map(line => line.left));
+      const right = actions.getBoundingClientRect().right;
+      return (frame.left + frame.right - left - right) / 2;
+    });
+
+    footers.forEach((footer, index) => {
+      footer.style.setProperty('--h0-footer-offset', `${positions[index]}px`);
+    });
+  }
 
   function slideAt(index, offset) {
     return slides[(index + offset + slides.length) % slides.length];
@@ -46,6 +72,14 @@
 
   showNeighbors(activeIndex());
   gallery.classList.toggle('hero-h0__stage--previews', hasPreviews);
+
+  const footerObserver = new ResizeObserver(centerFooters);
+  footerObserver.observe(gallery);
+  for (const footer of footers) {
+    footerObserver.observe(footer);
+    footer.querySelectorAll(`${footerTextSelector}, .hero-h0__actions`).forEach(part => footerObserver.observe(part));
+  }
+  document.fonts.ready.then(centerFooters);
 
   gallery.addEventListener('slide.bs.carousel', event => {
     if (event.target !== gallery || !hasPreviews || !desktop.matches || event.defaultPrevented) return;
