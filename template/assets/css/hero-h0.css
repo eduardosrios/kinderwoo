@@ -921,27 +921,32 @@
   }
 
   .hero-h0__feature {
+    --h0-footer-inset: clamp(32px, 5vw, 96px);
+    inset-block-start: auto;
+    inset-inline: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, max-content);
+    inline-size: max-content;
+    max-inline-size: calc(100% - 2 * var(--h0-footer-inset));
+    grid-template-columns: minmax(0, max-content) auto fit-content(45%);
     grid-template-rows: auto auto;
-    align-content: end;
     align-items: end;
-    justify-content: end;
     row-gap: clamp(12px, .85vw, 17px);
     column-gap: calc(var(--bs-gutter-x) + clamp(12px, .85vw, 16px));
-    padding-inline-end: calc(var(--h0-photo-inset) + 12px);
-    padding-block-end: calc(var(--h0-photo-bottom-inset) + 12px);
+    margin-inline: auto;
+    padding: 0 0 calc(var(--h0-photo-bottom-inset) + 12px);
   }
 
   .hero-h0__slide-heading {
     grid-area: 2 / 1;
     container-type: inline-size;
+    contain-intrinsic-inline-size: calc(10.9 * var(--h0-slide-title-size));
   }
 
   .hero-h0 .hero-h0__feature h3 {
     max-inline-size: 10.9em;
     margin-inline-start: auto;
     font-size: clamp(30px, 9.45cqi, var(--h0-slide-title-size));
+    overflow-wrap: anywhere;
     text-align: right;
   }
 
@@ -975,7 +980,10 @@
 
   .hero-h0__actions {
     grid-area: 1 / 3 / 3 / 4;
+    min-inline-size: 0;
+    flex-wrap: nowrap;
     align-items: flex-end;
+    justify-content: flex-end;
     gap: clamp(15px, 1.7vw, 34px) clamp(8px, 0.65vw, 14px);
     margin-block: 0 clamp(-24px, -1.3vw, -12px);
   }
