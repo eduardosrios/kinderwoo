@@ -967,11 +967,14 @@
     margin-inline-start: 8px;
   }
 
-  .hero-h0__slide-divider > svg {
+  .hero-h0__slide-divider::before {
+    content: "";
     position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    inline-size: 8px;
+    translate: -50% 0;
+    background: linear-gradient(to bottom, #36d5f0 25%, rgb(54 213 240 / 0%));
     pointer-events: none;
   }
 
