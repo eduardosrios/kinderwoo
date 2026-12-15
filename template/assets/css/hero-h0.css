@@ -652,7 +652,7 @@
 }
 
 .hero-h0__slides,
-.hero-h0__slide-image,
+.hero-h0__slide-media,
 .hero-h0__slide::after,
 .hero-h0__feature {
   position: absolute;
@@ -665,10 +665,17 @@
   background: #182943;
 }
 
-.hero-h0__slide-image {
+.hero-h0__slide-media {
+  z-index: 0;
+}
+
+.hero-h0__slide-media :is(picture, img) {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.hero-h0__slide-media img {
   object-fit: cover;
   object-position: 50% 38%;
 }
@@ -859,7 +866,7 @@
     background-color: var(--h0-blue);
   }
 
-  .hero-h0__stage--fade-bottom .hero-h0__slide-image {
+  .hero-h0__stage--fade-bottom .hero-h0__slide-media {
     mask-image: linear-gradient(to top, transparent 3%, #000 72%);
   }
 
