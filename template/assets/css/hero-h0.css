@@ -290,7 +290,7 @@
   }
 
   .hero-h0__basket {
-    --h0-basket-size: 64px;
+    --h0-basket-size: 56px;
     --h0-basket-arc-width: 8px;
     position: relative;
     display: grid;
