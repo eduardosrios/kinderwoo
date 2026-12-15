@@ -1143,7 +1143,7 @@
   }
 
   .hero-h0__action-shorts:hover > .hero-h0__action-shorts-shape {
-    rotate: 8deg;
+    rotate: 12deg;
     transition-duration: 240ms;
   }
 }
