@@ -261,7 +261,7 @@
   }
 
   .hero-h0__badge:hover > .hero-h0__badge-crown {
-    inset-block-start: -19%;
+    inset-block-start: -16%;
     inset-inline-start: 50%;
     rotate: 0deg;
   }
