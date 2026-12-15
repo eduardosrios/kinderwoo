@@ -84,7 +84,8 @@
     block-size: 24px;
     margin-inline-start: 8px;
     place-items: center;
-    border-radius: 4px;
+    border-radius: 3px;
+    padding-top: 1px;
     background: #fff;
     color: var(--h0-blue);
     font-size: 11px;
