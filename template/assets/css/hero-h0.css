@@ -573,7 +573,13 @@
     border: 0;
     border-radius: 50px;
     background: rgba(0, 0, 0, 0.15);
-    font-size: 16px;
+  }
+
+  .hero-h0__nav-more-icon {
+    inline-size: 32px;
+    aspect-ratio: 1;
+    background: #fff;
+    mask: url("https://cdn-icons-png.flaticon.com/512/8276/8276515.png") center / contain no-repeat;
   }
 
   .hero-h0__nav-more-toggle:is(:hover, [aria-expanded="true"]) {
