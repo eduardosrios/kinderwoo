@@ -11,10 +11,29 @@
     [colors[index], colors[other]] = [colors[other], colors[index]];
   }
   badges.forEach((badge, index) => badge.style.setProperty('--ribbon-badge-color', colors[index]));
-  enableBadgeMotion();
 
   const svg = ribbon.querySelector('svg');
   const tracks = svg.querySelectorAll('.hero-h0-ribbon__track');
+  let inViewport = false;
+  let isVisible = false;
+  const syncBadgeMotion = enableBadgeMotion();
+  svg.pauseAnimations();
+
+  function syncVisibility() {
+    const visible = inViewport && !document.hidden;
+    if (isVisible === visible) return;
+    isVisible = visible;
+    if (isVisible) svg.unpauseAnimations();
+    else svg.pauseAnimations();
+    syncBadgeMotion();
+  }
+
+  const visibilityObserver = new IntersectionObserver(([entry]) => {
+    inViewport = entry.isIntersecting;
+    syncVisibility();
+  });
+  visibilityObserver.observe(ribbon);
+  document.addEventListener('visibilitychange', syncVisibility);
 
   document.fonts.ready.then(() => {
     const observer = new ResizeObserver(([entry]) => {
@@ -51,7 +70,7 @@
     let previousTime = 0;
 
     function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (isVisible && !frame) frame = requestAnimationFrame(update);
     }
 
     function update(time) {
@@ -141,7 +160,7 @@
     }
 
     function trackPointer(event) {
-      if (event.pointerType !== 'mouse') return;
+      if (!isVisible || event.pointerType !== 'mouse') return;
       pointer = { x: event.clientX, y: event.clientY };
       schedule();
     }
@@ -152,5 +171,16 @@
     ribbon.addEventListener('pointercancel', release);
     reducedMotion.addEventListener('change', release);
     window.addEventListener('resize', release);
+
+    return () => {
+      if (isVisible) {
+        if (states.some(state => state.x || state.y)) schedule();
+        return;
+      }
+      release();
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+    };
   }
 })();
