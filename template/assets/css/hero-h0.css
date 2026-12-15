@@ -374,7 +374,7 @@
     border-radius: 8px;
     background: #fff;
     color: #111;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     text-align: start;
     text-decoration: none;
@@ -509,7 +509,7 @@
     padding-block: 0;
     padding-inline: var(--h0-nav-padding-start, 12px) var(--h0-nav-padding-end, 12px);
     color: inherit;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: 0.01em;
