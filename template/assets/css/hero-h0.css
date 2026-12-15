@@ -853,6 +853,18 @@
     background: linear-gradient(to top, rgb(9 19 35 / 88%), transparent 72%);
   }
 
+  .hero-h0__stage--fade-bottom .hero-h0__slide {
+    background-color: var(--h0-blue);
+  }
+
+  .hero-h0__stage--fade-bottom .hero-h0__slide-image {
+    mask-image: linear-gradient(to top, transparent 3%, #000 72%);
+  }
+
+  .hero-h0__stage--fade-bottom .hero-h0__slide::after {
+    background: none;
+  }
+
   .hero-h0__stage--previews {
     --h0-slide-gap: clamp(10px, 2vw, 36px);
     --h0-arrow-overhang: clamp(12px, 1.2vw, 24px);
