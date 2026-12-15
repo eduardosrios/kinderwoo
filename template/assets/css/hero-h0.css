@@ -326,17 +326,17 @@
   .hero-h0__basket-count {
     position: absolute;
     z-index: 1;
-    inset-block-start: -4px;
-    inset-inline-end: 4px;
+    inset-block-start: -5px;
+    inset-inline-end: 3px;
     display: grid;
-    inline-size: 24px;
+    inline-size: 26px;
     aspect-ratio: 1;
     place-items: center;
     border-radius: 50%;
     background: var(--h0-blue);
     color: #fff;
-    font-size: 12px;
-    font-weight: 750;
+    font-size: 15px;
+    font-weight: 700;
     line-height: 1;
   }
 
