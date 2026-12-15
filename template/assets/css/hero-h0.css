@@ -1090,7 +1090,7 @@
 
   .hero-h0__action-shorts {
     position: absolute;
-    inset-block-end: calc(100% - clamp(24px, 1.7vw, 36px));
+    inset-block-end: calc(100% + 6px - clamp(24px, 1.7vw, 36px));
     inset-inline-start: 50%;
     z-index: 1;
     translate: -50% 0;
