@@ -975,31 +975,6 @@
     pointer-events: none;
   }
 
-  .hero-h0__slide-wave-window {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-h0__slide-divider:has(> .hero-h0__action-shorts:hover) .hero-h0__slide-wave-rest {
-      display: none;
-    }
-
-    .hero-h0__slide-divider:has(> .hero-h0__action-shorts:hover) .hero-h0__slide-wave-window {
-      display: inline;
-    }
-
-    .hero-h0__slide-wave-window > path {
-      animation: hero-h0-wave-rise 1.65s linear infinite;
-    }
-
-    @keyframes hero-h0-wave-rise {
-      to {
-        /* Shift by exactly one period within the fixed SVG viewport. */
-        transform: translateY(-198px);
-      }
-    }
-  }
-
   .hero-h0__actions {
     grid-area: 1 / 3 / 3 / 4;
     min-inline-size: 0;
