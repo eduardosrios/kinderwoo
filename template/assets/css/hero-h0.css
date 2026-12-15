@@ -864,7 +864,7 @@
   }
 
   .hero-h0__stage--fade-bottom .hero-h0__slide::after {
-    background: none;
+    background: linear-gradient(to bottom, rgb(9 19 35 / 18%), transparent 56%);
   }
 
   .hero-h0__stage--previews {
