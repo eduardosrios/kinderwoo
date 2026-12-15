@@ -320,14 +320,16 @@
     stroke: #36D5F0;
     stroke-width: var(--h0-basket-arc-width);
     stroke-linecap: square;
+    transform-origin: calc(var(--h0-basket-size) / 2) 50%;
+    rotate: 38deg;
     pointer-events: none;
   }
 
   .hero-h0__basket-count {
     position: absolute;
     z-index: 1;
-    inset-block-start: -5px;
-    inset-inline-end: 3px;
+    inset-block-start: -3px;
+    inset-inline-end: 2px;
     display: grid;
     inline-size: 26px;
     aspect-ratio: 1;
