@@ -7,6 +7,16 @@
   display: contents;
 }
 
+.hero-h0__intro-link {
+  flex: 0 1 clamp(230px, 26vw, 550px);
+  text-decoration: none;
+}
+
+.hero-h0__intro-link-title,
+.hero-h0__intro-chevron {
+  display: none;
+}
+
 @media (min-width: 992px) {
   .hero-h0 {
     --h0-badge-size: calc(clamp(145px, 11.66vw, 215px) * 1.05);
@@ -53,6 +63,37 @@
 
   .hero-h0__intro-description p {
     font-size: 16px;
+  }
+
+  .hero-h0__intro-link-title {
+    display: block;
+    margin: 0 0 4px;
+    color: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .hero-h0__intro-link-end {
+    white-space: nowrap;
+  }
+
+  .hero-h0__intro-chevron {
+    display: inline-grid;
+    inline-size: 24px;
+    block-size: 24px;
+    margin-inline-start: 8px;
+    place-items: center;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--h0-blue);
+    font-size: 11px;
+    line-height: 1;
+    vertical-align: middle;
+  }
+
+  .hero-h0__intro-link:hover .hero-h0__intro-chevron {
+    background: var(--h0-photo-border-color);
   }
 
   .hero-h0__intro > :is(h2, .hero-h0__intro-description) {
