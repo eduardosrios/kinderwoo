@@ -1059,7 +1059,8 @@
     min-height: var(--h0-action-height);
     /* Reserve space for the ends of the beam at either 15° tilt. */
     margin-block: 13%;
-    padding: 10px clamp(16px, 1.25vw, 24px);
+    padding-block: 10px;
+    padding-inline: var(--bs-gutter-x);
     place-items: center;
     border-radius: calc(var(--h0-action-height) / 2);
     background: #fff;
