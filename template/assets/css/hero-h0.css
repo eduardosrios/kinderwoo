@@ -147,6 +147,14 @@
 }
 
 @media (min-width: 992px) {
+  .hero-h0 {
+    background: var(--h0-blue);
+  }
+
+  .hero-h0__strip-band {
+    background: var(--h0-yellow);
+  }
+
   .hero-h0 > .hero-h0__surface {
     border-radius: 0;
   }
