@@ -972,6 +972,7 @@
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
+    mask-image: linear-gradient(#000 25%, transparent 96%);
     pointer-events: none;
   }
 
