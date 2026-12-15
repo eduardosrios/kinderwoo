@@ -1108,6 +1108,7 @@
   .hero-h0__action-shorts-shape {
     inline-size: 100%;
     aspect-ratio: 1;
+    scale: 1.08;
     background: #fff;
     mask: url("https://cdn-icons-png.flaticon.com/512/6318/6318094.png") center / 109% no-repeat;
   }
