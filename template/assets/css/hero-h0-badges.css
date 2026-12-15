@@ -242,7 +242,8 @@
     rotate: -36deg;
     transition: inset-block-start var(--h0-badge-slide) ease-in-out,
       inset-inline-start var(--h0-badge-slide) ease-in-out,
-      rotate var(--h0-badge-slide) ease-in-out;
+      rotate var(--h0-badge-slide) ease-in-out,
+      opacity var(--h0-badge-slide) ease-in-out;
     pointer-events: none;
   }
 
