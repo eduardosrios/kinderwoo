@@ -1115,8 +1115,21 @@
   .hero-h0__action-shorts-shape {
     inline-size: 100%;
     aspect-ratio: 1;
-    scale: 1.08;
+    rotate: 0deg;
+    scale: 1.14;
     background: #fff;
     mask: url("https://cdn-icons-png.flaticon.com/512/6318/6318094.png") center / 109% no-repeat;
+    transition: rotate 280ms ease;
+    pointer-events: none;
+  }
+
+  .hero-h0__action-shorts:hover > .hero-h0__action-shorts-shape {
+    rotate: 8deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-h0__action-shorts-shape {
+      transition: none;
+    }
   }
 }
