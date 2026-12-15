@@ -1044,6 +1044,7 @@
 
   .hero-h0__actions a + a {
     --h0-action-color: #36d5f0;
+    --h0-action-icon-color: var(--h0-blue);
   }
 
   .hero-h0__actions a:is(:hover, :focus-visible) {
@@ -1090,7 +1091,7 @@
     place-items: center;
     border-radius: 50%;
     background: var(--h0-action-color);
-    color: #fff;
+    color: var(--h0-action-icon-color, #fff);
     transform: translate(-50%, -100%) rotate(calc(var(--h0-ball-spin) - var(--h0-action-angle)));
     transition: left var(--h0-action-motion), transform var(--h0-action-motion);
     pointer-events: none;
