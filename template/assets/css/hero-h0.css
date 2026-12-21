@@ -1018,6 +1018,7 @@
 
   .hero-h0__arrows {
     --h0-arrow-radius: clamp(38.4px, 4.16vw, 80px);
+    --h0-arrow-hover-distance: 15px;
     /* Change this value to adjust all three corners of both triangles. */
     --h0-arrow-corner-radius: 8px;
     inset: 0;
@@ -1039,6 +1040,20 @@
 
   .hero-h0 .hero-h0__arrows button:hover {
     background: transparent;
+    --h0-arrow-hover-translation: var(--h0-arrow-hover-offset);
+  }
+
+  /* Keep the hover target fixed across the visuals' full travel area. */
+  .hero-h0__arrows button::before {
+    position: absolute;
+    inset-block: 0;
+    inline-size: var(--h0-arrow-hover-distance);
+    content: "";
+  }
+
+  .hero-h0__arrows button > svg {
+    translate: var(--h0-arrow-hover-translation, 0px) 0;
+    transition: translate 280ms ease-in-out;
   }
 
   .hero-h0__arrow-shape {
@@ -1061,6 +1076,7 @@
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
     --h0-arrow-color: #36d5f0;
+    --h0-arrow-hover-offset: calc(-1 * var(--h0-arrow-hover-distance));
     inset-inline-start: calc(-1 * var(--h0-arrow-overhang, 0px));
     border-radius: 0;
     color: #fff;
@@ -1068,8 +1084,17 @@
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="next"] {
     --h0-arrow-color: #ef0d70;
+    --h0-arrow-hover-offset: var(--h0-arrow-hover-distance);
     inset-inline-end: calc(-1 * var(--h0-arrow-overhang, 0px));
     border-radius: 0;
+  }
+
+  .hero-h0__arrows [data-bs-slide="prev"]::before {
+    inset-inline-end: 100%;
+  }
+
+  .hero-h0__arrows [data-bs-slide="next"]::before {
+    inset-inline-start: 100%;
   }
 
   .hero-h0__arrows [data-bs-slide="prev"] .hero-h0__arrow-shape {
