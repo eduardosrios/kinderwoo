@@ -1031,8 +1031,8 @@
 
   .hero-h0__arrows {
     --h0-arrow-radius: clamp(38.4px, 4.16vw, 80px);
-    --h0-arrow-size: calc(1.5 * var(--h0-arrow-radius));
-    --h0-arrow-hover-distance: 15px;
+    --h0-arrow-size: calc(1.4 * var(--h0-arrow-radius));
+    --h0-arrow-hover-distance: 9px;
     inset: 0;
     pointer-events: none;
   }
