@@ -1032,9 +1032,8 @@
 
   .hero-h0__arrows {
     --h0-arrow-radius: clamp(38.4px, 4.16vw, 80px);
+    --h0-arrow-size: calc(1.5 * var(--h0-arrow-radius));
     --h0-arrow-hover-distance: 15px;
-    /* Change this value to adjust all three corners of both triangles. */
-    --h0-arrow-corner-radius: 8px;
     inset: 0;
     pointer-events: none;
   }
@@ -1042,8 +1041,8 @@
   .hero-h0 .hero-h0__arrows button {
     position: absolute;
     inset-block-start: 50%;
-    inline-size: var(--h0-arrow-radius);
-    block-size: calc(2 * var(--h0-arrow-radius));
+    inline-size: var(--h0-arrow-size);
+    block-size: var(--h0-arrow-size);
     padding: 0;
     border: 0;
     background: transparent;
@@ -1072,26 +1071,17 @@
 
   .hero-h0__arrow-shape {
     position: absolute;
-    inset: var(--h0-arrow-corner-radius);
+    inset: 0;
     display: block;
-    inline-size: calc(100% - 2 * var(--h0-arrow-corner-radius));
-    block-size: calc(100% - 2 * var(--h0-arrow-corner-radius));
-    overflow: visible;
+    background: var(--h0-arrow-color);
+    mask: url("https://cdn-icons-png.flaticon.com/512/9903/9903646.png") center / contain no-repeat;
     pointer-events: none;
-  }
-
-  .hero-h0__arrow-shape polygon {
-    fill: var(--h0-arrow-color);
-    stroke: var(--h0-arrow-color);
-    stroke-width: calc(2 * var(--h0-arrow-corner-radius));
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
     --h0-arrow-color: #36d5f0;
     --h0-arrow-hover-offset: calc(-1 * var(--h0-arrow-hover-distance));
-    inset-inline-start: calc(-1 * var(--h0-arrow-overhang, 0px));
+    inset-inline-start: calc(-1 * var(--h0-arrow-overhang, 0px) - (var(--h0-arrow-size) - var(--h0-arrow-radius)) / 2);
     border-radius: 0;
     color: #fff;
   }
@@ -1099,7 +1089,7 @@
   .hero-h0 .hero-h0__arrows [data-bs-slide="next"] {
     --h0-arrow-color: #ef0d70;
     --h0-arrow-hover-offset: var(--h0-arrow-hover-distance);
-    inset-inline-end: calc(-1 * var(--h0-arrow-overhang, 0px));
+    inset-inline-end: calc(-1 * var(--h0-arrow-overhang, 0px) - (var(--h0-arrow-size) - var(--h0-arrow-radius)) / 2);
     border-radius: 0;
   }
 
@@ -1111,7 +1101,7 @@
     inset-inline-start: 100%;
   }
 
-  .hero-h0__arrows [data-bs-slide="prev"] .hero-h0__arrow-shape {
+  .hero-h0__arrows [data-bs-slide="next"] .hero-h0__arrow-shape {
     scale: -1 1;
   }
 
