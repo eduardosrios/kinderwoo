@@ -1063,7 +1063,7 @@
     border-radius: 0;
   }
 
-  .hero-h0__arrows [data-bs-slide="next"] .hero-h0__arrow-shape {
+  .hero-h0__arrows [data-bs-slide="prev"] .hero-h0__arrow-shape {
     scale: -1 1;
   }
 
