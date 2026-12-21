@@ -822,6 +822,19 @@
   display: none;
 }
 
+.hero-h0__arrow-icon {
+  position: relative;
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  pointer-events: none;
+}
+
 .hero-h0 :is(.hero-h0__actions a, .hero-h0__arrows button):hover {
   background: var(--h0-arrow-color, var(--h0-yellow));
 }
@@ -1004,7 +1017,7 @@
   }
 
   .hero-h0__arrows {
-    --h0-arrow-radius: clamp(48px, 5.2vw, 100px);
+    --h0-arrow-radius: clamp(38.4px, 4.16vw, 80px);
     /* Change this value to adjust all three corners of both triangles. */
     --h0-arrow-corner-radius: 8px;
     inset: 0;
@@ -1044,10 +1057,6 @@
     stroke-width: calc(2 * var(--h0-arrow-corner-radius));
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
-  }
-
-  .hero-h0__arrows button > i {
-    position: relative;
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
