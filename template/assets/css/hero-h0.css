@@ -818,6 +818,10 @@
   cursor: pointer;
 }
 
+.hero-h0__arrow-shape {
+  display: none;
+}
+
 .hero-h0 :is(.hero-h0__actions a, .hero-h0__arrows button):hover {
   background: var(--h0-arrow-color, var(--h0-yellow));
 }
@@ -1001,6 +1005,8 @@
 
   .hero-h0__arrows {
     --h0-arrow-radius: clamp(48px, 5.2vw, 100px);
+    /* Change this value to adjust all three corners of both triangles. */
+    --h0-arrow-corner-radius: 8px;
     inset: 0;
     pointer-events: none;
   }
@@ -1012,23 +1018,53 @@
     block-size: calc(2 * var(--h0-arrow-radius));
     padding: 0;
     border: 0;
-    background: var(--h0-arrow-color);
+    background: transparent;
     font-size: clamp(20px, 1.8vw, 34px);
     pointer-events: auto;
     translate: 0 -50%;
   }
 
+  .hero-h0 .hero-h0__arrows button:hover {
+    background: transparent;
+  }
+
+  .hero-h0__arrow-shape {
+    position: absolute;
+    inset: var(--h0-arrow-corner-radius);
+    display: block;
+    inline-size: calc(100% - 2 * var(--h0-arrow-corner-radius));
+    block-size: calc(100% - 2 * var(--h0-arrow-corner-radius));
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hero-h0__arrow-shape polygon {
+    fill: var(--h0-arrow-color);
+    stroke: var(--h0-arrow-color);
+    stroke-width: calc(2 * var(--h0-arrow-corner-radius));
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .hero-h0__arrows button > i {
+    position: relative;
+  }
+
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
     --h0-arrow-color: #ef0d70;
     inset-inline-start: calc(-1 * var(--h0-arrow-overhang, 0px));
-    border-radius: 0 var(--h0-arrow-radius) var(--h0-arrow-radius) 0;
+    border-radius: 0;
     color: #fff;
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="next"] {
     --h0-arrow-color: #36d5f0;
     inset-inline-end: calc(-1 * var(--h0-arrow-overhang, 0px));
-    border-radius: var(--h0-arrow-radius) 0 0 var(--h0-arrow-radius);
+    border-radius: 0;
+  }
+
+  .hero-h0__arrows [data-bs-slide="next"] .hero-h0__arrow-shape {
+    scale: -1 1;
   }
 
   .hero-h0 .hero-h0__actions a,
