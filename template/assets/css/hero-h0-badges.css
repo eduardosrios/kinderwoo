@@ -121,6 +121,12 @@
 
   .hero-h0__stage {
     border-block-start: var(--h0-photo-border-width) solid var(--h0-photo-border-color);
+    opacity: 1;
+    transition: opacity var(--h0-intro-fade) ease-in-out;
+  }
+
+  .hero-h0__surface:has(.hero-h0__badge-deck.is-expanded) .hero-h0__stage {
+    opacity: 0.2;
   }
 
   .hero-h0__stage--previews {
