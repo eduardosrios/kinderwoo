@@ -916,7 +916,6 @@
 
   .hero-h0__stage--previews {
     --h0-slide-gap: clamp(10px, 2vw, 36px);
-    --h0-arrow-overhang: clamp(12px, 1.2vw, 24px);
     --h0-slide-duration: 820ms;
     --h0-slide-easing: cubic-bezier(.4, 0, .2, 1);
     overflow: visible;
@@ -1081,7 +1080,8 @@
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
     --h0-arrow-color: #36d5f0;
     --h0-arrow-hover-offset: calc(-1 * var(--h0-arrow-hover-distance));
-    inset-inline-start: calc(-1 * var(--h0-arrow-overhang, 0px) - (var(--h0-arrow-size) - var(--h0-arrow-radius)) / 2);
+    /* Include the mask's transparent inset so its tip meets the gap midpoint. */
+    inset-inline-start: calc(-1 * var(--h0-slide-gap) / 2 - var(--h0-arrow-size) / 16);
     border-radius: 0;
     color: #fff;
   }
@@ -1089,7 +1089,7 @@
   .hero-h0 .hero-h0__arrows [data-bs-slide="next"] {
     --h0-arrow-color: #ef0d70;
     --h0-arrow-hover-offset: var(--h0-arrow-hover-distance);
-    inset-inline-end: calc(-1 * var(--h0-arrow-overhang, 0px) - (var(--h0-arrow-size) - var(--h0-arrow-radius)) / 2);
+    inset-inline-end: calc(-1 * var(--h0-slide-gap) / 2 - var(--h0-arrow-size) / 16);
     border-radius: 0;
   }
 
