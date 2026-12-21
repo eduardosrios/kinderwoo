@@ -822,6 +822,10 @@
   display: none;
 }
 
+.hero-h0__arrow-hit-area {
+  display: none;
+}
+
 .hero-h0__arrow-visual {
   position: relative;
   display: flex;
@@ -1029,8 +1033,6 @@
   .hero-h0__arrows {
     --h0-arrow-radius: clamp(38.4px, 4.16vw, 80px);
     --h0-arrow-hover-distance: 15px;
-    /* Change this value to adjust all three corners of both triangles. */
-    --h0-arrow-corner-radius: 8px;
     inset: 0;
     pointer-events: none;
   }
@@ -1054,11 +1056,11 @@
   }
 
   /* Keep the hover target fixed across the visuals' full travel area. */
-  .hero-h0__arrows button::before {
+  .hero-h0__arrow-hit-area {
     position: absolute;
     inset-block: 0;
+    display: block;
     inline-size: var(--h0-arrow-hover-distance);
-    content: "";
   }
 
   .hero-h0__arrow-visual {
@@ -1068,20 +1070,11 @@
 
   .hero-h0__arrow-shape {
     position: absolute;
-    inset: var(--h0-arrow-corner-radius);
+    inset: 0;
     display: block;
-    inline-size: calc(100% - 2 * var(--h0-arrow-corner-radius));
-    block-size: calc(100% - 2 * var(--h0-arrow-corner-radius));
-    overflow: visible;
+    background: var(--h0-arrow-color);
+    mask: url("https://cdn-icons-png.flaticon.com/512/9903/9903646.png") center / contain no-repeat;
     pointer-events: none;
-  }
-
-  .hero-h0__arrow-shape polygon {
-    fill: var(--h0-arrow-color);
-    stroke: var(--h0-arrow-color);
-    stroke-width: calc(2 * var(--h0-arrow-corner-radius));
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
@@ -1099,15 +1092,15 @@
     border-radius: 0;
   }
 
-  .hero-h0__arrows [data-bs-slide="prev"]::before {
+  .hero-h0__arrows [data-bs-slide="prev"] .hero-h0__arrow-hit-area {
     inset-inline-end: 100%;
   }
 
-  .hero-h0__arrows [data-bs-slide="next"]::before {
+  .hero-h0__arrows [data-bs-slide="next"] .hero-h0__arrow-hit-area {
     inset-inline-start: 100%;
   }
 
-  .hero-h0__arrows [data-bs-slide="prev"] .hero-h0__arrow-shape {
+  .hero-h0__arrows [data-bs-slide="next"] .hero-h0__arrow-shape {
     scale: -1 1;
   }
 
