@@ -822,6 +822,16 @@
   display: none;
 }
 
+.hero-h0__arrow-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
 .hero-h0__arrow-icon {
   position: relative;
   flex: none;
@@ -1051,7 +1061,7 @@
     content: "";
   }
 
-  .hero-h0__arrows button > svg {
+  .hero-h0__arrow-visual {
     translate: var(--h0-arrow-hover-translation, 0px) 0;
     transition: translate 280ms ease-in-out;
   }
