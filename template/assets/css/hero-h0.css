@@ -1060,14 +1060,14 @@
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
-    --h0-arrow-color: #ef0d70;
+    --h0-arrow-color: #36d5f0;
     inset-inline-start: calc(-1 * var(--h0-arrow-overhang, 0px));
     border-radius: 0;
     color: #fff;
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="next"] {
-    --h0-arrow-color: #36d5f0;
+    --h0-arrow-color: #ef0d70;
     inset-inline-end: calc(-1 * var(--h0-arrow-overhang, 0px));
     border-radius: 0;
   }
