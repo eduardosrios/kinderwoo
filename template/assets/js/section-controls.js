@@ -255,6 +255,12 @@
     };
   });
 
+  sourceMap['208'] = {
+    c: "../dermatology/referencias/references-used/body-content/section 208/cutted-section/cutted-01.jpg",
+    o: "../dermatology/referencias/references-used/body-content/section 24/original/top 36 - dribbble-231-body-03-25547178-Skincare-Clinic-Landing-Page.jpg",
+    hasOriginal: true
+  };
+
   sourceMap['187'] = {
     c: '../dermatology/referencias/references-used/body-content/section 187/cutted-section/cutted-01.jpg',
     o: '../dermatology/referencias/references-used/body-content/section 187/cutted-section/cutted-01.jpg',
