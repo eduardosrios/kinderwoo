@@ -722,3 +722,11 @@ body > main > section[data-reference-section="229"][data-reference-section] deta
   line-height: 1.5 !important;
  }
 }
+
+
+body > main > section[data-reference-section="214"][data-reference-section] .faculty-programs__subtitle {
+ margin: 16px 0 24px;
+ color: #666;
+ font: 500 20px/var(--text-leading) var(--bs-font-sans-serif) !important;
+ text-align: center;
+}
