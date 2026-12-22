@@ -1,5 +1,25 @@
 /* Photo placement belongs to the statistic content, leaving Bootstrap columns intact. */
 @media (min-width: 992px) {
+  body > main > section.blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card .bootstrap-column:nth-child(1) article {
+    --statistic-surface-color: #ffe4e5;
+    --statistic-icon-color: #ed7037;
+  }
+  body > main > section.blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card .bootstrap-column:nth-child(2) article {
+    --statistic-surface-color: #e3ffeb;
+    --statistic-icon-color: #0997a9;
+  }
+  body > main > section.blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card .bootstrap-column:nth-child(3) article {
+    --statistic-surface-color: #fdeaf1;
+    --statistic-icon-color: #ed2473;
+  }
+  body > main > section.blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card .bootstrap-column:nth-child(4) article {
+    --statistic-surface-color: #fffae5;
+    --statistic-icon-color: #f7bf00;
+  }
+  body > main > section.blue-statistics[data-reference-section="142"] .blue-statistics-card article > i {
+    background: var(--statistic-surface-color) !important;
+    color: var(--statistic-icon-color) !important;
+  }
   body > main > section.blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card {
     isolation: isolate;
     overflow: visible;
