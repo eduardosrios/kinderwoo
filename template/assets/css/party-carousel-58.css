@@ -1,7 +1,7 @@
 @media (min-width: 992px) {
   html body > main > section[data-reference-section="58"] .party-moments__gallery {
     --party-photo-size: min(312px, 16.6vw);
-    /* Horizontal space between badge boxes; adjust in pixels. */
+    /* Space between badges along the curve; adjust in pixels. */
     --party-photo-gap: 20px;
     --party-arc-drop: 214px;
     width: 100vw !important;

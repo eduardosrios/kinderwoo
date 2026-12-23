@@ -29,20 +29,34 @@
     const gap = parseFloat(getComputedStyle(gallery).getPropertyValue("--party-photo-gap")) || 0;
     const gutter = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
     const step = size + gap;
-    return { size: size, step: step, arcUnit: step / (Math.min(320, viewport.clientWidth * .221) + gutter) };
+    return { size: size, step: step, arcScale: Math.min(320, viewport.clientWidth * .221) + gutter };
+  }
+
+  function pointAt(position, geometry) {
+    // Measure spacing along the original parabola, including the cropped badges.
+    const distance = Math.abs(position) * geometry.step;
+    const slope = 68 / (geometry.arcScale * geometry.arcScale);
+    let low = 0;
+    let high = distance;
+    for (let iteration = 0; iteration < 24; iteration += 1) {
+      const x = (low + high) / 2;
+      const tangent = slope * x;
+      const length = (x * Math.sqrt(1 + tangent * tangent) + Math.asinh(tangent) / slope) / 2;
+      if (length < distance) low = x;
+      else high = x;
+    }
+    const x = (low + high) / 2 * Math.sign(position);
+    return { x: x, y: 68 + 34 * Math.pow(x / geometry.arcScale, 2) };
   }
 
   function updateViewport() {
-    const arcUnit = layout().arcUnit;
-    gallery.style.setProperty("--party-arc-drop", (34 * 9 * arcUnit * arcUnit) + "px");
+    gallery.style.setProperty("--party-arc-drop", (pointAt(3, layout()).y - 68) + "px");
   }
 
   function transformAt(position) {
     const geometry = layout();
-    // Keep the existing parabola as the badges move closer together.
-    const arcPosition = position * geometry.arcUnit;
-    return "translate(" + (position * geometry.step - geometry.size / 2) + "px, " +
-      (68 + 34 * arcPosition * arcPosition) + "px)";
+    const point = pointAt(position, geometry);
+    return "translate(" + (point.x - geometry.size / 2) + "px, " + point.y + "px)";
   }
 
   function updateItem(item) {
