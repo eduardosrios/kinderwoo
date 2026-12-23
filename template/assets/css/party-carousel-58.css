@@ -12,7 +12,17 @@
   }
 
   html body > main > section[data-reference-section="58"] .party-moments__gallery h2 {
-    margin-bottom: 48px;
+    margin-bottom: 16px;
+  }
+
+  html body > main > section[data-reference-section="58"] .party-carousel__subtitle {
+    max-width: 900px;
+    margin: 0 auto 32px;
+    padding: 0 24px;
+    color: #545454;
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
   }
 
   html body > main > section[data-reference-section="58"] .party-carousel__viewport {
