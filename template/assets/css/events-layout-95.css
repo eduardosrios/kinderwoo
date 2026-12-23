@@ -146,6 +146,10 @@
         margin-bottom: 0;
     }
 
+    html body > main > section#school-events-95c[data-reference-section="95c"] .school-events__entries {
+        --bs-gutter-y: 32px;
+    }
+
     html body > main > section#school-events-95c[data-reference-section="95c"] .school-events__item {
         column-gap: 24px;
         margin-inline: 0;
