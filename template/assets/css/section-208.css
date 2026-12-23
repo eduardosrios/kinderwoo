@@ -49,6 +49,11 @@
   #quiz-invite-208 form {
     gap: 24px;
   }
+
+  #quiz-invite-208 form .quiz-invite-208__email-icon {
+    width: 32px;
+    height: 32px;
+  }
 }
 #quiz-invite-208 .quiz-invite-208__email-icon {
   flex: none;
