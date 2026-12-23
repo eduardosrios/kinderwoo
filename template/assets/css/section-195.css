@@ -536,6 +536,10 @@
 }
 
 @media (min-width: 992px) {
+  #editorial-testimonial-195 .editorial-testimonial-195__quote-mark {
+    background: var(--accent-pink);
+  }
+
   #editorial-testimonial-195 .editorial-testimonial-195__side--right .editorial-testimonial-195__people {
     transform: translateY(-1px);
   }
