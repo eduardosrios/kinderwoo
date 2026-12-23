@@ -16,7 +16,7 @@
   const pointer = { x: 0, y: 0, active: false };
   const limits = { x: Infinity, top: -Infinity };
   const turnDistance = 20;
-  const followResponse = 7.5;
+  const followResponse = 4.5;
   const turnResponse = 12;
 
   function cancelScroll() {
@@ -106,7 +106,7 @@
   }
 
   function followPointer() {
-    if (!desktop.matches || reducedMotion.matches) {
+    if (!desktop.matches) {
       window.cancelAnimationFrame(arrowFrame);
       arrowFrame = 0;
       arrow.x = target.x;
