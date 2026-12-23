@@ -562,6 +562,15 @@
 
   #editorial-testimonial-195 .editorial-testimonial-195__counter {
     z-index: 2;
+    top: 100%;
+    right: 0;
+    bottom: auto;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 56px;
+    padding: 0 24px;
+    background: #faead9;
   }
 
   #editorial-testimonial-195 .parent-feature__portrait {
