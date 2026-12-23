@@ -1,4 +1,9 @@
 @media (min-width: 992px) {
+  :is(#academic-path-176, #academic-path-176b) .academic-tabs button.is-active {
+    background: #012a8c;
+    color: #fff;
+  }
+
   :is(#academic-path-176, #academic-path-176b) {
     padding-left: 0;
     padding-right: 0;
