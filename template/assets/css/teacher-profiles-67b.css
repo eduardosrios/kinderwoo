@@ -77,3 +77,11 @@ section[data-reference-section="67b"] .guiding-hands__grid article > p {
   writing-mode: horizontal-tb;
   transform: translate(-50%, -50%) rotate(-20deg);
 }
+@media (min-width: 992px) {
+  section[data-reference-section="67b"] .guiding-hands__grid h3 {
+    padding: 9.65px 8px;
+  }
+  section[data-reference-section="67b"] .guiding-hands__grid article > p {
+    padding: 11px 16px;
+  }
+}
