@@ -25,7 +25,7 @@
   }
 
   function layout() {
-    const size = Math.min(256, viewport.clientWidth * .135);
+    const size = Math.min(300, viewport.clientWidth * .16);
     const gutter = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
     const step = viewport.clientWidth * .15;
     return { size: size, step: step, arcUnit: step / (Math.min(320, viewport.clientWidth * .221) + gutter) };
@@ -41,7 +41,7 @@
     // Keep the existing parabola as the badges move closer together.
     const arcPosition = position * geometry.arcUnit;
     return "translate(" + (position * geometry.step - geometry.size / 2) + "px, " +
-      (56 + 34 * arcPosition * arcPosition) + "px)";
+      (68 + 34 * arcPosition * arcPosition) + "px)";
   }
 
   function updateItem(item) {
