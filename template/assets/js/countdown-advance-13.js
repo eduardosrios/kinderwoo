@@ -16,6 +16,7 @@
   const pointer = { x: 0, y: 0, active: false };
   const limits = { x: Infinity, top: -Infinity };
   const turnDistance = 20;
+  const homeTurnDistance = 30;
   const followResponse = 4.5;
   const turnResponse = 12;
 
@@ -84,7 +85,10 @@
 
     const dx = pointer.x - arrow.x;
     const dy = pointer.y - arrow.y;
-    const desiredAngle = pointer.active && Math.hypot(dx, dy) > turnDistance
+    const returning = !pointer.active && Math.hypot(arrow.x, arrow.y) > homeTurnDistance;
+    const desiredAngle = returning
+      ? Math.atan2(-arrow.y, -arrow.x) * 180 / Math.PI - 180
+      : pointer.active && Math.hypot(dx, dy) > turnDistance
       ? Math.atan2(dy, dx) * 180 / Math.PI - 180
       : -90;
     const angleGoal = arrow.angle + angleDifference(desiredAngle, arrow.angle);
@@ -136,6 +140,10 @@
 
   section.addEventListener('pointermove', event => {
     if (!desktop.matches || event.pointerType === 'touch' || event.buttons) return;
+    if (event.target.closest('.reference-controls, a:not(.upcoming-calendar__advance), button, input, select, textarea, summary, [contenteditable]')) {
+      resetArrow();
+      return;
+    }
     const bounds = section.getBoundingClientRect();
     const radius = Math.hypot(link.offsetWidth, link.offsetHeight) / 2;
     limits.x = Math.max(0, bounds.width / 2 - radius);

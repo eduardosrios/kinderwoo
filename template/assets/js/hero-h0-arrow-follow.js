@@ -9,6 +9,7 @@ window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button') =
   const followResponse = 4.5;
   const turnResponse = 12;
   const turnDistance = 20;
+  const homeTurnDistance = 30;
   const pointer = { x: 0, y: 0, active: false };
   const arrows = buttons.map(button => ({
     button, x: 0, y: 0, vx: 0, vy: 0, angle: 0, spin: 0,
@@ -48,7 +49,10 @@ window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button') =
 
       // Each destination sits beside the cursor, keeping both controls separate.
       const distance = Math.hypot(arrow.targetX - arrow.x, arrow.targetY - arrow.y);
-      const desiredAngle = pointer.active && !paused && distance > turnDistance
+      const returning = !pointer.active && Math.hypot(arrow.x, arrow.y) > homeTurnDistance;
+      const desiredAngle = returning
+        ? Math.atan2(-arrow.y, -arrow.x) * 180 / Math.PI - arrow.facing
+        : pointer.active && !paused && distance > turnDistance
         ? Math.atan2(pointer.y - arrow.homeY - arrow.y, pointer.x - arrow.homeX - arrow.x) * 180 / Math.PI - arrow.facing
         : 0;
       const angleGoal = arrow.angle + angleDifference(desiredAngle, arrow.angle);
