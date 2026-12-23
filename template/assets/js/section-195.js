@@ -1,0 +1,319 @@
+(() => {
+  const section = document.querySelector('.editorial-testimonial-195');
+  if (!section) return;
+
+  const left = section.querySelector('.editorial-testimonial-195__side--left > .bootstrap-column-content');
+  const right = section.querySelector('.editorial-testimonial-195__side--right > .bootstrap-column-content');
+  const peopleContainer = section.querySelector('.editorial-testimonial-195__people');
+  const center = section.querySelector('.editorial-testimonial-195__center > .bootstrap-column-content');
+  const rating = left?.querySelector('.editorial-testimonial-195__rating');
+  const mobileRating = center?.querySelector('.editorial-testimonial-195__rating--mobile');
+  const quote = center?.querySelector('blockquote');
+  const counter = section.querySelector('.editorial-testimonial-195__counter');
+  const controls = section.querySelector('.editorial-testimonial-195__controls');
+  const previousButton = controls?.querySelector('[aria-label="Previous testimonial"]');
+  const nextButton = controls?.querySelector('[aria-label="Next testimonial"]');
+  const identities = [left?.querySelector('.editorial-testimonial-195__identity'), ...peopleContainer?.querySelectorAll('.editorial-testimonial-195__identity') || []];
+  if (!left || !right || !center || !rating || !mobileRating || !quote || !counter || !controls || identities.length !== 5 || identities.some(node => !node)) return;
+
+  const testimonials = [
+    {
+      name: 'Ana J.',
+      rating: '4.9',
+      quote: "My skin feels healthier, smoother, and more radiant thanks to Dermwoo's simple and effective skincare routine."
+    },
+    {
+      name: 'Alexa P.',
+      rating: '4.5',
+      quote: 'My skin feels calm and hydrated again. This easy routine has brought back a brighter, more even complexion.'
+    },
+    {
+      name: 'Mina K.',
+      rating: '4.7',
+      quote: 'I finally found skincare that feels made for me. My skin looks smoother, and I feel confident going makeup-free.'
+    },
+    {
+      name: 'Sofia L.',
+      rating: '4.8',
+      quote: 'My daily routine feels effortless now. My skin looks brighter, softer, and refreshed every morning.'
+    },
+    {
+      name: 'Nora T.',
+      rating: '5.0',
+      quote: 'Dermwoo helped me find products that work for my skin. I love how healthy and comfortable it feels.'
+    }
+  ].map((person, index) => ({ ...person, node: identities[index] }));
+
+  testimonials.forEach(person => {
+    if (person.node.querySelector('.editorial-testimonial-195__person-rating')) return;
+    const badge = document.createElement('span');
+    badge.className = 'editorial-testimonial-195__person-rating';
+    badge.setAttribute('role', 'img');
+    badge.setAttribute('aria-label', `Rated ${person.rating} out of 5`);
+    badge.textContent = person.rating;
+    person.node.append(badge);
+  });
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrowScreen = window.matchMedia('(max-width: 850px)');
+  let current = 0;
+  let busy = false;
+  let navigationUnlocked = false;
+
+  function placeControls() {
+    if (narrowScreen.matches) center.insertBefore(controls, mobileRating);
+    else right.insertBefore(controls, peopleContainer);
+  }
+
+  function updateRating(node, value) {
+    node.querySelector('span').textContent = value;
+    node.setAttribute('aria-label', `Rated ${value} out of 5`);
+  }
+
+  function updateContent(person) {
+    updateRating(rating, person.rating);
+    updateRating(mobileRating, person.rating);
+    updateQuote(person);
+  }
+
+  function updateQuote(person) {
+    const quoteMark = quote.querySelector('.editorial-testimonial-195__quote-mark');
+    quote.replaceChildren(quoteMark, document.createTextNode(` ${person.quote}`));
+  }
+
+  function updateCounter(index) {
+    counter.textContent = `${index + 1} of ${testimonials.length}`;
+  }
+
+  function updatePeople(index) {
+    const active = testimonials[index];
+    const following = [testimonials[(index + 1) % testimonials.length], testimonials[(index + 2) % testimonials.length]];
+    const queued = testimonials.filter(person => person !== active && !following.includes(person));
+    left.insertBefore(active.node, rating);
+    peopleContainer.replaceChildren(...following.map(person => person.node), ...queued.map(person => person.node));
+    active.node.classList.remove('is-queued');
+    active.node.removeAttribute('aria-hidden');
+    active.node.removeAttribute('role');
+    active.node.removeAttribute('tabindex');
+    active.node.removeAttribute('aria-label');
+    following.forEach(person => {
+      person.node.classList.remove('is-queued');
+      person.node.removeAttribute('aria-hidden');
+      person.node.setAttribute('role', 'button');
+      person.node.setAttribute('tabindex', '0');
+      person.node.setAttribute('aria-label', `Show testimonial from ${person.name}`);
+    });
+    queued.forEach(person => {
+      person.node.classList.add('is-queued');
+      person.node.setAttribute('aria-hidden', 'true');
+      person.node.removeAttribute('role');
+      person.node.removeAttribute('tabindex');
+      person.node.removeAttribute('aria-label');
+    });
+    if (previousButton) previousButton.disabled = !navigationUnlocked;
+  }
+
+  function matchFlightTypography(flight, source) {
+    const sourceStyle = getComputedStyle(source.querySelector('strong'));
+    const flightText = flight.querySelector('strong');
+    ['color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing'].forEach(property => {
+      flightText.style.setProperty(property, sourceStyle.getPropertyValue(property), 'important');
+    });
+  }
+
+  const starAnimations = new Set();
+  function spinIncomingStars(flight, node, travelDuration) {
+    if (!window.matchMedia('(min-width: 992px)').matches) return;
+    const startTime = document.timeline.currentTime;
+    const duration = travelDuration + 1000;
+    const settlingEase = `cubic-bezier(.333333, ${1000 / travelDuration / 3}, .666667, 1)`;
+    [flight, node].forEach(target => {
+      const animation = target.animate([
+        { transform: 'translateX(-50%) rotate(0deg)', offset: 0, easing: 'linear' },
+        { transform: 'translateX(-50%) rotate(-360deg)', offset: travelDuration / duration, easing: settlingEase },
+        { transform: 'translateX(-50%) rotate(-720deg)', offset: 1 }
+      ], { duration, pseudoElement: '::before', fill: 'both' });
+      animation.id = 'dermwoo-195-star-spin';
+      animation.startTime = startTime;
+      starAnimations.add(animation);
+      animation.finished.then(() => {
+        animation.cancel();
+        starAnimations.delete(animation);
+      }, () => starAnimations.delete(animation));
+    });
+  }
+
+  function moveCircles(previousRects, previousQueued, outgoing, incoming, direction, travelDuration) {
+    const flights = [];
+    if (narrowScreen.matches) return { animations: [], flights };
+    const animations = testimonials.map(person => {
+      if (direction === 'next' && person === outgoing) return null;
+      const node = person.node;
+      const from = previousRects.get(node);
+      const to = node.getBoundingClientRect();
+      const dx = from.left - to.left;
+      const dy = from.top - to.top;
+      if (node.classList.contains('is-queued')) return null;
+      if (previousQueued.get(node) && person !== incoming) {
+        return node.animate([
+          { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(.9)` },
+          { opacity: 1, transform: 'translate(0, 0) scale(1)' }
+        ], { duration: 180, delay: 350, easing: 'ease-out', fill: 'both' });
+      }
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return null;
+      if (person === incoming) {
+        const flight = node.cloneNode(true);
+        flight.classList.remove('is-queued');
+        flight.removeAttribute('aria-hidden');
+        flight.querySelector('.editorial-testimonial-195__person-rating')?.remove();
+        flight.classList.add('is-flying-active');
+        Object.assign(flight.style, {
+          position: 'fixed', left: `${from.left}px`, top: `${from.top}px`,
+          width: `${from.width}px`, height: `${from.height}px`, margin: '0',
+          zIndex: '10000', pointerEvents: 'none', border: '0', background: '#263136'
+        });
+        matchFlightTypography(flight, left.querySelector('.editorial-testimonial-195__identity'));
+        document.body.append(flight);
+        node.style.visibility = 'hidden';
+        spinIncomingStars(flight, node, travelDuration);
+        flights.push(flight);
+        return flight.animate([
+          { transform: 'translate(0, 0)' },
+          { transform: `translate(${-dx}px, ${-dy}px)` }
+        ], { duration: travelDuration, easing: 'cubic-bezier(.45, 0, .55, 1)', fill: 'forwards' });
+      }
+      return node.animate([
+        { transform: `translate(${dx}px, ${dy}px)` },
+        { transform: 'translate(0, 0)' }
+      ], { duration: travelDuration, easing: 'cubic-bezier(.45, 0, .55, 1)', fill: 'both' });
+    }).filter(Boolean);
+    return { animations, flights };
+  }
+
+  async function replaceContent(node, update, delay, exitDuration, entryDuration) {
+    const exit = node.animate([{ opacity: 1 }, { opacity: 0 }], {
+      delay, duration: exitDuration, easing: 'ease-in', fill: 'both'
+    });
+    await exit.finished;
+    node.style.opacity = '0';
+    exit.cancel();
+    update();
+    const entry = node.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: entryDuration, easing: 'ease-out', fill: 'both'
+    });
+    await entry.finished;
+    entry.cancel();
+    node.style.opacity = '';
+  }
+
+  function holdOutgoing(node, rect) {
+    const hold = node.cloneNode(true);
+    hold.classList.add('is-flying-active');
+    hold.querySelector('.editorial-testimonial-195__person-rating')?.remove();
+    Object.assign(hold.style, {
+      position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`,
+      width: `${rect.width}px`, height: `${rect.height}px`, margin: '0',
+      zIndex: '10000', pointerEvents: 'none', border: '0', background: '#263136'
+    });
+    matchFlightTypography(hold, node);
+    document.body.append(hold);
+    return hold;
+  }
+
+  async function show(index, direction = 'next') {
+    if (busy || index === current) return;
+    busy = true;
+    starAnimations.forEach(animation => animation.cancel());
+    starAnimations.clear();
+    const content = [rating, mobileRating, quote];
+    const outgoing = testimonials[current];
+    const incoming = testimonials[index];
+    const animate = !narrowScreen.matches;
+    const showOutgoingOnRight = animate && direction === 'next';
+    const travelDuration = reducedMotion.matches ? 580 : 680;
+
+    let flights = [];
+    try {
+      const previousRects = new Map(testimonials.map(person => [person.node, person.node.getBoundingClientRect()]));
+      const previousQueued = new Map(testimonials.map(person => [person.node, person.node.classList.contains('is-queued')]));
+      if (showOutgoingOnRight) {
+        flights.push(holdOutgoing(outgoing.node, previousRects.get(outgoing.node)));
+        outgoing.node.style.opacity = '0';
+      }
+      updatePeople(index);
+      current = index;
+      if (!animate) {
+        updateContent(incoming);
+        updateCounter(index);
+        return;
+      }
+
+      updateRating(mobileRating, incoming.rating);
+      const moving = moveCircles(previousRects, previousQueued, outgoing, incoming, direction, travelDuration);
+      flights.push(...moving.flights);
+      const transitions = [
+        replaceContent(quote, () => {
+          updateQuote(incoming);
+          updateCounter(index);
+        }, 270, 110, 180),
+        replaceContent(rating, () => updateRating(rating, incoming.rating), 390, 110, 190)
+      ];
+      if (showOutgoingOnRight) {
+        const holdFade = flights[0].animate([{ opacity: 1 }, { opacity: 0 }], {
+          delay: 400, duration: 140, easing: 'ease-in', fill: 'both'
+        });
+        transitions.push(holdFade.finished);
+      }
+      await Promise.all([...moving.animations.map(animation => animation.finished), ...transitions]);
+      moving.animations.forEach(animation => animation.cancel());
+      testimonials.forEach(person => { person.node.style.visibility = ''; });
+    } finally {
+      flights.forEach(flight => {
+        flight.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+        flight.remove();
+      });
+      testimonials.forEach(person => {
+        person.node.style.zIndex = '';
+        person.node.style.opacity = '';
+        person.node.style.visibility = '';
+        person.node.classList.remove('is-flying-active');
+        person.node.querySelector('strong').style.removeProperty('color');
+        person.node.getAnimations().filter(animation => animation.id !== 'dermwoo-195-star-spin').forEach(animation => animation.cancel());
+      });
+      content.forEach(node => {
+        node.style.opacity = '';
+        node.getAnimations().forEach(animation => animation.cancel());
+      });
+      busy = false;
+    }
+  }
+
+  nextButton?.addEventListener('click', () => {
+    if (busy) return;
+    navigationUnlocked = true;
+    if (previousButton) previousButton.disabled = false;
+    show((current + 1) % testimonials.length, 'next');
+  });
+  previousButton?.addEventListener('click', () => {
+    if (navigationUnlocked && !busy) show((current - 1 + testimonials.length) % testimonials.length, 'previous');
+  });
+  peopleContainer.addEventListener('click', event => {
+    const node = event.target.closest('.editorial-testimonial-195__identity');
+    const index = testimonials.findIndex(person => person.node === node);
+    if (index >= 0) show(index, 'next');
+  });
+  peopleContainer.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const node = event.target.closest('.editorial-testimonial-195__identity');
+    const index = testimonials.findIndex(person => person.node === node);
+    if (index < 0) return;
+    event.preventDefault();
+    show(index, 'next');
+  });
+
+  quote.setAttribute('aria-live', 'polite');
+  updatePeople(0);
+  updateCounter(0);
+  placeControls();
+  narrowScreen.addEventListener('change', placeControls);
+})();

@@ -255,6 +255,12 @@
     };
   });
 
+  sourceMap['195'] = {
+    c: "../dermatology/referencias/references-used/body-content/section 195/cutted-section/cutted-01.jpg",
+    o: "../dermatology/referencias/references-used/body-content/section 13/original/top 27 - dribbble-092-body-03-27326950-lunera-skin-skincare-website-design.png",
+    hasOriginal: true
+  };
+
   sourceMap['208'] = {
     c: "../dermatology/referencias/references-used/body-content/section 208/cutted-section/cutted-01.jpg",
     o: "../dermatology/referencias/references-used/body-content/section 24/original/top 36 - dribbble-231-body-03-25547178-Skincare-Clinic-Landing-Page.jpg",

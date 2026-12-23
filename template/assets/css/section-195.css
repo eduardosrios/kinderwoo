@@ -1,0 +1,547 @@
+/* Section 195 — editorial testimonials */
+.editorial-testimonial-195 {
+  position: relative;
+  background: #fff;
+  color: #e18a94;
+  padding: 4.5rem 3.4rem 6.3rem;
+}
+
+.editorial-testimonial-195__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4.375rem;
+}
+
+.editorial-testimonial-195__eyebrow {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  padding: .42rem 1rem;
+  border-radius: 999px;
+  background: #fbfcfa;
+  color: #263136;
+  font-family: "Manrope", sans-serif;
+  font-size: 1rem;
+}
+
+.editorial-testimonial-195__eyebrow i {
+  color: #e18a94;
+}
+
+.editorial-testimonial-195__top h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2.45rem, 3.25vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -.06em;
+  transform: translate(-2rem, .19rem);
+}
+
+.editorial-testimonial-195__stage {
+  display: grid;
+  --bs-gutter-y: 0;
+  grid-template-columns: 23.75% 1fr 23.75%;
+  column-gap: 0;
+  margin-right: 0;
+  margin-left: 0;
+  min-height: 33.25rem;
+  border: 1px solid #e6e3df;
+}
+
+.editorial-testimonial-195__side {
+  position: relative;
+  padding: 2.2rem;
+}
+
+.editorial-testimonial-195__side--left {
+  border-top: 10px solid #e18a94;
+  border-right: 1px solid #e18a94;
+}
+
+.editorial-testimonial-195__side--right {
+  border-left: 1px solid #e18a94;
+}
+
+.editorial-testimonial-195__side--right::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #e6e3df;
+  pointer-events: none;
+}
+
+.editorial-testimonial-195__side img {
+  display: block;
+  width: min(100%, 14rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50% !important;
+  object-fit: cover;
+}
+
+.editorial-testimonial-195__identity {
+  position: relative;
+  display: flex;
+  width: 165px;
+  height: 165px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: -1rem auto 0;
+  border: 1px solid #e18a94;
+  border-radius: 50% !important;
+  background: #fff;
+  text-align: center;
+}
+
+.editorial-testimonial-195__side--left .editorial-testimonial-195__identity {
+  margin-top: 0;
+  border: 0;
+  background: #263136;
+}
+
+.editorial-testimonial-195__side--left .editorial-testimonial-195__identity::before,
+.editorial-testimonial-195__identity.is-flying-active::before {
+  content: "\f621";
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateX(-50%);
+  color: #e18a94;
+  font: 900 20px/1 "Font Awesome 7 Free";
+  text-align: center;
+}
+
+.editorial-testimonial-195__side .editorial-testimonial-195__identity small,
+.editorial-testimonial-195__side .editorial-testimonial-195__identity strong {
+  margin: 0;
+}
+
+.editorial-testimonial-195__side--right .editorial-testimonial-195__person-rating {
+  position: absolute;
+  right: 0;
+  left: auto;
+  bottom: 0;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid #e18a94;
+  border-radius: 50% !important;
+  background: #fff;
+  color: #463930;
+  font: 500 13px/1 "Manrope", sans-serif;
+}
+
+.editorial-testimonial-195__side--right img {
+  object-position: 49% center;
+}
+
+.editorial-testimonial-195__side small,
+.editorial-testimonial-195__side strong {
+  display: block;
+  font-family: "Manrope", sans-serif;
+}
+
+.editorial-testimonial-195__side small {
+  margin-top: 1.1rem;
+  font-size: 1rem;
+}
+
+.editorial-testimonial-195__side strong {
+  margin-top: .2rem;
+  color: #263136;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.editorial-testimonial-195__center {
+  position: relative;
+  display: grid;
+  place-content: center;
+  padding: 3rem;
+  text-align: center;
+}
+
+#editorial-testimonial-195 .editorial-testimonial-195__counter {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  color: #333;
+  font: 500 14px/1.4 "Manrope", sans-serif;
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+  white-space: nowrap;
+}
+
+.editorial-testimonial-195__rating {
+  display: grid;
+  width: 165px;
+  height: 165px;
+  place-items: center;
+  margin: 0 auto 15px;
+  border-radius: 50% !important;
+  background: #e18a94;
+}
+
+.editorial-testimonial-195__side--left .editorial-testimonial-195__rating {
+  margin: 0;
+}
+
+.editorial-testimonial-195__rating--mobile {
+  display: none;
+}
+
+.editorial-testimonial-195__rating span {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border-radius: 50% !important;
+  background: #fff;
+  color: #263136;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.5rem !important;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.editorial-testimonial-195__quote-mark {
+  position: relative;
+  display: inline-block !important;
+  width: 60px;
+  height: 60px;
+  margin: 0 20px 0 0;
+  vertical-align: middle;
+  border-radius: 50% !important;
+  background: #f2f2f2;
+  color: #e18a94;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1;
+}
+
+.editorial-testimonial-195__quote-mark::before,
+.editorial-testimonial-195__quote-mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 22px;
+  border-radius: 3px;
+  background: #263136;
+  transform: translate(-50%, -50%) rotate(30deg);
+}
+
+.editorial-testimonial-195__quote-mark::before {
+  left: calc(50% - 5px);
+}
+
+.editorial-testimonial-195__quote-mark::after {
+  left: calc(50% + 5px);
+}
+
+.editorial-testimonial-195__center blockquote {
+  max-width: 47rem;
+  margin: 0;
+  text-align: left;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 2.6vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -.06em;
+  line-height: 1.02;
+}
+
+.editorial-testimonial-195__author {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 2.5rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.1rem;
+}
+
+.editorial-testimonial-195__author b {
+  color: #263136;
+  font-weight: 400;
+}
+
+.editorial-testimonial-195__author span {
+  padding-left: 1.1rem;
+  border-left: 1px solid #e18a94;
+}
+
+.editorial-testimonial-195__controls {
+  position: absolute;
+  top: 2.2rem;
+  left: 50%;
+  display: flex;
+  transform: translateX(-50%);
+}
+
+.editorial-testimonial-195__controls button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50% !important;
+  background: #fff;
+  color: #e18a94;
+  font-size: 18px;
+}
+
+.editorial-testimonial-195__controls button:last-child {
+  background: #e18a94;
+  color: #fff;
+}
+
+@media (max-width: 850px) {
+  .editorial-testimonial-195 { padding: 3rem 1rem; }
+  .editorial-testimonial-195__top { align-items: flex-start; gap: 1.5rem; margin-bottom: 2rem; }
+  .editorial-testimonial-195__stage { grid-template-columns: 1fr; }
+  .editorial-testimonial-195__side { display: none; }
+  .editorial-testimonial-195__rating--mobile { display: grid; }
+  .editorial-testimonial-195__center { min-height: 28rem; padding: 4rem 1.5rem; }
+}
+@media (min-width: 851px) {
+  .editorial-testimonial-195__stage {
+    min-height: 29.8125rem;
+  }
+  .editorial-testimonial-195__center {
+    place-content: start center;
+    padding-top: 60px;
+  }
+  .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side--left {
+    padding-top: 48px;
+  }
+  .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side--right {
+    padding-top: 56px;
+    padding-bottom: 16px;
+  }
+  .editorial-testimonial-195__side--left > .bootstrap-column-content {
+    transform: translateY(7px);
+  }
+  .editorial-testimonial-195__side--right .editorial-testimonial-195__people {
+    transform: translateY(9px);
+  }
+  .editorial-testimonial-195__center blockquote,
+  .editorial-testimonial-195__center .editorial-testimonial-195__author {
+    transform: translateY(30px);
+  }
+  .editorial-testimonial-195__side--right .editorial-testimonial-195__controls {
+    top: -19px;
+  }
+  .editorial-testimonial-195__side--right .editorial-testimonial-195__people {
+    position: relative;
+    align-items: center;
+  }
+  .editorial-testimonial-195__side--right .editorial-testimonial-195__people .editorial-testimonial-195__identity {
+    flex: 0 0 165px;
+    margin: 0;
+  }
+  .editorial-testimonial-195__side--right .editorial-testimonial-195__people .editorial-testimonial-195__identity.is-queued {
+    position: absolute;
+    top: calc(165px + 1.5rem);
+    left: 50%;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+}
+
+.editorial-testimonial-195.editorial-testimonial-195 {
+  color: #806b4d !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__eyebrow {
+  background: #fcf0e8;
+  color: #533d32 !important;
+  font-family: "Manrope", sans-serif !important;
+  font-size: 16px !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__eyebrow i {
+  color: #e18a94 !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__top h2 {
+  color: #806b4d !important;
+  font-family: "Manrope", sans-serif !important;
+  font-size: 50px !important;
+  font-weight: 400 !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__stage,
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side {
+  border-color: #e6e3df;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side--left {
+  border-top-color: #e18a94;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__center blockquote {
+  color: #263136 !important;
+  font-family: "Manrope", sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em;
+  line-height: 1.4;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__center {
+  transform: translateY(0);
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side small,
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side strong,
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__author {
+  font-family: "Manrope", sans-serif !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side small {
+  color: #806b4d !important;
+  font-size: 16px !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side strong {
+  color: #463930 !important;
+  font-size: 20px !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side--left .editorial-testimonial-195__identity strong {
+  color: #fff !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__author {
+  color: #806b4d !important;
+  font-size: 20px !important;
+  margin-top: 20px;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__author b {
+  color: #463930 !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button {
+  color: #e18a94 !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:last-child {
+  background: #263136;
+  color: #fff !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:first-child {
+  background: #263136;
+  color: #fff !important;
+}
+.editorial-testimonial-195.editorial-testimonial-195 > .container.section-bootstrap-container > .row.section-bootstrap-row > .col-12.section-bootstrap-column > .bootstrap-column-content > .reference-controls {
+  top: auto;
+  right: 14px;
+  bottom: 15px;
+  grid-template-columns: repeat(3, 40px);
+  transform: none;
+}
+.editorial-testimonial-195.editorial-testimonial-195 > .container.section-bootstrap-container > .row.section-bootstrap-row > .col-12.section-bootstrap-column > .bootstrap-column-content > .reference-controls a,
+.editorial-testimonial-195.editorial-testimonial-195 > .container.section-bootstrap-container > .row.section-bootstrap-row > .col-12.section-bootstrap-column > .bootstrap-column-content > .reference-controls button {
+  width: 40px;
+  height: 40px;
+}
+@media (max-width: 850px) {
+  .editorial-testimonial-195.editorial-testimonial-195 { padding-bottom: 100px; }
+  .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__top { flex-direction: column; align-items: flex-start; }
+  .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__top h2 {
+    font-size: 36px !important;
+    transform: none;
+  }
+  .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__center blockquote { font-size: 28px !important; }
+  .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__center { transform: none; }
+  .editorial-testimonial-195.editorial-testimonial-195 > .container.section-bootstrap-container > .row.section-bootstrap-row > .col-12.section-bootstrap-column > .bootstrap-column-content > .reference-controls { right: 16px; bottom: 16px; }
+}
+@media (min-width: 851px) and (max-width: 1100px) {
+  .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__center blockquote {
+    font-size: 28px !important;
+  }
+}
+
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:hover {
+  background: #e18a94;
+  color: #fff !important;
+}
+
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:disabled,
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:disabled:hover {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #ddd !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:disabled i {
+  color: #ddd !important;
+}
+
+.editorial-testimonial-195__side--left .editorial-testimonial-195__person-rating {
+  display: none;
+}
+
+.editorial-testimonial-195__identity.is-flying-active .editorial-testimonial-195__person-rating {
+  visibility: hidden;
+}
+
+.editorial-testimonial-195__side--right .editorial-testimonial-195__identity {
+  cursor: pointer;
+}
+
+.editorial-testimonial-195__side--right .editorial-testimonial-195__identity:focus-visible,
+.editorial-testimonial-195__controls button:focus-visible {
+  outline: 3px solid #263136;
+  outline-offset: 4px;
+}
+
+@media (max-width: 850px) {
+  .editorial-testimonial-195__center .editorial-testimonial-195__controls {
+    position: static;
+    justify-content: center;
+    margin: 0 auto 24px;
+    transform: none;
+  }
+
+  #editorial-testimonial-195 .editorial-testimonial-195__counter {
+    right: auto;
+    left: 24px;
+  }
+}
+
+/* Keep the imported section independent of the template's typography defaults. */
+#editorial-testimonial-195 {
+  padding: 4.5rem 3.4rem 6.3rem !important;
+  background: #fff !important;
+  color: #806b4d !important;
+  font: 400 16px/1.8 "Manrope", sans-serif;
+  letter-spacing: .02em;
+}
+#editorial-testimonial-195 .bootstrap-column-content {
+  display: contents;
+}
+#editorial-testimonial-195 .editorial-testimonial-195__eyebrow {
+  border-radius: 0;
+}
+#editorial-testimonial-195 .editorial-testimonial-195__center blockquote {
+  margin: 0;
+  line-height: 1.8 !important;
+}
+#editorial-testimonial-195 .editorial-testimonial-195__top h2 {
+  letter-spacing: -.01em;
+}
+#editorial-testimonial-195 .editorial-testimonial-195__person-rating {
+  font: 500 16px/1.8 "Manrope", sans-serif;
+  letter-spacing: .02em;
+}
+#editorial-testimonial-195 .editorial-testimonial-195__rating > span {
+  font: 400 20px/1.8 "Manrope", sans-serif !important;
+  letter-spacing: .02em;
+}
+#editorial-testimonial-195 .editorial-testimonial-195__quote-mark {
+  font: 400 57.6px/1.8 "Manrope", sans-serif;
+  letter-spacing: .02em;
+}
+#editorial-testimonial-195 .editorial-testimonial-195__controls button i {
+  letter-spacing: normal;
+}
