@@ -25,6 +25,7 @@
   }
 
   html body > main > section[data-reference-section="178b"] h2 > .section-title-echo {
+    font-size: 136.8px !important;
     left: calc(50% + 32px);
     translate: -50% -50%;
   }
