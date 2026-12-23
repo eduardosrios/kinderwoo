@@ -1,10 +1,15 @@
 @media (min-width: 992px) {
   html body > main > section.upcoming-calendar[data-reference-section="13"] { --countdown-background: #012a8c; position: relative; overflow: visible; background: var(--countdown-background) !important; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown { --countdown-overlap: 24px; gap: 0; }
-  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span { flex: none; box-sizing: border-box; width: 184px; height: 184px; border: 6px solid var(--countdown-background); border-radius: 50%; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span { position: relative; isolation: isolate; flex: none; box-sizing: border-box; width: 184px; height: 184px; padding: 6px; border: 0; border-radius: 0; background: transparent; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span + span { margin-inline-start: calc(-1 * var(--countdown-overlap)); }
-  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown b { color: #ef0d70; font-weight: 700; line-height: 1.1 !important; }
-  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown small { margin-top: 4px; line-height: 1.2 !important; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown-filters { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown-filters feFlood { flood-color: var(--countdown-background); }
+  /* Keep the outline outside the mask by filtering the fill's wrapper. */
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown-shape { position: absolute; z-index: 0; inset: 6px; filter: url("#countdown-shape-border-13"); pointer-events: none; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown-fill { position: absolute; inset: 0; background: #fff; -webkit-mask: url("../images/quiz-experience-badge-18450388.png") center / contain no-repeat; mask: url("../images/quiz-experience-badge-18450388.png") center / contain no-repeat; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown b { position: relative; z-index: 1; color: #ef0d70; font-weight: 700; line-height: 1.1 !important; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown small { position: relative; z-index: 1; margin-top: 4px; line-height: 1.2 !important; }
 
   html body > main > section[data-reference-section="13"].is-advance-enabled { cursor: pointer; }
 
