@@ -40,7 +40,7 @@
         { opacity: 1, translate: '0 0' }
       ], {
         duration: 1100,
-        delay: isCenter ? 300 : 220,
+        delay: isCenter ? 60 : 0,
         easing: 'cubic-bezier(.45, 0, .2, 1)',
         fill: 'backwards'
       });
