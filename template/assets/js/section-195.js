@@ -10,6 +10,8 @@
   const mobileRating = center?.querySelector('.editorial-testimonial-195__rating--mobile');
   const quote = center?.querySelector('blockquote');
   const counter = section.querySelector('.editorial-testimonial-195__counter');
+  const familyPhoto = section.querySelector('.editorial-testimonial-195__family-frame');
+  const familyImage = familyPhoto?.querySelector('.parent-feature__portrait > img');
   const identities = [left?.querySelector('.editorial-testimonial-195__identity'), ...peopleContainer?.querySelectorAll('.editorial-testimonial-195__identity') || []];
   if (!left || !right || !center || !rating || !mobileRating || !quote || !counter || identities.length !== 5 || identities.some(node => !node)) return;
 
@@ -17,26 +19,38 @@
     {
       name: 'Ana J.',
       rating: '4.9',
+      photo: 'assets/images/family-testimonial.webp',
+      photoAlt: 'A family sharing a happy moment at Kinderwoo',
       quote: "Our child feels happy, supported, and eager to learn thanks to Kinderwoo's caring teachers and playful daily activities."
     },
     {
       name: 'Alexa P.',
       rating: '4.5',
+      photo: 'assets/images/hero-child-1.jpg',
+      photoAlt: 'A child discovering a favorite storybook',
       quote: 'Our mornings feel calmer now. The warm welcome and familiar routines help our child settle in and enjoy each day.'
     },
     {
       name: 'Mina K.',
       rating: '4.7',
+      photo: 'assets/images/hero-child-2.jpg',
+      photoAlt: 'A child enjoying colorful creative play',
+      photoPosition: '50% 40%',
       quote: 'We found a preschool that understands our child. Through stories, art, and play, their confidence grows every week.'
     },
     {
       name: 'Sofia L.',
       rating: '4.8',
+      photo: 'assets/images/hero-child-3.jpg',
+      photoAlt: 'A smiling child exploring the world with curiosity',
+      photoPosition: '50% 40%',
       quote: 'Our child comes home full of stories and new ideas. We love seeing friendships and curiosity grow at Kinderwoo.'
     },
     {
       name: 'Nora T.',
       rating: '5.0',
+      photo: 'assets/images/study-child.webp',
+      photoAlt: 'A child learning through a quiet drawing activity',
       quote: 'Kinderwoo keeps us connected with thoughtful updates. We feel reassured knowing our child is learning in caring hands.'
     }
   ].map((person, index) => ({ ...person, node: identities[index] }));
@@ -55,6 +69,62 @@
   const narrowScreen = window.matchMedia('(max-width: 850px)');
   let current = 0;
   let busy = false;
+
+  const photoLoads = new Map();
+  function preparePhoto(person) {
+    if (!familyImage || !window.matchMedia('(min-width: 992px)').matches) return Promise.resolve(null);
+    if (!photoLoads.has(person.photo)) {
+      const image = new Image();
+      image.src = person.photo;
+      photoLoads.set(person.photo, image.decode().then(() => image, () => null));
+    }
+    return photoLoads.get(person.photo);
+  }
+
+  function setPhoto(person, image) {
+    familyImage.src = image.src;
+    familyImage.alt = person.photoAlt;
+    familyImage.style.objectPosition = person.photoPosition || '50% 50%';
+  }
+
+  async function replacePhoto(person, image) {
+    if (!familyImage || !image) return;
+    if (reducedMotion.matches) {
+      setPhoto(person, image);
+      return;
+    }
+    const previous = familyImage.cloneNode();
+    previous.alt = '';
+    previous.setAttribute('aria-hidden', 'true');
+    Object.assign(previous.style, { position: 'absolute', inset: '0', height: '100%', pointerEvents: 'none' });
+    familyImage.after(previous);
+    setPhoto(person, image);
+    const portrait = familyImage.parentElement;
+    const animations = [
+      previous.animate([
+        { opacity: 1, transform: 'translateX(0) scale(1)' },
+        { opacity: 0, transform: 'translateX(-12px) scale(.97)' }
+      ], { delay: 300, duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }),
+      familyImage.animate([
+        { clipPath: 'inset(0 100% 0 0 round 18px)', transform: 'scale(1.07)' },
+        { clipPath: 'inset(0 0 0 0 round 18px)', transform: 'scale(1)' }
+      ], { delay: 300, duration: 480, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }),
+      portrait.animate([
+        { transform: 'rotate(0deg)' },
+        { transform: 'rotate(-1.2deg)', offset: .4 },
+        { transform: 'rotate(0deg)' }
+      ], { duration: 780, easing: 'ease-in-out' }),
+      familyPhoto.animate([
+        { opacity: 1 }, { opacity: .72, offset: .4 }, { opacity: 1 }
+      ], { duration: 780, easing: 'ease-in-out' })
+    ];
+    try {
+      await Promise.all(animations.map(animation => animation.finished));
+    } finally {
+      animations.forEach(animation => animation.cancel());
+      previous.remove();
+    }
+  }
 
   function updateRating(node, value) {
     node.querySelector('span').textContent = value;
@@ -224,6 +294,7 @@
 
     let flights = [];
     try {
+      const incomingPhoto = await preparePhoto(incoming);
       const previousRects = new Map(testimonials.map(person => [person.node, person.node.getBoundingClientRect()]));
       const previousQueued = new Map(testimonials.map(person => [person.node, person.node.classList.contains('is-queued')]));
       if (showOutgoingOnRight) {
@@ -235,6 +306,7 @@
       if (!animate) {
         updateContent(incoming);
         updateCounter(index);
+        if (incomingPhoto) setPhoto(incoming, incomingPhoto);
         return;
       }
 
@@ -242,6 +314,7 @@
       const moving = moveCircles(previousRects, previousQueued, outgoing, incoming, direction, travelDuration);
       flights.push(...moving.flights);
       const transitions = [
+        replacePhoto(incoming, incomingPhoto),
         replaceContent(quote, () => {
           updateQuote(incoming);
           updateCounter(index);
@@ -296,8 +369,8 @@
   updatePeople(0);
   updateCounter(0);
 
-  const familyPhoto = section.querySelector('.editorial-testimonial-195__family-frame');
   if (familyPhoto && window.matchMedia('(min-width: 992px)').matches) {
+    familyImage.alt = testimonials[0].photoAlt;
     section.querySelector('.editorial-testimonial-195__side--right').append(counter);
     const stage = section.querySelector('.editorial-testimonial-195__stage');
     const comment = section.querySelector('.editorial-testimonial-195__comment');
@@ -373,6 +446,7 @@
     stage.addEventListener('pointerleave', centerPhoto);
     const visibilityObserver = new IntersectionObserver(entries => {
       visible = entries[0].isIntersecting;
+      if (visible) testimonials.forEach(preparePhoto);
       if (!visible) centerPhoto();
     });
     visibilityObserver.observe(section);
