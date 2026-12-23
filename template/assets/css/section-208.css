@@ -45,6 +45,11 @@
   border-bottom: 1px solid #fff;
   color: #fff;
 }
+@media (min-width: 992px) {
+  #quiz-invite-208 form {
+    gap: 20px;
+  }
+}
 #quiz-invite-208 .quiz-invite-208__email-icon {
   flex: none;
   width: 1.5rem;
