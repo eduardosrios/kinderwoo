@@ -1030,6 +1030,12 @@
     visibility: hidden;
   }
 
+  /* Keep every footer group hidden until the arriving slide starts its reveal. */
+  #hero-h0-gallery.has-footer-motion:is(.is-footer-pending, .is-sliding) .hero-h0__feature > :is(.hero-h0__slide-subtitle, .hero-h0__slide-heading, .hero-h0__actions, .hero-h0__slide-divider),
+  #hero-h0-gallery.has-footer-motion .hero-h0__slide:not(.active) .hero-h0__feature > :is(.hero-h0__slide-subtitle, .hero-h0__slide-heading, .hero-h0__actions, .hero-h0__slide-divider) {
+    opacity: 0;
+  }
+
   .hero-h0__arrows {
     --h0-arrow-radius: clamp(38.4px, 4.16vw, 80px);
     --h0-arrow-size: calc(1.4 * var(--h0-arrow-radius));
