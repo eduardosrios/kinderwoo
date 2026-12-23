@@ -1,6 +1,7 @@
 @media (min-width: 992px) {
-  body > main > section[data-reference-section="100"] a.quiz-promo__frame {
+  html body > main > section.quiz-promo[data-reference-section="100"] a.quiz-promo__frame {
     display: block;
+    background: #EF0D70;
     color: inherit;
     text-decoration: none;
   }
@@ -8,6 +9,10 @@
   body > main > section[data-reference-section="100"] a.quiz-promo__frame:focus-visible {
     outline: 3px solid #306fa8;
     outline-offset: 6px;
+  }
+
+  body > main > section[data-reference-section="100"] .quiz-promo__frame article {
+    background: #012A8C;
   }
 
   body > main > section[data-reference-section="100"] .quiz-promo__frame article > :is(h2, p) {
@@ -30,6 +35,7 @@
   }
 
   body > main > section[data-reference-section="100"] .quiz-promo__badge--heart {
+    background: #EF0D70;
     --badge-hover-x: 18px;
     --badge-hover-y: -18px;
   }
