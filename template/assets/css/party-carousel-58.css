@@ -216,6 +216,62 @@ html body .glightbox-kinderwoo .gslide-image img {
     width: 26px;
   }
 
+  html body .glightbox-kinderwoo .gclose svg {
+    width: 22px;
+  }
+
+  html body .glightbox-kinderwoo {
+    --h0-arrow-size: calc(1.4 * clamp(38.4px, 4.16vw, 80px));
+    --h0-arrow-follow-gap: 24px;
+  }
+
+  html body .glightbox-kinderwoo :is(.gprev, .gnext) {
+    top: 50%;
+    width: var(--h0-arrow-size);
+    height: var(--h0-arrow-size);
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: clamp(20px, 1.8vw, 34px) !important;
+    translate: 0 -50%;
+    transform: translate(var(--h0-follow-x, 0px), var(--h0-follow-y, 0px));
+  }
+
+  html body .glightbox-kinderwoo :is(.gprev, .gnext):is(:hover, :focus-visible) {
+    background: transparent;
+  }
+
+  html body .glightbox-kinderwoo .gprev {
+    --h0-arrow-color: var(--accent-blue);
+  }
+
+  html body .glightbox-kinderwoo .gnext {
+    --h0-arrow-color: var(--accent-pink);
+  }
+
+  html body .glightbox-kinderwoo .gnext .hero-h0__arrow-shape {
+    scale: -1 1;
+  }
+
+  html body .glightbox-kinderwoo .hero-h0__arrow-visual {
+    font-size: inherit !important;
+    translate: none;
+    transform: rotate(var(--h0-follow-angle, 0deg));
+    transition: none;
+  }
+
+  html body .glightbox-kinderwoo .gbtn .hero-h0__arrow-icon {
+    width: 1.25em;
+    height: 1em;
+  }
+
+  html body .glightbox-kinderwoo .gbtn .hero-h0__arrow-icon path {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+  }
+
   html body .glightbox-kinderwoo .gbtn path {
     stroke: #fff;
     stroke-width: 24;

@@ -1,6 +1,6 @@
 'use strict';
 
-window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button') => {
+window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button', options = {}) => {
   const buttons = [...(gallery?.querySelectorAll(selector) || [])];
   if (buttons.length !== 2) return;
 
@@ -19,6 +19,10 @@ window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button') =
   let frame = 0;
   let lastFrame = 0;
   let paused = false;
+  const events = new AbortController();
+  const listen = (target, type, listener, settings = {}) =>
+    target?.addEventListener(type, listener, { ...settings, signal: events.signal });
+  const ignored = target => target.closest(options.ignore || 'a, .reference-controls');
 
   function spring(value, velocity, goal, response, elapsed) {
     const offset = value - goal;
@@ -119,18 +123,18 @@ window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button') =
     start();
   }
 
-  gallery.addEventListener('pointerover', event => {
+  listen(gallery, 'pointerover', event => {
     pauseForButton(event);
-    if (event.target.closest('a, .reference-controls')) reset();
+    if (ignored(event.target)) reset();
   });
-  gallery.addEventListener('pointermove', event => {
+  listen(gallery, 'pointermove', event => {
     if (!desktop.matches || event.pointerType === 'touch' || event.buttons) return;
     if (buttons.some(button => button.contains(event.target))) {
       pauseForButton(event);
       return;
     }
     // Leave slide links, play controls, and permanent navigation controls usable.
-    if (event.target.closest('a, button, input, select, textarea, .reference-controls')) {
+    if (ignored(event.target) || event.target.closest('a, button, input, select, textarea, .reference-controls')) {
       reset();
       return;
     }
@@ -154,21 +158,32 @@ window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button') =
     start();
   });
 
-  gallery.addEventListener('pointerleave', reset);
-  gallery.addEventListener('pointercancel', reset);
-  gallery.addEventListener('arrow-follow-reset', reset);
-  gallery.addEventListener('focusin', event => {
+  listen(gallery, 'pointerleave', reset);
+  listen(gallery, 'pointercancel', reset);
+  listen(gallery, 'arrow-follow-reset', reset);
+  listen(gallery, 'focusin', event => {
     if (event.target.matches(':focus-visible')) reset();
   });
-  document.querySelector('[data-h0-badge-reveal]')?.addEventListener('pointerenter', reset);
-  window.addEventListener('blur', reset);
-  window.addEventListener('scroll', () => {
+  listen(document.querySelector('[data-h0-badge-reveal]'), 'pointerenter', reset);
+  listen(window, 'blur', reset);
+  listen(window, 'scroll', () => {
     if (!paused) reset();
   }, { passive: true });
-  window.addEventListener('resize', sync);
-  desktop.addEventListener('change', sync);
-  new ResizeObserver(sync).observe(gallery);
+  listen(window, 'resize', sync);
+  listen(desktop, 'change', sync);
+  const observer = new ResizeObserver(sync);
+  observer.observe(gallery);
   sync();
+
+  return () => {
+    events.abort();
+    observer.disconnect();
+    window.cancelAnimationFrame(frame);
+    gallery.classList.remove('is-arrow-follow-ready', 'is-arrow-following');
+    for (const button of buttons) {
+      for (const property of ['--h0-follow-x', '--h0-follow-y', '--h0-follow-angle']) button.style.removeProperty(property);
+    }
+  };
 };
 
 window.KinderwooFollowArrows(document.querySelector('#hero-h0-gallery'));

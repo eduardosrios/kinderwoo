@@ -28,12 +28,22 @@
   }) : null;
   let opener = null;
   let previouslyInert = false;
+  let stopModalArrows = null;
   if (lightbox) {
     lightbox.on('open', function () {
       section.dispatchEvent(new Event('arrow-follow-reset'));
       const modal = document.querySelector('.glightbox-container');
       modal.setAttribute('aria-label', 'Kinderwoo photo gallery');
       modal.setAttribute('aria-modal', 'true');
+      modal.querySelectorAll('.gprev, .gnext').forEach(function (button) {
+        const direction = button.classList.contains('gprev') ? 'prev' : 'next';
+        const original = document.querySelector('#hero-h0-gallery .hero-h0__arrows [data-bs-slide="' + direction + '"]');
+        if (original) button.replaceChildren(...Array.from(original.children).map(function (child) { return child.cloneNode(true); }));
+        button.dataset.arrowDirection = direction;
+      });
+      stopModalArrows = window.KinderwooFollowArrows?.(modal, '.gprev, .gnext', {
+        ignore: '.gslide-media, .gslide-description, .gclose'
+      });
       const main = section.closest('main');
       previouslyInert = main.inert;
       main.inert = true;
@@ -50,6 +60,8 @@
       modal.querySelector('.gclose').focus({ preventScroll: true });
     });
     lightbox.on('close', function () {
+      stopModalArrows?.();
+      stopModalArrows = null;
       section.closest('main').inert = previouslyInert;
       const target = opener && opener.isConnected ? opener : buttons[0];
       target.focus({ preventScroll: true });
