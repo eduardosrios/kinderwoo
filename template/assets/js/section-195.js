@@ -89,10 +89,6 @@
 
   async function replacePhoto(person, image) {
     if (!familyImage || !image) return;
-    if (reducedMotion.matches) {
-      setPhoto(person, image);
-      return;
-    }
     const previous = familyImage.cloneNode();
     previous.alt = '';
     previous.setAttribute('aria-hidden', 'true');
@@ -115,7 +111,9 @@
         { transform: 'rotate(0deg)' }
       ], { duration: 780, easing: 'ease-in-out' }),
       familyPhoto.animate([
-        { opacity: 1 }, { opacity: .72, offset: .4 }, { opacity: 1 }
+        { opacity: 1, scale: '1' },
+        { opacity: .72, scale: '.97', offset: .4 },
+        { opacity: 1, scale: '1' }
       ], { duration: 780, easing: 'ease-in-out' })
     ];
     try {
