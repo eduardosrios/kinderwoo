@@ -3,6 +3,8 @@
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown { --countdown-overlap: 24px; gap: 0; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span { position: relative; isolation: isolate; flex: none; box-sizing: border-box; width: 184px; height: 184px; padding: 6px; border: 0; border-radius: 0; background: transparent; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span + span { margin-inline-start: calc(-1 * var(--countdown-overlap)); }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span:first-of-type { top: 38px; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span:nth-of-type(3) { top: -38px; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown-filters { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown-filters feFlood { flood-color: var(--countdown-background); }
   /* Keep the outline outside the mask by filtering the fill's wrapper. */
