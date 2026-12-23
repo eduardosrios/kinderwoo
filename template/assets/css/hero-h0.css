@@ -883,6 +883,7 @@
     background-clip: text;
     color: transparent;
     font-size: 3.6em;
+    letter-spacing: -0.04em !important;
     line-height: 1;
     pointer-events: none;
     user-select: none;
