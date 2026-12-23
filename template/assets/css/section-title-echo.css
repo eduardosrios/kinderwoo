@@ -1,0 +1,35 @@
+@media (min-width: 992px) {
+  html body > main > section:is([data-reference-section="13"], [data-reference-section="178b"]) h2 {
+    position: relative;
+    isolation: isolate;
+  }
+
+  html body > main > section:is([data-reference-section="13"], [data-reference-section="178b"]) h2 > .section-title-echo {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 32px;
+    translate: 0 -50%;
+    background-image: linear-gradient(to right, #ef0d70, rgb(239 13 112 / 50%));
+    background-clip: text;
+    color: transparent;
+    font-size: 3.6em !important;
+    font-weight: inherit;
+    letter-spacing: .02em !important;
+    line-height: 1 !important;
+    padding-block: .12em;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+  }
+
+  html body > main > section[data-reference-section="178b"] h2 > .section-title-echo {
+    left: calc(50% + 32px);
+    translate: -50% -50%;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .section-title-echo { display: none; }
+}
