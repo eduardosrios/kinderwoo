@@ -553,9 +553,9 @@
     position: absolute;
     z-index: 1;
     top: calc(100% + 54px);
-    left: 12.5%;
+    left: 17.5%;
     box-sizing: border-box;
-    width: 75%;
+    width: 65%;
     padding: 36px;
     background: #faead9;
     transform: translate3d(var(--testimonial-photo-x, 0px), 0, 0);
