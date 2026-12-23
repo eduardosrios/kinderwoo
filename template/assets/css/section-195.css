@@ -536,6 +536,10 @@
 }
 
 @media (min-width: 992px) {
+  #editorial-testimonial-195 .editorial-testimonial-195__side--right .editorial-testimonial-195__people {
+    transform: translateY(-1px);
+  }
+
   #editorial-testimonial-195 {
     padding-bottom: calc(6.3rem + var(--testimonial-photo-overflow, 0px)) !important;
   }
