@@ -298,6 +298,7 @@
 
   const familyPhoto = section.querySelector('.editorial-testimonial-195__family-frame');
   if (familyPhoto && window.matchMedia('(min-width: 992px)').matches) {
+    section.querySelector('.editorial-testimonial-195__side--right').append(counter);
     const stage = section.querySelector('.editorial-testimonial-195__stage');
     const comment = section.querySelector('.editorial-testimonial-195__comment');
     const keepPhotoClear = () => {
