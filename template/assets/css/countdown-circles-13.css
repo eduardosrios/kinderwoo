@@ -1,0 +1,6 @@
+@media (min-width: 992px) {
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown { gap: 12px; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span { flex: none; width: 112px; height: 112px; border-radius: 50%; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown b { line-height: 1.1 !important; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown small { margin-top: 4px; line-height: 1.2 !important; }
+}
