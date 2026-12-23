@@ -375,7 +375,6 @@
     const stage = section.querySelector('.editorial-testimonial-195__stage');
     const comment = section.querySelector('.editorial-testimonial-195__comment');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let photoX = 0;
     let targetX = 0;
     let travel = 0;
@@ -400,7 +399,7 @@
       const elapsed = (previousTime ? Math.min(time - previousTime, 64) : 16) / 1000;
       previousTime = time;
       // A critically damped spring builds speed gradually, then eases into its target.
-      const frequency = 7;
+      const frequency = 5;
       const offset = photoX - targetX;
       const impulse = velocity + frequency * offset;
       const decay = Math.exp(-frequency * elapsed);
@@ -414,12 +413,8 @@
       else motionFrame = requestAnimationFrame(movePhoto);
     };
     const startPhoto = () => {
-      if (reducedMotion.matches) {
-        stopPhoto();
-        photoX = targetX;
-        paintPhoto();
-      } else if (!motionFrame) {
-        motionStart = performance.now() + 90;
+      if (!motionFrame) {
+        motionStart = performance.now() + 120;
         motionFrame = requestAnimationFrame(movePhoto);
       }
     };
