@@ -591,19 +591,19 @@
     position: absolute;
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 5px 16px rgb(16 5 27 / 12%);
-    font-size: 23px;
+    box-shadow: 0 5px 16px rgb(16 5 27 / 5%);
+    font-size: 20px;
     pointer-events: none;
   }
 
   #editorial-testimonial-195 .parent-feature__corner--top-left {
     top: -18px;
     left: -18px;
-    color: #35b597;
+    color: #ef0d70;
   }
 
   #editorial-testimonial-195 .parent-feature__corner--bottom-right {
