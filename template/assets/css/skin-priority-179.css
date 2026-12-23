@@ -27,24 +27,26 @@
   .skin-priority-179__line--second strong { margin-right: -.15rem; }
   .skin-priority-179__line--second em { color: #EF0D70; }
   .skin-priority-179__portraits {
+    --portrait-size: calc(4.5rem + 10px);
+    --portrait-overlap: 24px;
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
-    width: calc(13rem + 6px);
-    height: calc(4.5rem + 6px);
+    width: calc(4 * var(--portrait-size) - 3 * var(--portrait-overlap));
+    height: var(--portrait-size);
   }
   .skin-priority-179__portraits img {
     box-sizing: border-box;
     display: block;
-    width: calc(4.5rem + 6px);
-    height: calc(4.5rem + 6px);
-    flex: 0 0 calc(4.5rem + 6px);
-    border: 6px solid #EF0D70;
+    width: var(--portrait-size);
+    height: var(--portrait-size);
+    flex: 0 0 var(--portrait-size);
+    border: 8px solid #EF0D70;
     border-radius: 50%;
     background: #fff;
     object-fit: cover;
   }
-  .skin-priority-179__portraits img + img { margin-left: calc(-1.65rem - 6px); }
+  .skin-priority-179__portraits img + img { margin-left: calc(-1 * var(--portrait-overlap)); }
   .skin-priority-179__portraits img:nth-child(1) { object-position: center 35%; }
   .skin-priority-179__portraits img:nth-child(2) { object-position: center 40%; }
   .skin-priority-179__portraits img:nth-child(3) { object-position: 40% 45%; }
@@ -60,7 +62,7 @@
     margin: 0;
     padding: 0 16px 0 24px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 8px;
     background: #012A8C;
     color: #fff;
     font-size: 16px;
