@@ -301,7 +301,55 @@
     section.querySelector('.editorial-testimonial-195__side--right').append(counter);
     const stage = section.querySelector('.editorial-testimonial-195__stage');
     const comment = section.querySelector('.editorial-testimonial-195__comment');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let photoX = 0;
+    let targetX = 0;
+    let travel = 0;
+    let motionFrame = 0;
+    let previousTime = 0;
+    let visible = false;
+    const paintPhoto = () => familyPhoto.style.setProperty('--testimonial-photo-x', photoX + 'px');
+    const stopPhoto = () => {
+      cancelAnimationFrame(motionFrame);
+      motionFrame = 0;
+      previousTime = 0;
+    };
+    const movePhoto = time => {
+      const elapsed = previousTime ? Math.min(time - previousTime, 64) : 16;
+      previousTime = time;
+      photoX += (targetX - photoX) * (1 - Math.exp(-elapsed / 150));
+      if (Math.abs(targetX - photoX) < 0.1) photoX = targetX;
+      paintPhoto();
+      if (photoX === targetX) stopPhoto();
+      else motionFrame = requestAnimationFrame(movePhoto);
+    };
+    stage.addEventListener('pointermove', event => {
+      if (!visible || !finePointer.matches || event.pointerType !== 'mouse') return;
+      const bounds = stage.getBoundingClientRect();
+      if (event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        stopPhoto();
+        return;
+      }
+      const progress = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      targetX = progress * travel;
+      if (reducedMotion.matches) {
+        stopPhoto();
+        photoX = targetX;
+        paintPhoto();
+      } else if (!motionFrame) motionFrame = requestAnimationFrame(movePhoto);
+    }, { passive: true });
+    stage.addEventListener('pointerleave', stopPhoto);
+    const visibilityObserver = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (!visible) stopPhoto();
+    });
+    visibilityObserver.observe(section);
     const keepPhotoClear = () => {
+      travel = Math.max(0, comment.getBoundingClientRect().width - familyPhoto.getBoundingClientRect().width);
+      photoX = Math.min(photoX, travel);
+      targetX = Math.min(targetX, travel);
+      paintPhoto();
       const overflow = Math.max(0, familyPhoto.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom);
       section.style.setProperty('--testimonial-photo-overflow', Math.ceil(overflow) + 'px');
     };

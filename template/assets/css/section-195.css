@@ -558,6 +558,7 @@
     width: 75%;
     padding: 36px;
     background: #faead9;
+    transform: translate3d(var(--testimonial-photo-x, 0px), 0, 0);
   }
 
   #editorial-testimonial-195 .editorial-testimonial-195__counter {
