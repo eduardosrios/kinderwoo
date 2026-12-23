@@ -596,15 +596,9 @@
     color: #35b597;
   }
 
-  #editorial-testimonial-195 .parent-feature__corner--top-right {
-    top: -18px;
-    right: -18px;
-    color: #ffd43d;
-  }
-
   #editorial-testimonial-195 .parent-feature__corner--bottom-right {
     bottom: -18px;
     right: -18px;
-    color: #306fa8;
+    color: #ffd43d;
   }
 }
