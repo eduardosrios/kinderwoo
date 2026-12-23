@@ -157,7 +157,7 @@ body > main > section:is([data-reference-section="130b"], [data-reference-sectio
     left: calc(50% - 50vw);
     right: calc(50% - 13vw);
     height: 26vw;
-    background: #012a8c;
+    background: #EF0D70;
     border-radius: 0 600px 600px 0;
     content: "";
   }
