@@ -153,6 +153,15 @@
         margin-bottom: 0;
     }
 
+    /* Include the text's line-box whitespace in the visible 24px rhythm. */
+    html body > main > section#school-events-95c[data-reference-section="95c"] header > div > span {
+        margin-top: 16px;
+    }
+
+    html body > main > section#school-events-95c[data-reference-section="95c"] > .wrapper > .section-row > .section-column + .section-column {
+        margin-top: 20px;
+    }
+
     html body > main > section#school-events-95c[data-reference-section="95c"] .school-events__entries {
         --bs-gutter-y: 32px;
     }
