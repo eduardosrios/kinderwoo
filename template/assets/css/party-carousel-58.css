@@ -282,4 +282,42 @@ html body .glightbox-kinderwoo .gslide-image img {
   html body .glightbox-kinderwoo .gslide-image img {
     max-height: calc(100vh - 48px) !important;
   }
+
+  html body .glightbox-kinderwoo .gslide-image {
+    position: relative;
+  }
+
+  html body .glightbox-kinderwoo .party-photo-caption {
+    position: absolute;
+    inset: auto 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  html body .glightbox-kinderwoo .party-photo-caption__title,
+  html body .glightbox-kinderwoo .party-photo-caption__description {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: #fff;
+    text-align: left;
+  }
+
+  html body .glightbox-kinderwoo .party-photo-caption__title {
+    background: var(--accent-pink);
+    font-size: 22px !important;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  html body .glightbox-kinderwoo .party-photo-caption__description {
+    width: 100%;
+    background: #012a8c;
+    font-size: 18px !important;
+    line-height: 1.5;
+  }
 }

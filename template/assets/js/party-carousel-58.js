@@ -15,12 +15,31 @@
     if (original) button.replaceChildren(...Array.from(original.children).map(function (child) { return child.cloneNode(true); }));
     button.dataset.arrowDirection = direction;
   });
+  const captions = {
+    'assets/images/hero-child-1.jpg': {
+      title: 'Stories to Discover',
+      description: 'Every page opens a new adventure, sparking curiosity and a love of learning.'
+    },
+    'assets/images/hero-child-2.jpg': {
+      title: 'Creative Little Hands',
+      description: 'A splash of color, a happy smile, and the freedom to explore through play.'
+    },
+    'assets/images/hero-child-3.jpg': {
+      title: 'Joy in Every Moment',
+      description: 'Small discoveries and shared smiles make every day at Kinderwoo special.'
+    },
+    'assets/images/events-balloons.webp': {
+      title: 'A World of Color',
+      description: 'Bright colors and playful details bring a little extra wonder to our celebrations.'
+    }
+  };
   const sources = Array.from(track.children).sort(function (a, b) {
     return Number(a.dataset.partyPosition) - Number(b.dataset.partyPosition);
   }).map(function (photo) {
     const img = photo.querySelector("img");
     return { src: img.getAttribute("src"), href: photo.dataset.partyHref || img.getAttribute("src"),
-      type: photo.dataset.partyType || 'image', alt: img.alt, angle: Math.random() * 70 - 35 };
+      type: photo.dataset.partyType || 'image', alt: img.alt,
+      caption: captions[img.getAttribute('src')], angle: Math.random() * 70 - 35 };
   });
   const lightbox = typeof window.GLightbox === 'function' ? window.GLightbox({
     elements: sources.map(function (photo) { return { href: photo.href, type: photo.type, alt: photo.alt }; }),
@@ -30,6 +49,24 @@
   let previouslyInert = false;
   let stopModalArrows = null;
   if (lightbox) {
+    lightbox.on('slide_after_load', function (slide) {
+      const photo = sources[slide.index];
+      const media = slide.slideNode.querySelector('.gslide-image');
+      if (!media || !photo.caption || media.querySelector('.party-photo-caption')) return;
+      const caption = document.createElement('div');
+      const title = document.createElement('h3');
+      const description = document.createElement('p');
+      caption.className = 'party-photo-caption';
+      title.className = 'party-photo-caption__title';
+      description.className = 'party-photo-caption__description';
+      title.id = 'party-photo-title-' + slide.index;
+      description.id = 'party-photo-description-' + slide.index;
+      title.textContent = photo.caption.title;
+      description.textContent = photo.caption.description;
+      caption.append(title, description);
+      media.append(caption);
+      media.querySelector('img').setAttribute('aria-describedby', title.id + ' ' + description.id);
+    });
     lightbox.on('open', function () {
       section.dispatchEvent(new Event('arrow-follow-reset'));
       const modal = document.querySelector('.glightbox-container');
