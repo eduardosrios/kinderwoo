@@ -537,7 +537,7 @@
 
 @media (min-width: 992px) {
   #editorial-testimonial-195 .editorial-testimonial-195__quote-mark {
-    background: var(--accent-pink);
+    background: #f1f1f1;
   }
 
   #editorial-testimonial-195 .editorial-testimonial-195__side--right .editorial-testimonial-195__people {
@@ -575,7 +575,7 @@
     box-sizing: border-box;
     height: 56px;
     padding: 0 24px;
-    background: #faead9;
+    background: #f1f1f1;
   }
 
   #editorial-testimonial-195 .parent-feature__portrait {
