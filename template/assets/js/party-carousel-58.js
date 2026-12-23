@@ -25,9 +25,10 @@
   }
 
   function layout() {
-    const size = Math.min(300, viewport.clientWidth * .16);
+    const size = Math.min(312, viewport.clientWidth * .166);
+    const gap = parseFloat(getComputedStyle(gallery).getPropertyValue("--party-photo-gap")) || 0;
     const gutter = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
-    const step = viewport.clientWidth * .15;
+    const step = size + gap;
     return { size: size, step: step, arcUnit: step / (Math.min(320, viewport.clientWidth * .221) + gutter) };
   }
 
