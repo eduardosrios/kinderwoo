@@ -89,32 +89,29 @@
 
   async function replacePhoto(person, image) {
     if (!familyImage || !image) return;
-    const previous = familyImage.cloneNode();
-    previous.alt = '';
+    const previous = familyPhoto.cloneNode(true);
+    previous.classList.add('is-photo-exiting');
     previous.setAttribute('aria-hidden', 'true');
-    Object.assign(previous.style, { position: 'absolute', inset: '0', height: '100%', pointerEvents: 'none' });
-    familyImage.after(previous);
+    previous.querySelector('img').alt = '';
+    Object.assign(previous.style, {
+      top: `${familyPhoto.offsetTop}px`,
+      left: `${familyPhoto.offsetLeft}px`,
+      width: `${familyPhoto.offsetWidth}px`,
+      transform: getComputedStyle(familyPhoto).transform,
+      pointerEvents: 'none'
+    });
+    familyPhoto.after(previous);
     setPhoto(person, image);
-    const portrait = familyImage.parentElement;
+    const distance = familyPhoto.offsetWidth;
     const animations = [
       previous.animate([
-        { opacity: 1, transform: 'translateX(0) scale(1)' },
-        { opacity: 0, transform: 'translateX(-12px) scale(.97)' }
-      ], { delay: 300, duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }),
-      familyImage.animate([
-        { clipPath: 'inset(0 100% 0 0 round 18px)', transform: 'scale(1.07)' },
-        { clipPath: 'inset(0 0 0 0 round 18px)', transform: 'scale(1)' }
-      ], { delay: 300, duration: 480, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }),
-      portrait.animate([
-        { transform: 'rotate(0deg)' },
-        { transform: 'rotate(-1.2deg)', offset: .4 },
-        { transform: 'rotate(0deg)' }
-      ], { duration: 780, easing: 'ease-in-out' }),
+        { opacity: 1, translate: '0px 0px' },
+        { opacity: 0, translate: `${-distance}px 0px` }
+      ], { delay: 80, duration: 520, easing: 'cubic-bezier(.45, 0, .55, 1)', fill: 'both' }),
       familyPhoto.animate([
-        { opacity: 1, scale: '1' },
-        { opacity: .72, scale: '.97', offset: .4 },
-        { opacity: 1, scale: '1' }
-      ], { duration: 780, easing: 'ease-in-out' })
+        { opacity: 0, translate: `${distance}px 0px` },
+        { opacity: 1, translate: '0px 0px' }
+      ], { delay: 380, duration: 620, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' })
     ];
     try {
       await Promise.all(animations.map(animation => animation.finished));
