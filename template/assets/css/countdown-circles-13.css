@@ -1,4 +1,5 @@
 @media (min-width: 992px) {
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__header p { max-width: 440px; }
   html body > main > section.upcoming-calendar[data-reference-section="13"] { --countdown-background: #012a8c; position: relative; overflow: visible; background: var(--countdown-background) !important; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown { --countdown-overlap: 24px; gap: 0; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown > span { position: relative; isolation: isolate; flex: none; box-sizing: border-box; width: 184px; height: 184px; padding: 6px; border: 0; border-radius: 0; background: transparent; }
