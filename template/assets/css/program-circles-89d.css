@@ -39,9 +39,9 @@
 
   #program-overview-89d .program-overview__toddler { --program-color: #EE0049; }
   #program-overview-89d .program-overview__junior { --program-color: #3c80f3; }
-  #program-overview-89d .program-overview__senior { --program-color: #34a65c; }
+  #program-overview-89d .program-overview__senior { --program-color: #012A8C; }
   #program-overview-89d .program-overview__prek { --program-color: #7438d8; }
-  #program-overview-89d .program-overview__afterschool { --program-color: #012A8C; }
+  #program-overview-89d .program-overview__afterschool { --program-color: #34a65c; }
 
   #program-overview-89d nav a {
     position: relative;
