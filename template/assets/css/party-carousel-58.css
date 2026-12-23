@@ -192,3 +192,38 @@ html body .glightbox-kinderwoo .gbtn:focus-visible:not(:hover) {
 html body .glightbox-kinderwoo .gslide-image img {
   border-radius: 8px;
 }
+
+@media (min-width: 992px) {
+  html body .glightbox-kinderwoo .gbtn {
+    width: 60px;
+    height: 60px;
+    padding: 16px;
+    border: 0;
+    background: #012a8c;
+    opacity: 1;
+  }
+
+  html body .glightbox-kinderwoo .gnext,
+  html body .glightbox-kinderwoo .gbtn:is(:hover, :focus-visible) {
+    background: #ef0d70;
+  }
+
+  html body .glightbox-kinderwoo .gnext:is(:hover, :focus-visible) {
+    background: #012a8c;
+  }
+
+  html body .glightbox-kinderwoo .gbtn svg {
+    width: 26px;
+  }
+
+  html body .glightbox-kinderwoo .gbtn path {
+    stroke: #fff;
+    stroke-width: 24;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  html body .glightbox-kinderwoo .gslide-image img {
+    max-height: calc(100vh - 48px) !important;
+  }
+}
