@@ -157,7 +157,8 @@
     }
 
     html body > main > section#school-events-95c[data-reference-section="95c"] .school-events__item:not(.school-events__item--compact) {
-        padding: 24px;
+        padding: 32px 24px;
+        border-radius: 8px;
         background: #faead9;
     }
 
