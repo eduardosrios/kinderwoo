@@ -88,7 +88,7 @@
 }
 
 .hero-h0-ribbon__wave use.hero-h0-ribbon__outline {
-  stroke: #eee;
+  stroke: #ddd;
   stroke-width: calc(100cqw * 60 / 1848 + 2px);
 }
 
