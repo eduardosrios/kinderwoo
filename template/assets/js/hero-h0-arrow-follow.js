@@ -9,7 +9,7 @@ window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button') =
   const followResponse = 4.5;
   const turnResponse = 12;
   const turnDistance = 20;
-  const homeTurnDistance = 30;
+  const homeTurnDistance = 90;
   const pointer = { x: 0, y: 0, active: false };
   const arrows = buttons.map(button => ({
     button, x: 0, y: 0, vx: 0, vy: 0, angle: 0, spin: 0,

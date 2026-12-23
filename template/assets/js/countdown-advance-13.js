@@ -16,7 +16,7 @@
   const pointer = { x: 0, y: 0, active: false };
   const limits = { x: Infinity, top: -Infinity };
   const turnDistance = 20;
-  const homeTurnDistance = 30;
+  const homeTurnDistance = 90;
   const followResponse = 4.5;
   const turnResponse = 12;
 
