@@ -27,7 +27,7 @@
 
   html body > main > section[data-reference-section="114c"] article {
     --capability-shift: -40px;
-    --capability-accent: #ef0d70;
+    --capability-accent: var(--accent-pink);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -97,7 +97,7 @@
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article {
     --capability-shift: 40px;
-    --capability-accent: #36d5f0;
+    --capability-accent: var(--accent-blue);
   }
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article > .capability-photo {

@@ -102,7 +102,7 @@
 }
 
 .hero-h0-ribbon__track--pink use {
-  stroke: #ef0d70;
+  stroke: var(--accent-pink);
 }
 
 .hero-h0-ribbon__track--pink text {

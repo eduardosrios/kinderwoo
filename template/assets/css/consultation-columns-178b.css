@@ -16,7 +16,7 @@
   section[data-reference-section="178b"] fieldset { min-width: 0; padding: 0; border: 0; }
   section[data-reference-section="178b"] legend { float: none; width: 100%; margin-bottom: var(--bs-gutter-x); font-size: 18px; font-weight: 800; }
   section[data-reference-section="178b"] fieldset label { position: relative; display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px 20px; border: 1px solid #dedbd6; border-radius: 4px; background: #fff; color: #142350; font-size: 16px; font-weight: 700; cursor: pointer; }
-  section[data-reference-section="178b"] fieldset label:has(input:checked) { background: #ef0d70; border-color: #ef0d70; color: #fff; }
+  section[data-reference-section="178b"] fieldset label:has(input:checked) { background: var(--accent-pink); border-color: var(--accent-pink); color: #fff; }
   section[data-reference-section="178b"] input[type="checkbox"] { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; }
   section[data-reference-section="178b"] fieldset label:focus-within { outline: 2px solid #1647d9; outline-offset: 3px; }
   section[data-reference-section="178b"] fieldset label > i { display: none; }

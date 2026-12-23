@@ -113,12 +113,12 @@
   }
 
   html body > main > section[data-reference-section="58"] .party-carousel__arrows [data-arrow-direction="prev"] {
-    --h0-arrow-color: #36d5f0;
+    --h0-arrow-color: var(--accent-blue);
     --h0-arrow-hover-offset: -9px;
   }
 
   html body > main > section[data-reference-section="58"] .party-carousel__arrows [data-arrow-direction="next"] {
-    --h0-arrow-color: #ef0d70;
+    --h0-arrow-color: var(--accent-pink);
     --h0-arrow-hover-offset: 9px;
   }
 
@@ -177,7 +177,7 @@ html body .glightbox-kinderwoo .gbtn {
 }
 
 html body .glightbox-kinderwoo .gbtn:is(:hover, :focus-visible) {
-  background: #ef0d70;
+  background: var(--accent-pink);
 }
 
 html body .glightbox-kinderwoo .gbtn:hover {
@@ -205,7 +205,7 @@ html body .glightbox-kinderwoo .gslide-image img {
 
   html body .glightbox-kinderwoo .gnext,
   html body .glightbox-kinderwoo .gbtn:is(:hover, :focus-visible) {
-    background: #ef0d70;
+    background: var(--accent-pink);
   }
 
   html body .glightbox-kinderwoo .gnext:is(:hover, :focus-visible) {

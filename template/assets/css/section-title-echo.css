@@ -10,7 +10,7 @@
     top: 50%;
     left: 32px;
     translate: 0 -50%;
-    background-image: linear-gradient(to right, #ef0d70, rgb(239 13 112 / 50%));
+    background-image: linear-gradient(to right, var(--accent-pink), color-mix(in srgb, var(--accent-pink) 50%, transparent));
     background-clip: text;
     color: transparent;
     font-size: 3.6em !important;

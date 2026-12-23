@@ -157,7 +157,7 @@ body > main > section:is([data-reference-section="130b"], :is([data-reference-se
     left: calc(50% - 50vw);
     right: calc(50% - 13vw);
     height: 26vw;
-    background: #EF0D70;
+    background: var(--accent-pink);
     border-radius: 0 600px 600px 0;
     content: "";
   }

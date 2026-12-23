@@ -1,6 +1,6 @@
 .hero-h0 {
   --h0-blue: #012a8c;
-  --h0-action-color: #36d5f0;
+  --h0-action-color: var(--accent-blue);
   --h0-yellow: #eeee00;
   --h0-gutter: 2.85%;
   background: var(--h0-yellow);
@@ -279,7 +279,7 @@
   }
 
   .hero-h0__header-band {
-    background: #ef0d70;
+    background: var(--accent-pink);
   }
 
   .hero-h0__header {
@@ -326,7 +326,7 @@
     inline-size: 100%;
     block-size: 100%;
     fill: none;
-    stroke: #36D5F0;
+    stroke: var(--accent-blue);
     stroke-width: var(--h0-basket-arc-width);
     stroke-linecap: square;
     transform-origin: calc(var(--h0-basket-size) / 2) 50%;
@@ -880,7 +880,7 @@
     inset-block-start: 50%;
     inset-inline-start: 0;
     translate: 0 -50%;
-    background-image: linear-gradient(to right, #ef0d70, rgb(239 13 112 / 50%));
+    background-image: linear-gradient(to right, var(--accent-pink), color-mix(in srgb, var(--accent-pink) 50%, transparent));
     background-clip: text;
     color: transparent;
     font-size: 3.6em;
@@ -1095,7 +1095,7 @@
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="next"] {
-    --h0-arrow-color: #ef0d70;
+    --h0-arrow-color: var(--accent-pink);
     --h0-arrow-hover-offset: var(--h0-arrow-hover-distance);
     inset-inline-end: calc(-1 * var(--h0-slide-gap) / 2 - var(--h0-arrow-size) / 16);
     border-radius: 0;
@@ -1124,7 +1124,7 @@
   }
 
   .hero-h0__actions a {
-    --h0-action-color: #ef0d70;
+    --h0-action-color: var(--accent-pink);
     --h0-action-height: 56px;
     --h0-action-angle: 15deg;
     --h0-action-motion: 480ms cubic-bezier(.32, .7, .24, 1);
@@ -1134,7 +1134,7 @@
   }
 
   .hero-h0__actions a + a {
-    --h0-action-color: #36d5f0;
+    --h0-action-color: var(--accent-blue);
     --h0-action-icon-color: var(--h0-blue);
   }
 

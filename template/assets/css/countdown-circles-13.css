@@ -10,7 +10,7 @@
   /* Keep the outline outside the mask by filtering the fill's wrapper. */
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown-shape { position: absolute; z-index: 0; inset: 6px; filter: url("#countdown-shape-border-13"); pointer-events: none; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown-fill { position: absolute; inset: 0; background: #fff; -webkit-mask: url("../images/quiz-experience-badge-18450388.png") center / contain no-repeat; mask: url("../images/quiz-experience-badge-18450388.png") center / contain no-repeat; }
-  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown b { position: relative; z-index: 1; color: #ef0d70; font-weight: 600; line-height: 1.1 !important; }
+  html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown b { position: relative; z-index: 1; color: var(--accent-pink); font-weight: 600; line-height: 1.1 !important; }
   html body > main > section[data-reference-section="13"] .upcoming-calendar__countdown small { position: relative; z-index: 1; margin-top: 4px; line-height: 1.2 !important; }
 
   html body > main > section[data-reference-section="13"].is-advance-enabled { cursor: pointer; }
@@ -31,7 +31,7 @@
   }
 
   html body > main > section[data-reference-section="13"] .upcoming-calendar__advance:focus-visible {
-    outline: 3px solid #36d5f0;
+    outline: 3px solid var(--accent-blue);
     outline-offset: 6px;
   }
 
@@ -48,7 +48,7 @@
   html body > main > section[data-reference-section="13"] .upcoming-calendar__advance-shape {
     position: absolute;
     inset: 0;
-    background: #36d5f0;
+    background: var(--accent-blue);
     mask: url("https://cdn-icons-png.flaticon.com/512/9903/9903646.png") center / contain no-repeat;
   }
 

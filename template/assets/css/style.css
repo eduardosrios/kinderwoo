@@ -88,6 +88,8 @@ body input::placeholder, body textarea::placeholder {
   padding-right: 0;
 }
 :root {
+  --accent-blue: #36D5F0;
+  --accent-pink: #EF0D70;
   --bs-font-sans-serif: "Manrope", sans-serif;
   --bs-body-font-family: var(--bs-font-sans-serif);
   --bs-font-monospace: var(--bs-font-sans-serif);
