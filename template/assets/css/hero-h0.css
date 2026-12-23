@@ -1,5 +1,6 @@
 .hero-h0 {
   --h0-blue: #012a8c;
+  --h0-action-color: #36d5f0;
   --h0-yellow: #eeee00;
   --h0-gutter: 2.85%;
   background: var(--h0-yellow);
@@ -1085,7 +1086,7 @@
   }
 
   .hero-h0 .hero-h0__arrows [data-bs-slide="prev"] {
-    --h0-arrow-color: #36d5f0;
+    --h0-arrow-color: var(--h0-action-color);
     --h0-arrow-hover-offset: calc(-1 * var(--h0-arrow-hover-distance));
     /* Include the mask's transparent inset so its tip meets the gap midpoint. */
     inset-inline-start: calc(-1 * var(--h0-slide-gap) / 2 - var(--h0-arrow-size) / 16);
