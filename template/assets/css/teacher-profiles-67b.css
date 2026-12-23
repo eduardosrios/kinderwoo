@@ -80,8 +80,10 @@ section[data-reference-section="67b"] .guiding-hands__grid article > p {
 @media (min-width: 992px) {
   section[data-reference-section="67b"] .guiding-hands__grid h3 {
     padding: 9.65px 8px;
+    border-radius: 8px;
   }
   section[data-reference-section="67b"] .guiding-hands__grid article > p {
     padding: 11px 16px;
+    border-radius: 8px;
   }
 }
