@@ -1,8 +1,7 @@
-(() => {
-  'use strict';
+'use strict';
 
-  const gallery = document.querySelector('#hero-h0-gallery');
-  const buttons = [...(gallery?.querySelectorAll('.hero-h0__arrows button') || [])];
+window.KinderwooFollowArrows = (gallery, selector = '.hero-h0__arrows button') => {
+  const buttons = [...(gallery?.querySelectorAll(selector) || [])];
   if (buttons.length !== 2) return;
 
   const desktop = window.matchMedia('(min-width: 992px)');
@@ -14,7 +13,7 @@
   const arrows = buttons.map(button => ({
     button, x: 0, y: 0, vx: 0, vy: 0, angle: 0, spin: 0,
     homeX: 0, homeY: 0, targetX: 0, targetY: 0,
-    facing: button.dataset.bsSlide === 'prev' ? 180 : 0
+    facing: (button.dataset.arrowDirection || button.dataset.bsSlide) === 'prev' ? 180 : 0
   }));
   let frame = 0;
   let lastFrame = 0;
@@ -105,7 +104,7 @@
   }
 
   function pauseForButton(event) {
-    if (!pointer.active || paused || !event.target.closest('.hero-h0__arrows button')) return;
+    if (!pointer.active || paused || !buttons.some(button => button.contains(event.target))) return;
     paused = true;
     // Freeze the hit targets under the pointer so either button remains clickable.
     for (const arrow of arrows) {
@@ -116,10 +115,13 @@
     start();
   }
 
-  gallery.addEventListener('pointerover', pauseForButton);
+  gallery.addEventListener('pointerover', event => {
+    pauseForButton(event);
+    if (event.target.closest('a, .reference-controls')) reset();
+  });
   gallery.addEventListener('pointermove', event => {
     if (!desktop.matches || event.pointerType === 'touch' || event.buttons) return;
-    if (event.target.closest('.hero-h0__arrows button')) {
+    if (buttons.some(button => button.contains(event.target))) {
       pauseForButton(event);
       return;
     }
@@ -150,6 +152,7 @@
 
   gallery.addEventListener('pointerleave', reset);
   gallery.addEventListener('pointercancel', reset);
+  gallery.addEventListener('arrow-follow-reset', reset);
   gallery.addEventListener('focusin', event => {
     if (event.target.matches(':focus-visible')) reset();
   });
@@ -162,4 +165,6 @@
   desktop.addEventListener('change', sync);
   new ResizeObserver(sync).observe(gallery);
   sync();
-})();
+};
+
+window.KinderwooFollowArrows(document.querySelector('#hero-h0-gallery'));

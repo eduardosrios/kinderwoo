@@ -7,12 +7,57 @@
   const viewport = gallery.querySelector(".party-carousel__viewport");
   const track = gallery.querySelector(".party-carousel__track");
   const buttons = Array.from(gallery.querySelectorAll("nav button"));
+  const section = gallery.closest('section');
+  gallery.querySelector('nav').classList.add('party-carousel__arrows');
+  buttons.forEach(function (button, index) {
+    const direction = index === 0 ? 'prev' : 'next';
+    const original = document.querySelector('#hero-h0-gallery .hero-h0__arrows [data-bs-slide="' + direction + '"]');
+    if (original) button.replaceChildren(...Array.from(original.children).map(function (child) { return child.cloneNode(true); }));
+    button.dataset.arrowDirection = direction;
+  });
   const sources = Array.from(track.children).sort(function (a, b) {
     return Number(a.dataset.partyPosition) - Number(b.dataset.partyPosition);
   }).map(function (photo) {
     const img = photo.querySelector("img");
-    return { src: img.getAttribute("src"), alt: img.alt, angle: Math.random() * 70 - 35 };
+    return { src: img.getAttribute("src"), href: photo.dataset.partyHref || img.getAttribute("src"),
+      type: photo.dataset.partyType || 'image', alt: img.alt, angle: Math.random() * 70 - 35 };
   });
+  const lightbox = typeof window.GLightbox === 'function' ? window.GLightbox({
+    elements: sources.map(function (photo) { return { href: photo.href, type: photo.type, alt: photo.alt }; }),
+    skin: 'clean glightbox-kinderwoo', loop: true, autoplayVideos: false, openEffect: 'fade', closeEffect: 'fade'
+  }) : null;
+  let opener = null;
+  let previouslyInert = false;
+  if (lightbox) {
+    lightbox.on('open', function () {
+      section.dispatchEvent(new Event('arrow-follow-reset'));
+      const modal = document.querySelector('.glightbox-container');
+      modal.setAttribute('aria-label', 'Kinderwoo photo gallery');
+      modal.setAttribute('aria-modal', 'true');
+      const main = section.closest('main');
+      previouslyInert = main.inert;
+      main.inert = true;
+      modal.addEventListener('keydown', function (event) {
+        if (event.key !== 'Tab') return;
+        const focusable = Array.from(modal.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]'))
+          .filter(function (node) { return !node.disabled && node.getClientRects().length && !node.closest('[aria-hidden="true"]'); });
+        if (!focusable.length) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const index = focusable.indexOf(document.activeElement);
+        focusable[(index + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length].focus();
+      }, true);
+      modal.querySelector('.gclose').focus({ preventScroll: true });
+    });
+    lightbox.on('close', function () {
+      section.closest('main').inert = previouslyInert;
+      const target = opener && opener.isConnected ? opener : buttons[0];
+      target.focus({ preventScroll: true });
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    window.KinderwooFollowArrows?.(section, '.party-carousel__arrows button');
+  }, { once: true });
   const status = gallery.querySelector('[role="status"]');
   let center = 2;
   let rotation = 0;
@@ -66,22 +111,38 @@
     item.mask.style.transform = "rotate(" + item.angle + "deg)";
     item.img.style.transform = "rotate(" + (-item.angle) + "deg)";
     item.node.dataset.partyPosition = item.position;
-    item.node.setAttribute("aria-hidden", Math.abs(item.position) > 2 ? "true" : "false");
+    const geometry = layout();
+    const point = pointAt(item.position, geometry);
+    const visible = Math.abs(point.x) - geometry.size / 2 < viewport.clientWidth / 2;
+    item.node.setAttribute("aria-hidden", visible ? "false" : "true");
+    item.link.tabIndex = Math.abs(item.position) <= 2 ? 0 : -1;
   }
 
   function addItem(position) {
     const photo = sourceAt(center + position);
     const node = document.createElement("figure");
+    const link = document.createElement("a");
     const mask = document.createElement("div");
     const img = document.createElement("img");
     node.className = "party-carousel__photo";
+    link.className = 'party-carousel__link';
+    link.href = photo.href;
+    link.setAttribute('aria-label', 'Open photo: ' + photo.alt);
+    if (lightbox) link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', function (event) {
+      if (!lightbox || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      lightbox.openAt(sources.indexOf(photo));
+    });
     mask.className = "party-carousel__mask";
     img.src = photo.src;
     img.alt = photo.alt;
     img.draggable = false;
     mask.append(img);
-    node.append(mask);
-    const item = { node: node, mask: mask, img: img, position: position, angle: photo.angle + rotation };
+    link.append(mask);
+    node.append(link);
+    const item = { node: node, link: link, mask: mask, img: img, position: position, angle: photo.angle + rotation };
     updateItem(item);
     track.append(node);
     items.push(item);

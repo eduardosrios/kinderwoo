@@ -1,13 +1,16 @@
 @media (min-width: 992px) {
-  #hero-h0-gallery {
+  #hero-h0-gallery,
+  section[data-reference-section="58"] {
     --h0-arrow-follow-gap: 24px;
   }
 
-  #hero-h0-gallery.is-arrow-follow-ready .hero-h0__arrows button {
+  #hero-h0-gallery.is-arrow-follow-ready .hero-h0__arrows button,
+  html body > main > section[data-reference-section="58"].is-arrow-follow-ready .party-carousel__arrows button {
     transform: translate(var(--h0-follow-x, 0px), var(--h0-follow-y, 0px));
   }
 
-  #hero-h0-gallery.is-arrow-following .hero-h0__arrow-visual {
+  #hero-h0-gallery.is-arrow-following .hero-h0__arrow-visual,
+  html body > main > section[data-reference-section="58"].is-arrow-following .hero-h0__arrow-visual {
     translate: none;
     transform: rotate(var(--h0-follow-angle, 0deg));
     transition: none;
