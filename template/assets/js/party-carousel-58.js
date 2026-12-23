@@ -18,6 +18,8 @@
   let rotation = 0;
   let moving = false;
   let pending = 0;
+  // Keep a ready photo beyond each cropped edge so it enters with the animation.
+  const bufferLimit = 4;
   const items = [];
 
   function sourceAt(index) {
@@ -87,7 +89,7 @@
 
   updateViewport();
   track.replaceChildren();
-  for (let position = -3; position <= 3; position += 1) addItem(position);
+  for (let position = -bufferLimit; position <= bufferLimit; position += 1) addItem(position);
 
   async function move(direction) {
     if (moving) {
@@ -95,6 +97,9 @@
       return;
     }
     moving = true;
+    await Promise.all(items.map(function (item) {
+      return item.img.decode().catch(function () {});
+    }));
     const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 720;
     const turn = -direction * 90;
     const animations = items.flatMap(function (item) {
@@ -124,10 +129,10 @@
       updateItem(item);
     });
     animations.forEach(function (animation) { animation.cancel(); });
-    const removed = items.findIndex(function (item) { return Math.abs(item.position) > 3; });
+    const removed = items.findIndex(function (item) { return Math.abs(item.position) > bufferLimit; });
     items[removed].node.remove();
     items.splice(removed, 1);
-    addItem(direction > 0 ? 3 : -3);
+    addItem(direction > 0 ? bufferLimit : -bufferLimit);
     status.textContent = "Photo " + (center + 1) + " of " + sources.length;
     moving = false;
     if (pending) {
