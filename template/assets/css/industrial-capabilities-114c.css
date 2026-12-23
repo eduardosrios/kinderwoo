@@ -27,6 +27,7 @@
 
   html body > main > section[data-reference-section="114c"] article {
     --capability-shift: -24px;
+    --capability-accent: #ef0d70;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -92,7 +93,7 @@
     bottom: 0;
     left: 0;
     height: 10px;
-    background: #eeee00;
+    background: var(--capability-accent);
     opacity: 1;
     transition: opacity 300ms ease;
     pointer-events: none;
@@ -101,6 +102,7 @@
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article {
     --capability-shift: 24px;
+    --capability-accent: #36d5f0;
   }
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article > .capability-photo {
