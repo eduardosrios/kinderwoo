@@ -26,7 +26,7 @@
   }
 
   html body > main > section[data-reference-section="114c"] article {
-    --capability-shift: -24px;
+    --capability-shift: -40px;
     --capability-accent: #ef0d70;
     position: relative;
     display: flex;
@@ -36,12 +36,7 @@
     min-width: 0;
     min-height: calc(447 * var(--capability-unit));
     padding: 24px 12px;
-    border-right: 1px solid #d9d9d9;
     text-align: center;
-  }
-
-  html body > main > section[data-reference-section="114c"] .layout-column:last-child article {
-    border-right: 0;
   }
 
   html body > main > section[data-reference-section="114c"] article > div {
@@ -101,7 +96,7 @@
   }
 
   html body > main > section[data-reference-section="114c"] .layout-column:nth-child(even) article {
-    --capability-shift: 24px;
+    --capability-shift: 40px;
     --capability-accent: #36d5f0;
   }
 
@@ -124,10 +119,6 @@
     order: 2;
   }
 
-  html body > main > section[data-reference-section="114c"] .body-section-114__grid:has(article:is(:hover, :focus-within)) article:not(:hover, :focus-within) > .capability-photo::after {
-    opacity: 0;
-  }
-
   html body > main > section[data-reference-section="114c"] article > a {
     position: absolute;
     inset: 0;
@@ -145,9 +136,9 @@
     position: absolute;
     top: var(--capability-icon-y, 50%);
     left: 50%;
-    width: 64px;
-    height: 64px;
-    background: #fff url("../images/industrial-114b-service-metal-stock-icon.webp") center / 48px 48px no-repeat;
+    width: 72px;
+    height: 72px;
+    background: #fff url("../images/industrial-114b-service-metal-stock-icon.webp") center / 56px 56px no-repeat;
     opacity: 0;
     transform: translate(-50%, -50%) scale(.7);
     transition: opacity 300ms ease, transform 300ms ease;
