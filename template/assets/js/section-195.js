@@ -295,4 +295,17 @@
   quote.setAttribute('aria-live', 'polite');
   updatePeople(0);
   updateCounter(0);
+
+  const familyPhoto = section.querySelector('.editorial-testimonial-195__family-frame');
+  if (familyPhoto && window.matchMedia('(min-width: 992px)').matches) {
+    const stage = section.querySelector('.editorial-testimonial-195__stage');
+    const comment = section.querySelector('.editorial-testimonial-195__comment');
+    const keepPhotoClear = () => {
+      const overflow = Math.max(0, familyPhoto.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom);
+      section.style.setProperty('--testimonial-photo-overflow', Math.ceil(overflow) + 'px');
+    };
+    const photoObserver = new ResizeObserver(keepPhotoClear);
+    [familyPhoto, comment, stage].forEach(node => photoObserver.observe(node));
+    keepPhotoClear();
+  }
 })();
