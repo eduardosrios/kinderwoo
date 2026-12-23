@@ -39,6 +39,11 @@ section[data-reference-section="67b"] .guiding-hands__grid img {
   object-fit: cover;
   filter: none;
 }
+@media (min-width: 992px) {
+  section[data-reference-section="67b"] .guiding-hands__grid img {
+    border: 12px solid var(--teacher-color);
+  }
+}
 section[data-reference-section="67b"] .guiding-hands__grid h3 {
   position: relative;
   z-index: 2;
