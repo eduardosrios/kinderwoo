@@ -34,7 +34,7 @@
     footerAnimations = [...slides[index].querySelectorAll(footerPartsSelector)].map(part => {
       const isCenter = part.classList.contains('hero-h0__slide-divider');
       const from = part.classList.contains('hero-h0__actions') ? '80px 0'
-        : isCenter ? '0 80px' : '-80px 0';
+        : isCenter ? '0 0' : '-80px 0';
       return part.animate([
         { opacity: 0, translate: from },
         { opacity: 1, translate: '0 0' }
