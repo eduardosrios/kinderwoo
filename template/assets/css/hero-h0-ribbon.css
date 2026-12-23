@@ -46,6 +46,7 @@
 }
 
 .hero-h0-ribbon__badge:nth-child(2) {
+  z-index: 1;
   --ribbon-badge-mask: url("https://cdn-icons-png.flaticon.com/512/4751/4751174.png");
 }
 
