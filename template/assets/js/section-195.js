@@ -308,20 +308,36 @@
     let travel = 0;
     let motionFrame = 0;
     let previousTime = 0;
+    let motionStart = 0;
+    let velocity = 0;
     let visible = false;
     const paintPhoto = () => familyPhoto.style.setProperty('--testimonial-photo-x', photoX + 'px');
     const stopPhoto = () => {
       cancelAnimationFrame(motionFrame);
       motionFrame = 0;
       previousTime = 0;
+      motionStart = 0;
+      velocity = 0;
     };
     const movePhoto = time => {
-      const elapsed = previousTime ? Math.min(time - previousTime, 64) : 16;
+      if (time < motionStart) {
+        motionFrame = requestAnimationFrame(movePhoto);
+        return;
+      }
+      const elapsed = (previousTime ? Math.min(time - previousTime, 64) : 16) / 1000;
       previousTime = time;
-      photoX += (targetX - photoX) * (1 - Math.exp(-elapsed / 150));
-      if (Math.abs(targetX - photoX) < 0.1) photoX = targetX;
+      // A critically damped spring builds speed gradually, then eases into its target.
+      const frequency = 7;
+      const offset = photoX - targetX;
+      const impulse = velocity + frequency * offset;
+      const decay = Math.exp(-frequency * elapsed);
+      const nextX = targetX + (offset + impulse * elapsed) * decay;
+      velocity = (velocity - frequency * impulse * elapsed) * decay;
+      photoX = Math.max(0, Math.min(travel, nextX));
+      if (photoX !== nextX) velocity = 0;
+      if (Math.abs(targetX - photoX) < 0.1 && Math.abs(velocity) < 0.5) photoX = targetX;
       paintPhoto();
-      if (photoX === targetX) stopPhoto();
+      if (photoX === targetX && Math.abs(velocity) < 0.5) stopPhoto();
       else motionFrame = requestAnimationFrame(movePhoto);
     };
     stage.addEventListener('pointermove', event => {
@@ -332,12 +348,15 @@
         return;
       }
       const progress = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-      targetX = progress * travel;
+      targetX = (1 - progress) * travel;
       if (reducedMotion.matches) {
         stopPhoto();
         photoX = targetX;
         paintPhoto();
-      } else if (!motionFrame) motionFrame = requestAnimationFrame(movePhoto);
+      } else if (!motionFrame) {
+        motionStart = performance.now() + 90;
+        motionFrame = requestAnimationFrame(movePhoto);
+      }
     }, { passive: true });
     stage.addEventListener('pointerleave', stopPhoto);
     const visibilityObserver = new IntersectionObserver(entries => {
