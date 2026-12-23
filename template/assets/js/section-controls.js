@@ -288,6 +288,11 @@
 
   sourceMap['114c'] = { ...sourceMap['114b'] };
 
+  sourceMap['234'] = {
+    c: 'referencias/references-used/body-content/section 234/cutted-section/ribbon.png',
+    omitOriginal: true
+  };
+
   sourceMap['178b'] = { ...sourceMap['178'] };
   sourceMap['139b'] = { ...sourceMap['139'] };
   sourceMap['142b'] = { ...sourceMap['142'] };

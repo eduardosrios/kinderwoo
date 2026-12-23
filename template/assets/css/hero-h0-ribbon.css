@@ -1,9 +1,11 @@
 .hero-h0-ribbon {
-  background: #012a8c;
+  position: relative;
+  background: #fff;
 }
 
 .hero-h0-ribbon__art {
   position: relative;
+  container-type: inline-size;
   isolation: isolate;
   overflow: clip;
 }
@@ -74,6 +76,20 @@
   fill: none;
   stroke: #fff;
   stroke-width: 60;
+}
+
+/* Keep a 1px outline while the ribbon scales with its container. */
+#hero-h0-ribbon-path {
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-h0-ribbon__wave use[href="#hero-h0-ribbon-path"] {
+  stroke-width: calc(100cqw * 60 / 1848);
+}
+
+.hero-h0-ribbon__wave use.hero-h0-ribbon__outline {
+  stroke: #eee;
+  stroke-width: calc(100cqw * 60 / 1848 + 2px);
 }
 
 .hero-h0-ribbon__wave text {
