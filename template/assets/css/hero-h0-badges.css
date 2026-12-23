@@ -100,8 +100,7 @@
     position: absolute;
     inset: 0;
     background: #fff;
-    mask: url("https://cdn-icons-png.flaticon.com/512/9903/9903646.png") center / contain no-repeat;
-    scale: -1 1;
+    border-radius: 50%;
     pointer-events: none;
   }
 
