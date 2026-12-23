@@ -5,8 +5,8 @@
     color: #fff;
   }
 
-  html body > main > section[data-reference-section="178b"] header { text-align: center; margin-bottom: 38px; }
-  html body > main > section[data-reference-section="178b"] h2 { margin: 0 0 10px; color: #fff; font-size: clamp(37px, 4.5vw, 75px) !important; font-weight: 800; }
+  html body > main > section[data-reference-section="178b"] header { text-align: center; margin-bottom: 38px; padding-bottom: 24px; }
+  html body > main > section[data-reference-section="178b"] h2 { margin: 0 0 32px; color: #fff; font-size: clamp(37px, 4.5vw, 75px) !important; font-weight: 800; }
   html body > main > section[data-reference-section="178b"] header p { margin: 0; color: #fff; font-size: clamp(16px, 1.4vw, 25px) !important; }
   html body > main > section[data-reference-section="178b"] form { width: 100%; max-width: none; margin: 0; border: 2px solid #cfcdc7; border-radius: 4px; background: #faf7f1; color: #142350; box-shadow: 0 12px 24px #00000013; }
   section[data-reference-section="178b"] .starting-form__content { border: 10px solid #e8effd; border-radius: 4px; }
