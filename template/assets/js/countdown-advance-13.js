@@ -31,13 +31,11 @@
       start + destination.getBoundingClientRect().top,
       document.documentElement.scrollHeight - window.innerHeight
     );
-    if (reducedMotion.matches) {
-      window.scrollTo({ top: target, behavior: 'instant' });
-      return;
-    }
+    // Keep this explicitly requested transition animated in both motion modes.
+    const duration = 1000;
     const started = performance.now();
     function advance(now) {
-      const progress = Math.min((now - started) / 650, 1);
+      const progress = Math.min((now - started) / duration, 1);
       const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
       window.scrollTo({ top: start + (target - start) * eased, behavior: 'instant' });
       scrollFrame = progress < 1 ? window.requestAnimationFrame(advance) : 0;
