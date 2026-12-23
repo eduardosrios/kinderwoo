@@ -10,11 +10,8 @@
   const mobileRating = center?.querySelector('.editorial-testimonial-195__rating--mobile');
   const quote = center?.querySelector('blockquote');
   const counter = section.querySelector('.editorial-testimonial-195__counter');
-  const controls = section.querySelector('.editorial-testimonial-195__controls');
-  const previousButton = controls?.querySelector('[aria-label="Previous testimonial"]');
-  const nextButton = controls?.querySelector('[aria-label="Next testimonial"]');
   const identities = [left?.querySelector('.editorial-testimonial-195__identity'), ...peopleContainer?.querySelectorAll('.editorial-testimonial-195__identity') || []];
-  if (!left || !right || !center || !rating || !mobileRating || !quote || !counter || !controls || identities.length !== 5 || identities.some(node => !node)) return;
+  if (!left || !right || !center || !rating || !mobileRating || !quote || !counter || identities.length !== 5 || identities.some(node => !node)) return;
 
   const testimonials = [
     {
@@ -58,12 +55,6 @@
   const narrowScreen = window.matchMedia('(max-width: 850px)');
   let current = 0;
   let busy = false;
-  let navigationUnlocked = false;
-
-  function placeControls() {
-    if (narrowScreen.matches) center.insertBefore(controls, mobileRating);
-    else right.insertBefore(controls, peopleContainer);
-  }
 
   function updateRating(node, value) {
     node.querySelector('span').textContent = value;
@@ -110,7 +101,6 @@
       person.node.removeAttribute('tabindex');
       person.node.removeAttribute('aria-label');
     });
-    if (previousButton) previousButton.disabled = !navigationUnlocked;
   }
 
   function matchFlightTypography(flight, source) {
@@ -170,7 +160,7 @@
         Object.assign(flight.style, {
           position: 'fixed', left: `${from.left}px`, top: `${from.top}px`,
           width: `${from.width}px`, height: `${from.height}px`, margin: '0',
-          zIndex: '10000', pointerEvents: 'none', border: '0', background: '#263136'
+          zIndex: '10000', pointerEvents: 'none', border: '0', background: '#012A8C'
         });
         matchFlightTypography(flight, left.querySelector('.editorial-testimonial-195__identity'));
         document.body.append(flight);
@@ -213,7 +203,7 @@
     Object.assign(hold.style, {
       position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`,
       width: `${rect.width}px`, height: `${rect.height}px`, margin: '0',
-      zIndex: '10000', pointerEvents: 'none', border: '0', background: '#263136'
+      zIndex: '10000', pointerEvents: 'none', border: '0', background: '#012A8C'
     });
     matchFlightTypography(hold, node);
     document.body.append(hold);
@@ -288,15 +278,6 @@
     }
   }
 
-  nextButton?.addEventListener('click', () => {
-    if (busy) return;
-    navigationUnlocked = true;
-    if (previousButton) previousButton.disabled = false;
-    show((current + 1) % testimonials.length, 'next');
-  });
-  previousButton?.addEventListener('click', () => {
-    if (navigationUnlocked && !busy) show((current - 1 + testimonials.length) % testimonials.length, 'previous');
-  });
   peopleContainer.addEventListener('click', event => {
     const node = event.target.closest('.editorial-testimonial-195__identity');
     const index = testimonials.findIndex(person => person.node === node);
@@ -314,6 +295,4 @@
   quote.setAttribute('aria-live', 'polite');
   updatePeople(0);
   updateCounter(0);
-  placeControls();
-  narrowScreen.addEventListener('change', placeControls);
 })();

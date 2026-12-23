@@ -2,7 +2,7 @@
 .editorial-testimonial-195 {
   position: relative;
   background: #fff;
-  color: #e18a94;
+  color: #EF0D70;
   padding: 4.5rem 3.4rem 6.3rem;
 }
 
@@ -20,13 +20,13 @@
   padding: .42rem 1rem;
   border-radius: 999px;
   background: #fbfcfa;
-  color: #263136;
+  color: #012A8C;
   font-family: "Manrope", sans-serif;
   font-size: 1rem;
 }
 
 .editorial-testimonial-195__eyebrow i {
-  color: #e18a94;
+  color: #EF0D70;
 }
 
 .editorial-testimonial-195__top h2 {
@@ -47,6 +47,7 @@
   margin-left: 0;
   min-height: 33.25rem;
   border: 1px solid #e6e3df;
+  border-top: 10px solid #EF0D70;
 }
 
 .editorial-testimonial-195__side {
@@ -55,23 +56,11 @@
 }
 
 .editorial-testimonial-195__side--left {
-  border-top: 10px solid #e18a94;
-  border-right: 1px solid #e18a94;
+  border-right: 1px solid #EF0D70;
 }
 
 .editorial-testimonial-195__side--right {
-  border-left: 1px solid #e18a94;
-}
-
-.editorial-testimonial-195__side--right::before {
-  content: "";
-  position: absolute;
-  top: 9px;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: #e6e3df;
-  pointer-events: none;
+  border-left: 1px solid #EF0D70;
 }
 
 .editorial-testimonial-195__side img {
@@ -93,7 +82,7 @@
   align-items: center;
   justify-content: center;
   margin: -1rem auto 0;
-  border: 1px solid #e18a94;
+  border: 1px solid #EF0D70;
   border-radius: 50% !important;
   background: #fff;
   text-align: center;
@@ -102,7 +91,7 @@
 .editorial-testimonial-195__side--left .editorial-testimonial-195__identity {
   margin-top: 0;
   border: 0;
-  background: #263136;
+  background: #012A8C;
 }
 
 .editorial-testimonial-195__side--left .editorial-testimonial-195__identity::before,
@@ -114,7 +103,7 @@
   width: 20px;
   height: 20px;
   transform: translateX(-50%);
-  color: #e18a94;
+  color: #EF0D70;
   font: 900 20px/1 "Font Awesome 7 Free";
   text-align: center;
 }
@@ -133,7 +122,7 @@
   width: 46px;
   height: 46px;
   place-items: center;
-  border: 1px solid #e18a94;
+  border: 1px solid #EF0D70;
   border-radius: 50% !important;
   background: #fff;
   color: #463930;
@@ -157,7 +146,7 @@
 
 .editorial-testimonial-195__side strong {
   margin-top: .2rem;
-  color: #263136;
+  color: #012A8C;
   font-size: 1.5rem;
   font-weight: 400;
 }
@@ -188,7 +177,7 @@
   place-items: center;
   margin: 0 auto 15px;
   border-radius: 50% !important;
-  background: #e18a94;
+  background: #EF0D70;
 }
 
 .editorial-testimonial-195__side--left .editorial-testimonial-195__rating {
@@ -206,7 +195,7 @@
   place-items: center;
   border-radius: 50% !important;
   background: #fff;
-  color: #263136;
+  color: #012A8C;
   font-family: "Manrope", sans-serif;
   font-size: 1.5rem !important;
   font-weight: 400;
@@ -222,7 +211,7 @@
   vertical-align: middle;
   border-radius: 50% !important;
   background: #f2f2f2;
-  color: #e18a94;
+  color: #EF0D70;
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1;
 }
@@ -235,7 +224,7 @@
   width: 2px;
   height: 22px;
   border-radius: 3px;
-  background: #263136;
+  background: #012A8C;
   transform: translate(-50%, -50%) rotate(30deg);
 }
 
@@ -268,13 +257,13 @@
 }
 
 .editorial-testimonial-195__author b {
-  color: #263136;
+  color: #012A8C;
   font-weight: 400;
 }
 
 .editorial-testimonial-195__author span {
   padding-left: 1.1rem;
-  border-left: 1px solid #e18a94;
+  border-left: 1px solid #EF0D70;
 }
 
 .editorial-testimonial-195__controls {
@@ -296,12 +285,12 @@
   border: 0;
   border-radius: 50% !important;
   background: #fff;
-  color: #e18a94;
+  color: #EF0D70;
   font-size: 18px;
 }
 
 .editorial-testimonial-195__controls button:last-child {
-  background: #e18a94;
+  background: #EF0D70;
   color: #fff;
 }
 
@@ -369,7 +358,7 @@
   font-size: 16px !important;
 }
 .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__eyebrow i {
-  color: #e18a94 !important;
+  color: #EF0D70 !important;
 }
 .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__top h2 {
   color: #806b4d !important;
@@ -381,11 +370,11 @@
 .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side {
   border-color: #e6e3df;
 }
-.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__side--left {
-  border-top-color: #e18a94;
+.editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__stage {
+  border-top-color: #EF0D70;
 }
 .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__center blockquote {
-  color: #263136 !important;
+  color: #012A8C !important;
   font-family: "Manrope", sans-serif !important;
   font-size: 32px !important;
   font-weight: 400 !important;
@@ -420,14 +409,14 @@
   color: #463930 !important;
 }
 .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button {
-  color: #e18a94 !important;
+  color: #EF0D70 !important;
 }
 .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:last-child {
-  background: #263136;
+  background: #012A8C;
   color: #fff !important;
 }
 .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:first-child {
-  background: #263136;
+  background: #012A8C;
   color: #fff !important;
 }
 .editorial-testimonial-195.editorial-testimonial-195 > .container.section-bootstrap-container > .row.section-bootstrap-row > .col-12.section-bootstrap-column > .bootstrap-column-content > .reference-controls {
@@ -460,7 +449,7 @@
 }
 
 .editorial-testimonial-195.editorial-testimonial-195 .editorial-testimonial-195__controls button:hover {
-  background: #e18a94;
+  background: #EF0D70;
   color: #fff !important;
 }
 
@@ -491,7 +480,7 @@
 
 .editorial-testimonial-195__side--right .editorial-testimonial-195__identity:focus-visible,
 .editorial-testimonial-195__controls button:focus-visible {
-  outline: 3px solid #263136;
+  outline: 3px solid #012A8C;
   outline-offset: 4px;
 }
 
