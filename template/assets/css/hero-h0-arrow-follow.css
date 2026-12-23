@@ -1,0 +1,16 @@
+@media (min-width: 992px) {
+  #hero-h0-gallery {
+    --h0-arrow-follow-gap: 24px;
+  }
+
+  #hero-h0-gallery.is-arrow-follow-ready .hero-h0__arrows button {
+    transform: translate(var(--h0-follow-x, 0px), var(--h0-follow-y, 0px));
+  }
+
+  #hero-h0-gallery.is-arrow-following .hero-h0__arrow-visual {
+    translate: none;
+    transform: rotate(var(--h0-follow-angle, 0deg));
+    transition: none;
+    will-change: transform;
+  }
+}
