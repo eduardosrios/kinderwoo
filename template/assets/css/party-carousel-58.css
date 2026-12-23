@@ -1,5 +1,7 @@
 @media (min-width: 992px) {
   html body > main > section[data-reference-section="58"] .party-moments__gallery {
+    --party-photo-size: min(256px, 13.5vw);
+    --party-arc-drop: 214px;
     width: 100vw !important;
     max-width: none;
     margin-left: calc(50% - 50vw) !important;
@@ -12,9 +14,8 @@
   }
 
   html body > main > section[data-reference-section="58"] .party-carousel__viewport {
-    --party-photo-size: min(320px, 22.1vw);
     position: relative;
-    height: calc(var(--party-photo-size) + 160px);
+    height: calc(var(--party-photo-size) * 1.21 + 56px + var(--party-arc-drop));
     overflow: hidden;
   }
 
@@ -53,6 +54,7 @@
     position: relative;
     z-index: 1;
     margin-top: -105px;
+    transform: translateY(calc(160px - var(--party-arc-drop) - var(--party-photo-size) * .21));
   }
 
   html body > main > section[data-reference-section="58"] .party-moments__gallery nav button[type="button"] {

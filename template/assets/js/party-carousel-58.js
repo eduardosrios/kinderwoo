@@ -24,11 +24,24 @@
     return sources[(index % sources.length + sources.length) % sources.length];
   }
 
-  function transformAt(position) {
-    const size = Math.min(320, viewport.clientWidth * .221);
+  function layout() {
+    const size = Math.min(256, viewport.clientWidth * .135);
     const gutter = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
-    return "translate(" + (position * (size + gutter) - size / 2) + "px, " +
-      (14 + 34 * position * position) + "px)";
+    const step = viewport.clientWidth * .15;
+    return { size: size, step: step, arcUnit: step / (Math.min(320, viewport.clientWidth * .221) + gutter) };
+  }
+
+  function updateViewport() {
+    const arcUnit = layout().arcUnit;
+    gallery.style.setProperty("--party-arc-drop", (34 * 9 * arcUnit * arcUnit) + "px");
+  }
+
+  function transformAt(position) {
+    const geometry = layout();
+    // Keep the existing parabola as the badges move closer together.
+    const arcPosition = position * geometry.arcUnit;
+    return "translate(" + (position * geometry.step - geometry.size / 2) + "px, " +
+      (56 + 34 * arcPosition * arcPosition) + "px)";
   }
 
   function updateItem(item) {
@@ -36,7 +49,7 @@
     item.mask.style.transform = "rotate(" + item.angle + "deg)";
     item.img.style.transform = "rotate(" + (-item.angle) + "deg)";
     item.node.dataset.partyPosition = item.position;
-    item.node.setAttribute("aria-hidden", Math.abs(item.position) > 1 ? "true" : "false");
+    item.node.setAttribute("aria-hidden", Math.abs(item.position) > 2 ? "true" : "false");
   }
 
   function addItem(position) {
@@ -57,6 +70,7 @@
     items.push(item);
   }
 
+  updateViewport();
   track.replaceChildren();
   for (let position = -3; position <= 3; position += 1) addItem(position);
 
@@ -112,6 +126,9 @@
     button.addEventListener("click", function () { move(index === 0 ? -1 : 1); });
   });
   new ResizeObserver(function () {
-    if (!moving) items.forEach(updateItem);
+    if (!moving) {
+      updateViewport();
+      items.forEach(updateItem);
+    }
   }).observe(viewport);
 })();
