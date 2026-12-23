@@ -20,27 +20,27 @@
     {
       name: 'Ana J.',
       rating: '4.9',
-      quote: "My skin feels healthier, smoother, and more radiant thanks to Dermwoo's simple and effective skincare routine."
+      quote: "Our child feels happy, supported, and eager to learn thanks to Kinderwoo's caring teachers and playful daily activities."
     },
     {
       name: 'Alexa P.',
       rating: '4.5',
-      quote: 'My skin feels calm and hydrated again. This easy routine has brought back a brighter, more even complexion.'
+      quote: 'Our mornings feel calmer now. The warm welcome and familiar routines help our child settle in and enjoy each day.'
     },
     {
       name: 'Mina K.',
       rating: '4.7',
-      quote: 'I finally found skincare that feels made for me. My skin looks smoother, and I feel confident going makeup-free.'
+      quote: 'We found a preschool that understands our child. Through stories, art, and play, their confidence grows every week.'
     },
     {
       name: 'Sofia L.',
       rating: '4.8',
-      quote: 'My daily routine feels effortless now. My skin looks brighter, softer, and refreshed every morning.'
+      quote: 'Our child comes home full of stories and new ideas. We love seeing friendships and curiosity grow at Kinderwoo.'
     },
     {
       name: 'Nora T.',
       rating: '5.0',
-      quote: 'Dermwoo helped me find products that work for my skin. I love how healthy and comfortable it feels.'
+      quote: 'Kinderwoo keeps us connected with thoughtful updates. We feel reassured knowing our child is learning in caring hands.'
     }
   ].map((person, index) => ({ ...person, node: identities[index] }));
 

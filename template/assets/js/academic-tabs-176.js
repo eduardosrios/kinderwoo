@@ -7,25 +7,25 @@
   if (tabs.length !== 4 || !viewport) return;
 
   const stages = [
-    { title: 'Early Years Subjects', subjects: [
-      ['Number Play', ['Counting & patterns', 'Shapes & sorting', 'Everyday numbers']],
+    { title: 'Infant Discoveries', subjects: [
+      ['Connection', ['Warm daily routines', 'Songs & familiar voices', 'Responsive care']],
+      ['Sensory Play', ['Textures & sounds', 'Colors & light', 'Safe exploration']],
+      ['Movement', ['Reaching & grasping', 'Tummy-time play', 'Crawling & first steps']]
+    ] },
+    { title: 'Toddler Discoveries', subjects: [
+      ['First Words', ['Naming & sharing', 'Songs & rhymes', 'Picture-book stories']],
+      ['Active Play', ['Stacking & building', 'Movement & balance', 'Sensory discovery']],
+      ['Growing Together', ['Taking turns', 'Naming feelings', 'Everyday independence']]
+    ] },
+    { title: 'Preschool Discoveries', subjects: [
+      ['Number Play', [['Counting & patterns', 'Learning through play'], 'Shapes & sorting', 'Everyday numbers']],
       ['Discovery', ['Nature & seasons', 'Sensory exploration', 'Simple experiments']],
       ['Communication', ['Phonics & sounds', 'Storytelling', 'Listening & speaking']]
     ] },
-    { title: 'Primary Subjects', subjects: [
-      ['Maths', ['Number fluency', 'Fractions & measures', 'Problem solving']],
-      ['Science', ['Plants & animals', 'Materials & forces', 'Scientific enquiry']],
-      ['English', ['Reading comprehension', 'Creative writing', 'Spelling & grammar']]
-    ] },
-    { title: 'GCSE Subjects', subjects: [
-      ['Maths', [['GCSE Maths', 'Foundation & Higher'], 'Further Maths', 'Exam preparation']],
-      ['Science', ['GCSE Biology', 'GCSE Chemistry', 'GCSE Physics']],
-      ['English', ['English Language', 'English Literature', 'Essay & exam skills']]
-    ] },
-    { title: 'A-level Subjects', subjects: [
-      ['Mathematics', ['Pure Mathematics', 'Statistics & Mechanics', 'Further Mathematics']],
-      ['Sciences', ['A-level Biology', 'A-level Chemistry', 'A-level Physics']],
-      ['Study Skills', ['Independent research', 'Critical thinking', 'University preparation']]
+    { title: 'Pre-K Discoveries', subjects: [
+      ['Early Literacy', ['Letter & sound games', 'Stories & expression', 'Mark-making & writing']],
+      ['Maths & Discovery', ['Counting & comparing', 'Patterns & puzzles', 'Nature investigations']],
+      ['Ready to Grow', ['Friendship & teamwork', 'Following routines', 'Confidence & independence']]
     ] }
   ];
   const element = (tag, className, text) => {
