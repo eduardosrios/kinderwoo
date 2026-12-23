@@ -15,7 +15,7 @@
   }
 
   html body > main > section.enrol-cta:is([data-reference-section="107b"], [data-reference-section="107c"]) a:not(.reference-control) {
-    background: #f33e86;
+    background: #EF0D70;
     padding: 20px 30px;
     font: 800 1.15rem/var(--text-leading) var(--bs-font-sans-serif);
   }
