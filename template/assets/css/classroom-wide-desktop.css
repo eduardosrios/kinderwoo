@@ -1,30 +1,30 @@
 /* Bootstrap's desktop container has reached its maximum width here.
    Keep portrait geometry at the established 1512px desktop proportions. */
 @media (min-width: 1512px) {
-  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], [data-reference-section="130c"]) {
+  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) {
     --classroom-portrait-unit: 15.12px;
   }
 
-  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], [data-reference-section="130c"]) .classroom-peek-portraits {
+  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) .classroom-peek-portraits {
     width: calc(29.6 * var(--classroom-portrait-unit));
     height: calc(29.6 * var(--classroom-portrait-unit));
     margin-left: calc(46px - 14.8 * var(--classroom-portrait-unit) + (16.6 * var(--classroom-portrait-unit) - 2px) * .91354546);
   }
 
-  html body > main > section.classroom-peek:is([data-reference-section="130b"], [data-reference-section="130c"]) .classroom-peek-portraits {
+  html body > main > section.classroom-peek:is([data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) .classroom-peek-portraits {
     margin-left: calc(46px - 14.8 * var(--classroom-portrait-unit) + (16.6 * var(--classroom-portrait-unit) - 7px) * .91354546);
   }
 
-  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], [data-reference-section="130c"]) .main-portrait {
+  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) .main-portrait {
     width: calc(23.2 * var(--classroom-portrait-unit));
     height: calc(23.2 * var(--classroom-portrait-unit));
   }
 
-  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], [data-reference-section="130c"]) .classroom-peek-orbit {
+  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) .classroom-peek-orbit {
     inset: calc(-1.8 * var(--classroom-portrait-unit) - 2px);
   }
 
-  html body > main > section.classroom-peek:is([data-reference-section="130b"], [data-reference-section="130c"]) .classroom-peek-portraits::before {
+  html body > main > section.classroom-peek:is([data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) .classroom-peek-portraits::before {
     top: calc(50% - 13 * var(--classroom-portrait-unit));
     right: calc(50% - 13 * var(--classroom-portrait-unit));
     height: calc(26 * var(--classroom-portrait-unit));

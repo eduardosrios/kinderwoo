@@ -68,7 +68,7 @@
   }
 
   /* Leave clearance for the photos projecting above the orbit wrapper. */
-  html body > main > section:is([data-reference-section="130"], [data-reference-section="130b"], [data-reference-section="130c"]) header {
+  html body > main > section:is([data-reference-section="130"], [data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) header {
     margin-bottom: 48px;
   }
 

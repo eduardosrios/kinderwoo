@@ -58,7 +58,7 @@ html body main :is(
     [data-reference-section="232"], [data-reference-section="223"],
     [data-reference-section="178"], [data-reference-section="178b"],
     [data-reference-section="230"], [data-reference-section="130"],
-    [data-reference-section="130b"], [data-reference-section="130c"],
+    [data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"]),
     [data-reference-section="75"], [data-reference-section="214"],
     [data-reference-section="220"], [data-reference-section="87"],
     [data-reference-section="87b"], [data-reference-section="139"],
