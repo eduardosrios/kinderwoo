@@ -1,0 +1,33 @@
+/* Desktop descriptive copy, without changing labels, controls, or quotations. */
+@media (min-width: 992px) {
+  html body > main > section[data-reference-section][data-reference-section] :is(
+    header > p,
+    header > div > p,
+    header > h2 + span,
+    header > div > h2 + span,
+    .hero-h0__intro-description p,
+    .hero-h0__slide-subtitle,
+    .cookery-hero__sitter > p,
+    .session-enrolment article p,
+    .body-section-114__grid article p,
+    .best-courses__daycare > p,
+    .best-courses__preschool > p,
+    .best-courses__nursery > p,
+    .school-events__details > p,
+    .quiz-promo h2 + p,
+    .parent-progress__footer > p,
+    .classroom-peek-copy > p,
+    .faculty-programs__subtitle,
+    .partner-trust__inner > p,
+    .safe-space p,
+    .program-overview .column-content > span,
+    .consultation-callout h2 + p,
+    .quiz-invite-208__copy > p
+  ) {
+    font-size: 18px !important;
+  }
+
+  html body > main > #quiz-invite-208 .quiz-invite-208__copy > p {
+    font-size: 18px !important;
+  }
+}
