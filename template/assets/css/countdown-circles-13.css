@@ -34,8 +34,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transform: translate(var(--countdown-arrow-x, 0px), var(--countdown-arrow-y, 0px)) rotate(-90deg);
-    transition: transform 180ms ease-out;
+    transform: translate(var(--countdown-arrow-x, 0px), var(--countdown-arrow-y, 0px)) rotate(var(--countdown-arrow-angle, -90deg));
     pointer-events: none;
   }
 
@@ -57,8 +56,4 @@
     stroke-linecap: butt;
     stroke-linejoin: miter;
   }
-}
-
-@media (min-width: 992px) and (prefers-reduced-motion: reduce) {
-  html body > main > section[data-reference-section="13"] .upcoming-calendar__advance-visual { transition: none; }
 }
