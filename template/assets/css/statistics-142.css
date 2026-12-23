@@ -1,5 +1,13 @@
 /* Photo placement belongs to the statistic content, leaving Bootstrap columns intact. */
 @media (min-width: 992px) {
+  body > main > section.blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card article > i {
+    width: 6.5vw;
+    height: 6.5vw;
+    min-width: 80px;
+    min-height: 80px;
+    font-size: 2.5rem;
+  }
+
   body > main > section.blue-statistics:is([data-reference-section="142"], [data-reference-section="142b"]) .blue-statistics-card .bootstrap-column:nth-child(1) article {
     --statistic-surface-color: #ffe4e5;
     --statistic-icon-color: #ed7037;

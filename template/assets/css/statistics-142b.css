@@ -17,8 +17,6 @@
   body > main > section[data-reference-section="142b"] .blue-statistics-card i {
     position: relative;
     isolation: isolate;
-    width: 4.5vw;
-    height: 4.5vw;
     margin-bottom: .8vw;
     border-radius: 0;
     background: transparent;
@@ -27,7 +25,8 @@
   section[data-reference-section="142b"] .blue-statistics-card i::after {
     position: absolute;
     z-index: -1;
-    inset: -6px;
+    /* Compensate for the mask's transparent margins to match the circle size. */
+    inset: -7.66%;
     background: var(--statistic-surface-color);
     -webkit-mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
     mask: url("../images/progress-title-badge-12205708.png") center / contain no-repeat;
