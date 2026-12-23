@@ -333,22 +333,14 @@
       const decay = Math.exp(-frequency * elapsed);
       const nextX = targetX + (offset + impulse * elapsed) * decay;
       velocity = (velocity - frequency * impulse * elapsed) * decay;
-      photoX = Math.max(0, Math.min(travel, nextX));
+      photoX = Math.max(-travel / 2, Math.min(travel / 2, nextX));
       if (photoX !== nextX) velocity = 0;
       if (Math.abs(targetX - photoX) < 0.1 && Math.abs(velocity) < 0.5) photoX = targetX;
       paintPhoto();
       if (photoX === targetX && Math.abs(velocity) < 0.5) stopPhoto();
       else motionFrame = requestAnimationFrame(movePhoto);
     };
-    stage.addEventListener('pointermove', event => {
-      if (!visible || !finePointer.matches || event.pointerType !== 'mouse') return;
-      const bounds = stage.getBoundingClientRect();
-      if (event.clientY < bounds.top || event.clientY > bounds.bottom) {
-        stopPhoto();
-        return;
-      }
-      const progress = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-      targetX = (1 - progress) * travel;
+    const startPhoto = () => {
       if (reducedMotion.matches) {
         stopPhoto();
         photoX = targetX;
@@ -357,17 +349,37 @@
         motionStart = performance.now() + 90;
         motionFrame = requestAnimationFrame(movePhoto);
       }
+    };
+    const centerPhoto = () => {
+      targetX = 0;
+      if (visible) startPhoto();
+      else {
+        stopPhoto();
+        photoX = 0;
+        paintPhoto();
+      }
+    };
+    stage.addEventListener('pointermove', event => {
+      if (!visible || !finePointer.matches || event.pointerType !== 'mouse') return;
+      const bounds = stage.getBoundingClientRect();
+      if (event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        centerPhoto();
+        return;
+      }
+      const progress = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      targetX = (0.5 - progress) * travel;
+      startPhoto();
     }, { passive: true });
-    stage.addEventListener('pointerleave', stopPhoto);
+    stage.addEventListener('pointerleave', centerPhoto);
     const visibilityObserver = new IntersectionObserver(entries => {
       visible = entries[0].isIntersecting;
-      if (!visible) stopPhoto();
+      if (!visible) centerPhoto();
     });
     visibilityObserver.observe(section);
     const keepPhotoClear = () => {
       travel = Math.max(0, comment.getBoundingClientRect().width - familyPhoto.getBoundingClientRect().width);
-      photoX = Math.min(photoX, travel);
-      targetX = Math.min(targetX, travel);
+      photoX = Math.max(-travel / 2, Math.min(photoX, travel / 2));
+      targetX = Math.max(-travel / 2, Math.min(targetX, travel / 2));
       paintPhoto();
       const overflow = Math.max(0, familyPhoto.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom);
       section.style.setProperty('--testimonial-photo-overflow', Math.ceil(overflow) + 'px');
