@@ -134,4 +134,11 @@
         margin-left: calc(min(5.76px, 3%) - 70px);
     }
     html body > main > section[data-reference-section="95c"] .school-events__item--compact .school-events__details h3 { font-size: 22px; }
+
+    html body > main > section#school-events-95c[data-reference-section="95c"] .site-button-filled {
+        min-height: 56px !important;
+        height: 56px !important;
+        padding-block: 5px !important;
+        border-radius: 8px !important;
+    }
 }
