@@ -1,0 +1,30 @@
+/* Large program prices stay inside their corresponding category cards. */
+#kinderwoo-z-sections #section-145z .zi-d-signature-treatment-categories > a:not(.zi-d-signature-treatments-shop) {
+  position: relative;
+  background: #fff;
+}
+#kinderwoo-z-sections #section-145z .signature-program-card-price {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #172525;
+  font: 400 clamp(64px, 6.25vw, 96px)/1 "Manrope", sans-serif;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+#kinderwoo-z-sections #section-145z .signature-program-card-price__currency {
+  font-size: 0.3em;
+  line-height: 1;
+  letter-spacing: 0;
+}
+#kinderwoo-z-sections #section-145z .signature-program-card-price__amount {
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: inherit;
+}
