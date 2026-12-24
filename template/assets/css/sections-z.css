@@ -1708,6 +1708,9 @@
 #kinderwoo-z-sections .zi-b-html #section-244z .zi-b-barbwoo-featured-catalog__seller-card { position: relative; }
 #kinderwoo-z-sections .zi-b-html #section-244z .zi-b-barbwoo-featured-catalog__seller-card .zi-b-barbwoo-square-product__actions { align-self: start; }
 #kinderwoo-z-sections .zi-b-html #section-244z .zi-b-barbwoo-featured-catalog__seller-card .zi-b-barbwoo-square-product__footer { gap: 8px; padding-inline: 12px 8px; }
+@media (min-width: 992px) {
+#kinderwoo-z-sections .zi-b-html #section-244z .zi-b-barbwoo-featured-catalog__seller-card .zi-b-barbwoo-square-product__footer { padding-left: 20px; }
+}
 #kinderwoo-z-sections .zi-b-html #section-244z .zi-b-barbwoo-featured-catalog__seller-card .zi-b-barbwoo-square-product__add { flex-basis: 58px; width: 58px; margin-inline-end: -8px; }
 #kinderwoo-z-sections .zi-b-html #section-244z .zi-b-barbwoo-featured-catalog__seller-card .zi-b-barbwoo-featured-catalog__seller-category { overflow: hidden; padding-top: 2px; color: rgba(17, 17, 17, 0.68); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5 !important; }
 #kinderwoo-z-sections .zi-b-html #section-244z .zi-b-barbwoo-featured-catalog__seller-card .zi-b-barbwoo-square-product__quote { position: absolute; inset: 100% 0px auto; gap: 8px; padding-inline: 12px 10px; visibility: hidden; opacity: 0; pointer-events: none; }
