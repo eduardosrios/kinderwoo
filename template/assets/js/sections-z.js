@@ -1030,10 +1030,13 @@ bindHeroFeatureCardToggles();bindHeroFeatureCardHighlights();fitHeroTitles();
       const name = button.closest('article').querySelector('h2').textContent.trim();
       button.setAttribute('aria-pressed', String(added));
       button.setAttribute('aria-label', `${added ? 'Remove' : 'Add'} ${name} ${added ? 'from' : 'to'} ${quote ? 'quote' : 'cart'}`);
-      const icons = [...button.querySelectorAll('i')];
-      icons.slice(1).forEach(icon => icon.hidden = true);
-      icons[0].hidden = false;
-      icons[0].className = `fa-solid ${added ? 'fa-check' : quote ? 'fa-bars' : 'fa-plus'}`;
+      const svg = button.querySelector('svg');
+      if (quote) {
+        svg.querySelector('path').setAttribute('d', added ? 'M4 9l5 5L20 3' : 'M0 6h24M0 12h24');
+      } else {
+        svg.toggleAttribute('hidden', added);
+        button.querySelector('i').hidden = !added;
+      }
     });
   });
 
