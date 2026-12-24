@@ -379,7 +379,7 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
           images.forEach(image => {
             const active = image === next;
             image.classList.toggle("zi-b-is-current", active);
-            image.alt = active ? `${link.textContent.trim()} at KUTW` : '';
+            image.alt = active ? `${link.textContent.trim()} at Kinderwoo` : '';
             if (active) image.removeAttribute('aria-hidden'); else image.setAttribute('aria-hidden', 'true');
           });
           current = next;
