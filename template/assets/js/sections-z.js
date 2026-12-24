@@ -710,6 +710,25 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
   const targets = [...topCards, ...priceRows];
   if (!figure || !firstPhoto || targets.length !== 8) return;
 
+  const priceTags = priceRows.map(row => row.lastElementChild);
+  priceTags.forEach(tag => tag.classList.add('signature-treatment-price-tag'));
+  const priceTagDesktop = window.matchMedia('(min-width: 992px)');
+  const sizePriceTags = () => {
+    section.style.removeProperty('--signature-treatment-price-tag-width');
+    if (!priceTagDesktop.matches) return;
+    const width = Math.ceil(Math.max(68, ...priceTags.map(tag => tag.getBoundingClientRect().width)));
+    section.style.setProperty('--signature-treatment-price-tag-width', `${width}px`);
+  };
+  sizePriceTags();
+  document.fonts.ready.then(sizePriceTags);
+  priceTagDesktop.addEventListener('change', sizePriceTags);
+  new ResizeObserver(sizePriceTags).observe(priceRows[0].parentElement);
+  new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) sizePriceTags();
+  }).observe(priceRows[0].parentElement);
+  const priceTagContent = new MutationObserver(sizePriceTags);
+  priceTags.forEach(tag => priceTagContent.observe(tag, { childList: true, characterData: true, subtree: true }));
+
   const photos = [
     { src: firstPhoto.getAttribute('src'), description: "Play, learning, and discovery at Kinderwoo" },
     { src: "assets/images/hero-child-3.jpg", description: "Play, learning, and discovery at Kinderwoo" },
