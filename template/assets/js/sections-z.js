@@ -1229,6 +1229,7 @@ bindHeroFeatureCardToggles();bindHeroFeatureCardHighlights();fitHeroTitles();
   const selection = window.kinderwooReferenceSelection || (window.kinderwooReferenceSelection = []);
   for (const entry of kinderwooZControls) {
     const section = root.querySelector(`[data-reference-section="${entry.code}"]`);
+    if (!section) continue;
     const controls = document.createElement('nav');
     controls.className = 'reference-controls';
     controls.setAttribute('aria-label', `Section ${entry.code} tools`);

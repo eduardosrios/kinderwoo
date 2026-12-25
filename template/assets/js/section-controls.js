@@ -479,7 +479,9 @@ sourceMap['176b'] = { ...sourceMap['176'] };
     target.querySelectorAll('i,svg').forEach((element) => {
       if (!controls.contains(element)) text.push(element.getBoundingClientRect());
     });
-    const profiles = bounds.height < 260
+    const profiles = target.dataset.referenceSection === '100'
+      ? [[1,48]]
+      : bounds.height < 260
       ? [[5,48],[2,48],[3,48],[2,36],[3,36],[5,36],[2,32],[5,32]]
       : [[2,48],[3,48],[5,48],[2,36],[3,36],[5,36],[2,32],[5,32]];
     const overlaps = (x, y, width, height, rects) => rects.some((rect) =>
