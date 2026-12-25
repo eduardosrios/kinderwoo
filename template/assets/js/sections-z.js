@@ -1,3 +1,16 @@
+// Query imported layouts across their original and repositioned containers.
+function getKinderwooLayoutScope(selector) {
+  const roots = [...document.querySelectorAll(selector)];
+  if (!roots.length) return null;
+  if (roots.length === 1) return roots[0];
+  return {
+    querySelector: selector => roots.map(root => root.querySelector(selector)).find(Boolean) || null,
+    querySelectorAll: selector => roots.flatMap(root => [...root.querySelectorAll(selector)]),
+    contains: element => roots.some(root => root.contains(element)),
+    addEventListener: (...args) => roots.forEach(root => root.addEventListener(...args))
+  };
+}
+
 /* Kinderwoo program layout interactions. */
 const kinderwooZControls = [{"code":"80bz","tools":[{"label":"C","href":"http://localhost/templates/agro/referencias/references-used/body-content/section%2080/cutted-section/cutted-13.jpg"},{"label":"O","href":"http://localhost/templates/agro/referencias/references-used/body-content/section%2080/cutted-section/cutted-13.jpg"}],"equivalence":"E14"},{"code":"H1z","tools":[{"label":"C","href":"http://localhost/templates/barber/referencias/references-used/hero/cutted-section/cutted-06.jpg"},{"label":"O","href":"http://localhost/templates/barber/referencias/final-references/cutted-06.jpg"}],"equivalence":null},{"code":"247bz","tools":[{"label":"C","href":"http://localhost/templates/barber/tmp/featured-244-assets/full-sleeve-shirt.webp"},{"label":"O","href":"http://localhost/templates/barber/tmp/featured-244-assets/full-sleeve-shirt.webp"}],"equivalence":null},{"code":"248bz","tools":[{"label":"C","href":"http://localhost/templates/barber/template/assets/images/grooming-product-01.webp"},{"label":"O","href":"http://localhost/templates/barber/template/assets/images/grooming-product-01.webp"}],"equivalence":null},{"code":"80z","tools":[{"label":"C","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%2080/cutted-section/cutted-01.jpg"},{"label":"O","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%2080/cutted-section/cutted-01.jpg"}],"equivalence":"E6"},{"code":"126xz","tools":[{"label":"C","href":"http://localhost/templates/industrial/referencias/references-used/body-content/section%20126/cutted-section/cutted-55.jpg"},{"label":"O","href":"http://localhost/templates/industrial/referencias/references-used/body-content/section%20126/cutted-section/cutted-55.jpg"}],"equivalence":null},{"code":"195z","tools":[{"label":"C","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%20195/cutted-section/cutted-01.jpg"},{"label":"O","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%2013/original/top%2027%20-%20dribbble-092-body-03-27326950-lunera-skin-skincare-website-design.png"}],"equivalence":"E3"},{"code":"74xz","tools":[{"label":"C","href":"http://localhost/templates/industrial/referencias/references-used/body-content/section%2074/cutted-section/cutted-02.jpg"},{"label":"O","href":"http://localhost/templates/industrial/referencias/references-used/body-content/section%2074/cutted-section/cutted-02.jpg"}],"equivalence":null},{"code":"208xz","tools":[{"label":"C","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%20208/cutted-section/cutted-01.jpg"},{"label":"O","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%2024/original/top%2036%20-%20dribbble-231-body-03-25547178-Skincare-Clinic-Landing-Page.jpg"}],"equivalence":"E15"},{"code":"78z","tools":[{"label":"C","href":"http://localhost/templates/barber/referencias/references-used/body-content/section%2078/cutted-section/aacutted-08.jpg"},{"label":"O","href":"http://localhost/templates/barber/referencias/final-references/top%2020/top%205/handpicked/aacutted-08.jpg"}],"equivalence":"E20"},{"code":"158z","tools":[{"label":"C","href":"http://localhost/templates/hospital/referencias/references-used/body-content/section%20158/cutted-section/cutted-86.jpg"},{"label":"O","href":"http://localhost/templates/hospital/referencias/final-references/top%2039%20-%20behance-052-vireon-medical-center-healthcare-wordpress-theme-body-04-22f6be2b.webp"}],"equivalence":"E20"},{"code":"244z","tools":[{"label":"C","href":"http://localhost/templates/barber/tmp/featured-244-source-1.png"},{"label":"O","href":"http://localhost/templates/barber/tmp/featured-244-source-2.png"}],"equivalence":null},{"code":"245z","tools":[{"label":"C","href":"http://localhost/templates/barber/tmp/benefits-245-source.png"},{"label":"O","href":"http://localhost/templates/barber/tmp/benefits-245-source.png"}],"equivalence":null},{"code":"202bz","tools":[{"label":"C","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%20202/cutted-section/cutted-01.jpg"},{"label":"O","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%2018/original/top%2032%20-%20behance-234-body-02-135922543.webp"}],"equivalence":null},{"code":"145z","tools":[{"label":"C","href":"http://localhost/templates/dermatology/referencias/references-used/body-content/section%20145/cutted-section/cutted-01.jpg"},{"label":"O","href":"http://localhost/templates/dermatology/referencias/final-references/top%2020%20-%20dribbble-132-main-01-27072507-alamonde-skin-clinic-luxury-aesthetic-website-ui.png"}],"equivalence":"E6"},{"code":"H2z","tools":[{"label":"C","href":"http://localhost/templates/Gym/referencias/references-used/hero/cutted-section/hero-cropped.webp"},{"label":"O","href":"http://localhost/templates/Gym/referencias/references-used/hero/original/hero-original.jpg"}],"equivalence":null},{"code":"78-gym-z","tools":[{"label":"C","href":"http://localhost/templates/Gym/referencias/references-used/body-content/0%20New%20Sections/section%2078/cutted-section/section-78-reference.jpg"},{"label":"O","href":"http://localhost/templates/Gym/referencias/final-references/Corpo/parte%206/Untitled-1.jpg"}],"equivalence":"E7"}];
 
@@ -173,7 +186,7 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
   startupEvents.forEach(type => window.addEventListener(type, activate, { passive: true }));
 })();
 
-})(document.querySelector('.zi-b-html'));
+})(getKinderwooLayoutScope('.zi-b-html'));
 
 
 (function(root){
@@ -211,7 +224,7 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
   });
 })();
 
-})(document.querySelector('.zi-b-html'));
+})(getKinderwooLayoutScope('.zi-b-html'));
 
 
 (function(root){
@@ -247,7 +260,7 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
   filters.hidden = false;
 })();
 
-})(document.querySelector('.zi-b-html'));
+})(getKinderwooLayoutScope('.zi-b-html'));
 
 
 (function(root){
@@ -273,7 +286,7 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
   });
 })();
 
-})(document.querySelector('.zi-b-html'));
+})(getKinderwooLayoutScope('.zi-b-html'));
 
 
 (function(root){
@@ -393,7 +406,7 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
   });
 
 })();
-})(document.querySelector('.zi-b-html'));
+})(getKinderwooLayoutScope('.zi-b-html'));
 
 
 (function(root){
@@ -696,7 +709,7 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
   updatePeople(0);
   updateCounter(0);
 })();
-})(document.querySelector('.zi-b-html'));
+})(getKinderwooLayoutScope('.zi-b-html'));
 
 
 (function(root){
@@ -839,7 +852,7 @@ const document = new Proxy(window.document,{get(target,key){if(key==='body')retu
   });
 })();
 
-})(document.querySelector('.zi-d-html'));
+})(getKinderwooLayoutScope('.zi-d-html'));
 
 
 (function(root){
@@ -1034,11 +1047,11 @@ function fitHeroTitles() {
     }
   }
 bindHeroFeatureCardToggles();bindHeroFeatureCardHighlights();fitHeroTitles();
-})(document.querySelector('.zi-g-html'));
+})(getKinderwooLayoutScope('.zi-g-html'));
 
 (() => {
   'use strict';
-  const root = document.getElementById('kinderwoo-z-sections');
+  const root = getKinderwooLayoutScope('#kinderwoo-z-sections, [data-kinderwoo-z-scope]');
   if (!root) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 

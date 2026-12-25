@@ -1,10 +1,10 @@
 /* Large program prices stay inside their corresponding category cards. */
-#kinderwoo-z-sections #section-145z .zi-d-signature-treatment-categories > a:not(.zi-d-signature-treatments-shop) {
+:is(#kinderwoo-z-sections, [data-kinderwoo-z-scope]) #section-145z .zi-d-signature-treatment-categories > a:not(.zi-d-signature-treatments-shop) {
   position: relative;
   background: #fff;
 }
 @media (min-width: 1200px) {
-  #kinderwoo-z-sections #section-145z .zi-d-signature-treatment-categories > a:not(.zi-d-signature-treatments-shop) > .zi-d-bootstrap-column-content {
+  :is(#kinderwoo-z-sections, [data-kinderwoo-z-scope]) #section-145z .zi-d-signature-treatment-categories > a:not(.zi-d-signature-treatments-shop) > .zi-d-bootstrap-column-content {
     font-family: "Manrope", sans-serif;
     font-size: clamp(26px, 1.9vw, 34px) !important;
     font-weight: 400;
@@ -12,7 +12,7 @@
     letter-spacing: 0.01em;
   }
 }
-#kinderwoo-z-sections #section-145z .signature-program-card-price {
+:is(#kinderwoo-z-sections, [data-kinderwoo-z-scope]) #section-145z .signature-program-card-price {
   position: absolute;
   bottom: 24px;
   left: 24px;
@@ -27,13 +27,13 @@
   letter-spacing: -0.06em;
   white-space: nowrap;
 }
-#kinderwoo-z-sections #section-145z .signature-program-card-price__currency {
+:is(#kinderwoo-z-sections, [data-kinderwoo-z-scope]) #section-145z .signature-program-card-price__currency {
   margin-top: 0.5em;
   font-size: 0.3em;
   line-height: 1;
   letter-spacing: 0;
 }
-#kinderwoo-z-sections #section-145z .signature-program-card-price__amount {
+:is(#kinderwoo-z-sections, [data-kinderwoo-z-scope]) #section-145z .signature-program-card-price__amount {
   font-size: 1em;
   line-height: 1;
   letter-spacing: inherit;
