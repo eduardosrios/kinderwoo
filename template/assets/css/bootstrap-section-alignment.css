@@ -12,12 +12,12 @@
   }
   /* Align the leftmost orbit photo with its column's inner edge. The photo
      radius is 46px; its center sits 24 degrees from the orbit's left edge. */
-  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) .classroom-peek-portraits {
+  html body > main > section.classroom-peek:is([data-reference-section="130"], [data-reference-section="130b"], :is([data-reference-section="130c"], :is([data-reference-section="130d"], [data-reference-section="130db"]))) .classroom-peek-portraits {
     margin-left: calc(46px - 14.8vw + (16.6vw - 2px) * 0.91354546);
     margin-right: 0;
   }
   /* Section 130b already moves its two left photos 5px inward. */
-  html body > main > section.classroom-peek:is([data-reference-section="130b"], :is([data-reference-section="130c"], [data-reference-section="130d"])) .classroom-peek-portraits {
+  html body > main > section.classroom-peek:is([data-reference-section="130b"], :is([data-reference-section="130c"], :is([data-reference-section="130d"], [data-reference-section="130db"]))) .classroom-peek-portraits {
     margin-left: calc(46px - 14.8vw + (16.6vw - 7px) * 0.91354546);
   }
   body > main > section.enrollment-callout[data-reference-section="210"] .enrollment-callout__box {

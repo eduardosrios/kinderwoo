@@ -1,10 +1,10 @@
 @media (min-width: 992px) {
-  section:is([data-reference-section="130c"], [data-reference-section="130d"]) {
+  section:is([data-reference-section="130c"], :is([data-reference-section="130d"], [data-reference-section="130db"])) {
     /* Swap this URL to try another portrait mask. Paths are relative to this CSS file. */
     --classroom-portrait-mask: url("../images/classroom-portrait-mask-15758945.png");
   }
 
-  html body > main > section.classroom-peek:is([data-reference-section="130c"], [data-reference-section="130d"]) .main-portrait {
+  html body > main > section.classroom-peek:is([data-reference-section="130c"], :is([data-reference-section="130d"], [data-reference-section="130db"])) .main-portrait {
     border-radius: 0;
     -webkit-mask: var(--classroom-portrait-mask) center / contain no-repeat;
     mask: var(--classroom-portrait-mask) center / contain no-repeat;
