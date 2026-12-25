@@ -1190,23 +1190,25 @@ bindHeroFeatureCardToggles();bindHeroFeatureCardHighlights();fitHeroTitles();
   }
 
   const hero = root.querySelector('#section-H2z');
-  const heroNav = hero.querySelector('.zi-g-hero-nav');
-  const sticky = document.createElement('header');
-  sticky.className = 'zi-g-scroll-topbar';
-  sticky.setAttribute('aria-label', 'Learning program navigation');
-  const navClone = heroNav.cloneNode(true);
-  navClone.querySelectorAll('[id]').forEach(element => { element.id += '-sticky'; });
-  navClone.querySelectorAll('[aria-controls]').forEach(element => element.setAttribute('aria-controls', element.getAttribute('aria-controls') + '-sticky'));
-  navClone.querySelectorAll('[data-bs-target]').forEach(element => element.dataset.bsTarget += '-sticky');
-  sticky.append(navClone);
-  gymRoot.prepend(sticky);
-  let previousY = scrollY;
-  window.addEventListener('scroll', () => {
-    const bounds = hero.getBoundingClientRect();
-    const groupBounds = gymRoot.getBoundingClientRect();
-    sticky.classList.toggle('zi-g-is-visible', bounds.top < -Math.max(220, bounds.height * .65) && groupBounds.bottom > 0 && scrollY < previousY);
-    previousY = scrollY;
-  }, { passive: true });
+  const heroNav = hero?.querySelector('.zi-g-hero-nav');
+  if (heroNav) {
+    const sticky = document.createElement('header');
+    sticky.className = 'zi-g-scroll-topbar';
+    sticky.setAttribute('aria-label', 'Learning program navigation');
+    const navClone = heroNav.cloneNode(true);
+    navClone.querySelectorAll('[id]').forEach(element => { element.id += '-sticky'; });
+    navClone.querySelectorAll('[aria-controls]').forEach(element => element.setAttribute('aria-controls', element.getAttribute('aria-controls') + '-sticky'));
+    navClone.querySelectorAll('[data-bs-target]').forEach(element => element.dataset.bsTarget += '-sticky');
+    sticky.append(navClone);
+    gymRoot.prepend(sticky);
+    let previousY = scrollY;
+    window.addEventListener('scroll', () => {
+      const bounds = hero.getBoundingClientRect();
+      const groupBounds = gymRoot.getBoundingClientRect();
+      sticky.classList.toggle('zi-g-is-visible', bounds.top < -Math.max(220, bounds.height * .65) && groupBounds.bottom > 0 && scrollY < previousY);
+      previousY = scrollY;
+    }, { passive: true });
+  }
 
   let queue = Promise.resolve();
   const write = value => {
