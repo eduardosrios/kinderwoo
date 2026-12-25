@@ -306,6 +306,22 @@
   sourceMap['130c'] = { ...sourceMap['130b'] };
   sourceMap['130d'] = { ...sourceMap['130c'] };
   sourceMap['130db'] = { ...sourceMap['130d'] };
+
+  sourceMap['169z'] = {
+    c: '../agro/referencias/references-used/body-content/section 169/cutted-section/kcutted-08.jpg',
+    o: '../agro/referencias/references-used/body-content/section 169/cutted-section/kcutted-08.jpg',
+    hasOriginal: false
+  };
+  sourceMap['74cz'] = {
+    c: '../industrial/referencias/references-used/body-content/section 74/cutted-section/cutted-02.jpg',
+    o: '../industrial/referencias/final-references/top 01 - behance-104-body-01-253679763-industrial-manufacturing-website-design.jpg',
+    hasOriginal: true
+  };
+  sourceMap['126cz'] = {
+    c: '../industrial/referencias/references-used/body-content/section 126/cutted-section/cutted-55.jpg',
+    omitOriginal: true
+  };
+
   sourceMap['87b'] = { ...sourceMap['87'] };
   sourceMap['150b'] = { ...sourceMap['150'] };
   sourceMap['107b'] = { ...sourceMap['107'] };
@@ -381,7 +397,7 @@ sourceMap['176b'] = { ...sourceMap['176'] };
     return button;
   };
 
-  const targets = [...document.querySelectorAll('body > main > section[data-reference-section], body > footer[data-reference-section]')];
+  const targets = [...document.querySelectorAll('body > main > section[data-reference-section], body > footer[data-reference-section], #section-169z, #section-74cz, #section-126cz')];
   targets.forEach((target) => {
     const number = target.dataset.referenceSection;
     const paths = sourceMap[number];

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const triggers = [...document.querySelectorAll('.classroom-peek .classroom-peek-play')];
+  const triggers = [...document.querySelectorAll('.classroom-peek .classroom-peek-play, [data-classroom-gallery]')];
   if (!triggers.length) return;
   let trigger = triggers[0];
 
