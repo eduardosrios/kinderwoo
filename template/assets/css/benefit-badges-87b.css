@@ -171,3 +171,45 @@ body > main > section[data-reference-section="87b"].safe-space { padding: 65px 2
 @media (max-width: 991.98px) {
   body > main > section[data-reference-section="87b"] .safe-space__grid { margin-top: 35px; }
 }
+
+/* Keep the last hovered or focused benefit selected. */
+@media (min-width: 992px) {
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid > :nth-child(3) article {
+    --benefit-idle-color: #8cddd2;
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid article > :is(i.card-image-mask, .safe-space__more) {
+    --benefit-badge-color: var(--benefit-idle-color, #ffdf00) !important;
+    color: #00715a !important;
+    transition: color 550ms ease, background-color 550ms ease;
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid article.is-current > :is(i.card-image-mask, .safe-space__more) {
+    --benefit-badge-color: #00715a !important;
+    color: #ffe300 !important;
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__grid article > i.card-image-mask::after {
+    transition: background-color 550ms ease;
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__photo-pair > img:first-child {
+    transform: translate(-12px, -16px) !important;
+    transition: transform 550ms cubic-bezier(.22, .61, .36, 1);
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__photo-pair > img:last-child {
+    transform: translate(12px, 16px) !important;
+    transition: transform 550ms cubic-bezier(.22, .61, .36, 1);
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] article.is-current .safe-space__photo-pair > img:first-child {
+    transform: translate(-12px, 16px) !important;
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] article.is-current .safe-space__photo-pair > img:last-child {
+    transform: translate(12px, -16px) !important;
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] .safe-space__photo-pair::after {
+    top: 10px !important;
+    border-top-color: var(--benefit-idle-color, #ffdf00) !important;
+    transition: top 550ms cubic-bezier(.22, .61, .36, 1), border-top-color 550ms ease;
+  }
+  html body > main > section.safe-space[data-reference-section="87b"] article.is-current .safe-space__photo-pair::after {
+    top: -22px !important;
+    border-top-color: #00715a !important;
+  }
+}
